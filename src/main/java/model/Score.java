@@ -2,21 +2,22 @@ package model;
 
 /**
  * 
- * Model the score that can change through the game.
+ * Models the score that can change through the game.
  *
  */
 public class Score {
 
-    private static final int LETTER_SCORE = 2;
+    private static final int LETTER_VALUE = 2;
+    private static final int DECREASING_VALUE = -1;
     private int score;
     private int combo;
 
     /**
-     * Build the score for the game.
+     * Builds the score for the game.
      */
     public Score() {
         this.combo = 1;
-        this.setScore(0);
+        this.score = 0;
     }
 
     /**
@@ -30,14 +31,15 @@ public class Score {
     /**
      * 
      * @param score
-     *          a new score
+     *          the new score to set
      */
     public void setScore(final int score) {
         this.score = score;
     }
 
     /**
-     * Add points to the global score.
+     * Adds points to the global score.
+     * 
      * @param amount
      *          the points to add to the score
      */
@@ -46,13 +48,21 @@ public class Score {
     }
 
     /**
-     * Compute how many points made the user based on the number of letters,
+     * Computes how many points made the user based on the number of letters,
      * the score of a letter and the current combo.
+     * 
      * @param letters
      *          the number of letters of a word entered correctly by the user
      * @return the computed points
      */
     public int computePoints(final int letters) {
-        return letters * LETTER_SCORE * this.combo;
+        return letters * LETTER_VALUE * this.combo;
+    }
+
+    /**
+     * Decreases the score of a specified value.
+     */
+    public void decreaseScore() {
+        this.setPoints(DECREASING_VALUE);
     }
 }
