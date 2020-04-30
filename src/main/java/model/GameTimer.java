@@ -32,24 +32,19 @@ public class GameTimer extends Timer {
      */
     @Override
     public void run() {
-        while (true) {
+        while (super.isRunning()) {
             try {
                 super.sleepForASecond();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            if (this.decreasing) {
-                globalScore.decreaseScore();
-            }
-            super.update();
-            System.out.print(this.toString());
-            if (this.wordSetPause) {
-                try {
-                    this.inBetweenPause();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+            synchronized (globalScore) {
+                if (this.decreasing) {
+                    globalScore.decreaseScore();
                 }
-                this.setWordSetPause(false);
+                super.update();
+                System.out.print(this.toString());
+                this.checkWordSetPause();
             }
         }
     }
@@ -66,6 +61,17 @@ public class GameTimer extends Timer {
      */
     public void setWordSetPause(final boolean status) {
         this.wordSetPause = status;
+    }
+
+    private void checkWordSetPause() {
+        if (this.wordSetPause) {
+            try {
+                this.inBetweenPause();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            this.setWordSetPause(false);
+        }
     }
 
     /**

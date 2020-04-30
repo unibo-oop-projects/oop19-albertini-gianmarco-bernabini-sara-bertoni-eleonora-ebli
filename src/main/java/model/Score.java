@@ -65,4 +65,9 @@ public class Score {
     public void decreaseScore() {
         this.setPoints(DECREASING_VALUE);
     }
+
+    @Override
+    public String toString() {
+        return Integer.toString(score);
+    }
 }

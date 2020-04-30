@@ -37,8 +37,8 @@ public class Timer implements Runnable {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            System.out.print(this.toString());
-            this.update();
+                System.out.print(this.toString());
+                this.update();
         }
     }
 
@@ -129,10 +129,28 @@ public class Timer implements Runnable {
     }
 
     /**
+     * Sets the status of the timer.
+     * 
+     * @param status
+     *      thread's status
+     */
+    public void setRunningStatus(final boolean status) {
+        this.running = status;
+    }
+
+    /**
+     * 
+     * @return the status
+     */
+    public boolean isRunning() {
+        return this.running;
+    }
+
+    /**
      * Sets a flag that stops the timer.
      */
     public void stop() {
-        this.running = false;
+        this.setRunningStatus(false);
     }
 
     /**
@@ -151,5 +169,10 @@ public class Timer implements Runnable {
      */
     public void restart() {
         this.notifyAll();
+    }
+
+    @Override
+    public String toString() {
+        return Integer.toString(hours) + " : " + Integer.toString(minutes) + " : " + Integer.toString(seconds);
     }
 }
