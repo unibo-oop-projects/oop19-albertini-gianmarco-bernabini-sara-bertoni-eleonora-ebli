@@ -1,9 +1,16 @@
 package word;
 
 import javafx.util.Pair;
-
+//devi importare personaggio e punteggio, generatore(per il set a cui aggiungo, tolgo)!
+/**
+ * @author berna
+ *
+ */
 public class Word {
-    //GESTISCI I FINAL E PRIVATI!!!!!!!!!!!!!
+/**
+ * @javadoc
+ * 
+ */
     private char firstLetter; 
     private String word;
     private boolean isActive;
@@ -12,7 +19,7 @@ public class Word {
     private int speed;
     private Pair<Integer, Integer> position; //!??integer, o si deve mettere qualcosa di particolare per lo schermo non a matrice!?
 
-    protected Word(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
+    public Word(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
             final Pair<Integer, Integer> position) {
         this.firstLetter = firstLetter;
         this.word = word;
@@ -22,73 +29,98 @@ public class Word {
         this.speed = speed;
         this.position = position;
     }
-
-//JAVADOCCCCCCCC!!!
-//Class 'Word' looks like designed for extension (can be subclassed), 
-//    but the method 'getFirstLetter' does not have javadoc 
-//    that explains how to do that safely. If class is not designed 
-//    for extension consider making the class 'Word' final or making 
-//    the method 'getFirstLetter' static/final/abstract/empty, 
-//    or adding allowed annotation for the method
+//    //aggiungo il thread alla parola
+//    private Thread thread = new Thread(new ThreadsImpl());
+//    thread.start(); 
+    /**
+     * @return a 
+     */
     public char getFirstLetter() {
-        //return this.word.charAt(0);
         return firstLetter;
     }
-//!?!?
-    public void setFirstLetter(char firstLetter) {
+    /**
+     * @param firstLetter
+     */
+    public void setFirstLetter(final char firstLetter) {
         this.firstLetter = firstLetter;
     }
 
+    /**
+     * @return a 
+     */
     public String getWord() {
         return this.word;
     }
-
-    public void setWord(String word) {
+    /**
+     * @param  word
+     */
+    public void setWord(final String word) {
         this.word = word;
     }
-
+    /**
+     * @return a 
+     */
     public boolean isActive() {
         return this.isActive;
     }
-
-    public void setActive(boolean isActive) {
+    /**
+     * @param isActive 
+     */
+    public void setActive(final boolean isActive) {
         this.isActive = isActive;
     }
-
+    /**
+     * @return a 
+     */
     public int getLength() {
         return this.length;
     }
-    //conta quante lettere
-    public void setLength(int length) {
+    /**
+     * @param length 
+     */
+    public void setLength(final int length) {
         this.length = length;
     }
-
+    /**
+     * @return a 
+     */
     public int getTyped() {
         return this.typed;
     }
-
-    public void setTyped(int typed) {
+    /**
+     * @param typed
+     */
+    public void setTyped(final int typed) {
         this.typed = typed;
     }
-
+    /**
+     * @return a 
+     */
     public Pair<Integer, Integer> getPosition() {
         return this.position;
     }
-
+    /**
+     * @param position
+     */
     public void setPosition(final Pair<Integer, Integer> position) {
         this.position = position;
     }
-
+    /**
+     * @return a 
+     */
     public int getSpeed() {
         return speed;
     }
-
-    public void setSpeed(int speed) {
+    /**
+     * @param speed
+     */
+    public void setSpeed(final int speed) {
         this.speed = speed;
     }
 
+    
 
-    //metodi
+//metodi
     private int changeActive(int combo) {
         int point;
         if (this.length == this.typed) {
@@ -116,5 +148,13 @@ public class Word {
             //meglio illegalArgumentException?!?
             System.out.println("non è una lettera di questa parola");
         }
+    }
+    /**
+     * 
+     * @param word
+     * @return the first letter of the word
+     */
+    public char pickFirstLetter(final String word) {
+      return word.charAt(0);
     }
 }
