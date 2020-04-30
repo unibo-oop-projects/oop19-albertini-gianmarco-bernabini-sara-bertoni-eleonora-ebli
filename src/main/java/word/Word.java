@@ -87,8 +87,34 @@ public class Word {
         this.speed = speed;
     }
 
-    
-    
+
     //metodi
-    
+    private int changeActive(int combo) {
+        int point;
+        if (this.length == this.typed) {
+          combo++;
+          personaggio.changeAim();
+          point = points.setPoints(this.typed, combo);
+          wordSet.remove(this.word);
+        }
+        if (this.length > this.typed) {
+            combo = 1;
+            this.length = this.length - this.typed;
+            this.typed = 0;
+            this.isActive = false;
+            point = points.setPoints(this.typed, combo);
+        }
+        return point;
+    }
+
+    private void isHit() {
+        if (this.isActive) {
+            this.typed++;
+            changeActive(combo);
+            personaggio.setAimming(false);
+        } else {
+            //meglio illegalArgumentException?!?
+            System.out.println("non è una lettera di questa parola");
+        }
+    }
 }
