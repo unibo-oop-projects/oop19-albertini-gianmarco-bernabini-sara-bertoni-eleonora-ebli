@@ -1,12 +1,13 @@
 package word;
 
+import java.util.Set;
+
 import javafx.util.Pair;
+
 //devi importare personaggio e punteggio, generatore(per il set a cui aggiungo, tolgo)!
-/**
- * @author berna
- *
- */
+
 public class Word {
+    //aggiungo la parola al set di parole in word
 /**
  * @javadoc
  * 
@@ -17,10 +18,10 @@ public class Word {
     private int length;
     private int typed;
     private int speed;
-    private Pair<Integer, Integer> position; //!??integer, o si deve mettere qualcosa di particolare per lo schermo non a matrice!?
+    private Pair<Double, Double> position; 
 
     public Word(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
-            final Pair<Integer, Integer> position) {
+            final Pair<Double, Double> position) {
         this.firstLetter = firstLetter;
         this.word = word;
         this.isActive = isActive;
@@ -29,9 +30,9 @@ public class Word {
         this.speed = speed;
         this.position = position;
     }
-//    //aggiungo il thread alla parola
-//    private Thread thread = new Thread(new ThreadsImpl());
-//    thread.start(); 
+//    //aggiungo il thread alla parola DUBBI GRANDI!!!1
+    private Threads thread = new ThreadsImpl();
+    { thread.run(); }
     /**
      * @return a 
      */
@@ -96,13 +97,13 @@ public class Word {
     /**
      * @return a 
      */
-    public Pair<Integer, Integer> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
     /**
      * @param position
      */
-    public void setPosition(final Pair<Integer, Integer> position) {
+    public void setPosition(final Pair<Double, Double> position) {
         this.position = position;
     }
     /**
@@ -118,10 +119,8 @@ public class Word {
         this.speed = speed;
     }
 
-    
-
 //metodi
-    private int changeActive(int combo) {
+    private int changeActive(final int combo) {
         int point;
         if (this.length == this.typed) {
           combo++;
@@ -139,7 +138,7 @@ public class Word {
         return point;
     }
 
-    private void isHit() {
+    private void isHit(final int combo) {
         if (this.isActive) {
             this.typed++;
             changeActive(combo);
@@ -156,5 +155,14 @@ public class Word {
      */
     public char pickFirstLetter(final String word) {
       return word.charAt(0);
+    }
+
+    /**
+     * 
+     * @param setWord
+     * @param  word 
+     */
+    public void addWordToSet(final Set<String> setWord, final String word) {
+        setWord.add(word);
     }
 }
