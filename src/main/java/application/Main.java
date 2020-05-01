@@ -1,5 +1,8 @@
 package application;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -11,12 +14,23 @@ import javafx.stage.Stage;
  */
 public final class Main extends Application {
 
-    private static final int SCENE_WIDTH = 500;
-    private static final int SCENE_HEIGHT = 300;
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double SCENE_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
+    private static final double SCENE_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
+    private static Stage primaryStage;
+
+    /**
+     * 
+     * @return the primary stage
+     */
+    public static Stage getPrimaryStage() {
+        return primaryStage;
+    }
 
     @Override
     public void start(final Stage stage) throws Exception {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/main.fxml"));
+        Main.primaryStage = stage;
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
         // Stage configuration
         stage.setTitle("JavaFX - Complete Example");
