@@ -6,7 +6,7 @@ import javafx.util.Pair;
 
 //devi importare personaggio e punteggio, generatore(per il set a cui aggiungo, tolgo)!
 
-public class Word {
+public class WordImpl {
     //aggiungo la parola al set di parole in word
 /**
  * @javadoc
@@ -20,7 +20,7 @@ public class Word {
     private int speed;
     private Pair<Double, Double> position; 
 
-    public Word(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
+    public WordImpl(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
             final Pair<Double, Double> position) {
         this.firstLetter = firstLetter;
         this.word = word;
@@ -124,12 +124,12 @@ public class Word {
         int point;
         if (this.length == this.typed) {
           combo++;
-          personaggio.changeAim();
+          personaggio.changeAim(); //da attivo per quella parola lo disattivo
           point = points.setPoints(this.typed, combo);
           wordSet.remove(this.word);
         }
         if (this.length > this.typed) {
-            combo = 1;
+            error(combo);
             this.length = this.length - this.typed;
             this.typed = 0;
             this.isActive = false;
@@ -141,11 +141,14 @@ public class Word {
     private void isHit(final int combo) {
         if (this.isActive) {
             this.typed++;
+            this.firstLetter = word.charAt(this.typed);
             changeActive(combo);
-            personaggio.setAimming(false);
+            //il settagio del personaggio lo faccio in changeActive
+
         } else {
-            //meglio illegalArgumentException?!?
-            System.out.println("non è una lettera di questa parola");
+            //flag!?
+            throw new IllegalArgumentException();
+            //System.out.println("non sono la parola su cui stai lavorando");
         }
     }
     /**
@@ -164,5 +167,9 @@ public class Word {
      */
     public void addWordToSet(final Set<String> setWord, final String word) {
         setWord.add(word);
+    }
+
+    private void error(int combo) {
+         combo = 1;
     }
 }
