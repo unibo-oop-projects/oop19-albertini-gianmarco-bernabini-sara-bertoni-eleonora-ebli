@@ -39,10 +39,18 @@ public class GameTimer extends Timer {
             this.setWordSetPause(false);
         }
     }
-
-//    public boolean isWordSetPause() {
-//        return wordSetPause;
-//    }
+ 
+    private synchronized void update() {
+        try {
+            super.sleepForASecond();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        globalScore.decreaseScore();
+        super.increment();
+        System.out.print(this.toString() + "\n");
+        this.checkWordSetPause();
+    }
 
     /**
      * Sets whether the game is on in-between pause between two sets.
@@ -53,27 +61,17 @@ public class GameTimer extends Timer {
     public void setWordSetPause(final boolean status) {
         this.wordSetPause = status;
     }
- 
-    private synchronized void update() {
-        try {
-            super.sleepForASecond();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        globalScore.decreaseScore();
-        super.increment();
-        System.out.print(this.toString());
-        this.checkWordSetPause();
-    }
 
     /**
-     * Sleeps for a second, then decreases the score and updates
-     * the timer. If the current set of words has ended, it pauses for a few seconds.
+     * Sleeps for a second, then decreases the score and updates the timer.
+     * If the current set of words has ended, it pauses for a few seconds.
      */
     @Override
     public void run() {
         while (this.isRunning()) {
-            this.update();
+            if (!super.isPaused()) {
+                this.update();
+            } 
         }
     }
 }

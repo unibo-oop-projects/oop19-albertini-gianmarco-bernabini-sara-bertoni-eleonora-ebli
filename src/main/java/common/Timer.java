@@ -12,9 +12,10 @@ public class Timer implements Runnable {
     private static final int MAX_MINUTES = 59;
     private static final int MAX_HOURS = 23;
     private volatile boolean running;
-    private volatile int hours;
-    private volatile int minutes;
-    private volatile int seconds;
+    private volatile boolean pause;
+    private int hours;
+    private int minutes;
+    private int seconds;
 
     /**
      * Builds a timer.
@@ -38,7 +39,7 @@ public class Timer implements Runnable {
                 e.printStackTrace();
             }
                 System.out.print(this.toString());
-                this.update();
+                this.increment();
         }
     }
 
@@ -114,7 +115,7 @@ public class Timer implements Runnable {
     /**
      * Updates the timer.
      */
-    protected void update() {
+    protected void increment() {
         this.checkSeconds();
     }
 
@@ -129,16 +130,7 @@ public class Timer implements Runnable {
     }
 
     /**
-     * Sets the status of the timer.
-     * 
-     * @param status
-     *      thread's status
-     */
-    public void setRunningStatus(final boolean status) {
-        this.running = status;
-    }
-
-    /**
+     * Returns the current status of the timer.
      * 
      * @return the status
      */
@@ -147,30 +139,37 @@ public class Timer implements Runnable {
     }
 
     /**
-     * Sets a flag that stops the timer.
+     * Sets the flag that stops the timer.
      */
     public void stop() {
-        this.setRunningStatus(false);
+        this.running = false;
+    } 
+
+    /**
+     * Returns whether the timer is paused or not.
+     * @return the status of the pause
+     */
+    public boolean isPaused() {
+        return pause;
     }
 
     /**
      * Pauses the timer until it's notified.
-     * 
-     * @throws InterruptedException
-     *      if the thread is interrupted while waiting
      */
-    public void pause() throws InterruptedException {
-        /*mettere un while con un flag per evitare che esca da solo dalla wait*/
-        this.wait();
+    public void pause() {
+        this.pause = true;
     }
 
     /**
      * Restarts the timer when it's paused.
      */
     public void restart() {
-        this.notifyAll();
+        this.pause = false;
     }
 
+    /**
+     * Converts the timer to a string.
+     */
     @Override
     public String toString() {
         return Integer.toString(hours) + " : " + Integer.toString(minutes) + " : " + Integer.toString(seconds);
