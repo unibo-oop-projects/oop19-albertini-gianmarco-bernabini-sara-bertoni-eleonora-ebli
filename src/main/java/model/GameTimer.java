@@ -12,7 +12,6 @@ public class GameTimer extends Timer {
 
     private static final int IN_BETWEEN_PAUSE = 3000;
     private volatile boolean wordSetPause;
-    private volatile boolean decreasing;
     private volatile Score globalScore;
 
     /**
@@ -26,41 +25,8 @@ public class GameTimer extends Timer {
         this.globalScore = score;
     }
 
-    /**
-     * Sleeps for a second, then decreases the score and updates
-     * the timer. If the current set of words has ended, it pauses for a few seconds.
-     */
-    @Override
-    public void run() {
-        while (super.isRunning()) {
-            try {
-                super.sleepForASecond();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            synchronized (globalScore) {
-                if (this.decreasing) {
-                    globalScore.decreaseScore();
-                }
-                super.update();
-                System.out.print(this.toString());
-                this.checkWordSetPause();
-            }
-        }
-    }
-
     private void inBetweenPause() throws InterruptedException {
         Thread.sleep(IN_BETWEEN_PAUSE);
-    }
-
-    /**
-     * Sets whether the game is on in-between pause between two sets.
-     * 
-     * @param status
-     *          the status of the pause
-     */
-    public void setWordSetPause(final boolean status) {
-        this.wordSetPause = status;
     }
 
     private void checkWordSetPause() {
@@ -74,10 +40,40 @@ public class GameTimer extends Timer {
         }
     }
 
+//    public boolean isWordSetPause() {
+//        return wordSetPause;
+//    }
+
     /**
-     * Sets the flag that notifies the timer to start decreasing the score.
+     * Sets whether the game is on in-between pause between two sets.
+     * 
+     * @param status
+     *          the status of the pause
      */
-    public void startDecreasing() {
-        this.decreasing = true;
+    public void setWordSetPause(final boolean status) {
+        this.wordSetPause = status;
+    }
+ 
+    private synchronized void update() {
+        try {
+            super.sleepForASecond();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        globalScore.decreaseScore();
+        super.increment();
+        System.out.print(this.toString());
+        this.checkWordSetPause();
+    }
+
+    /**
+     * Sleeps for a second, then decreases the score and updates
+     * the timer. If the current set of words has ended, it pauses for a few seconds.
+     */
+    @Override
+    public void run() {
+        while (this.isRunning()) {
+            this.update();
+        }
     }
 }

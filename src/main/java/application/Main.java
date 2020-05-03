@@ -27,9 +27,18 @@ public final class Main extends Application {
         return primaryStage;
     }
 
+    /**
+     * Sets the primary stage.
+     * 
+     * @param stage to set
+     */
+    public static void setPrimaryStage(final Stage stage) {
+        primaryStage = stage;
+    }
+
     @Override
     public void start(final Stage stage) throws Exception {
-        Main.primaryStage = stage;
+        setPrimaryStage(stage);
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
         // Stage configuration

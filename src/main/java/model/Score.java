@@ -9,7 +9,7 @@ public class Score {
 
     private static final int LETTER_VALUE = 2;
     private static final int DECREASING_VALUE = -1;
-    private int score;
+    private int globalScore;
     private int combo;
 
     /**
@@ -17,24 +17,26 @@ public class Score {
      */
     public Score() {
         this.combo = 1;
-        this.score = 0;
+        this.globalScore = 0;
     }
 
     /**
+     * Returns the current score.
      * 
      * @return score
      */
     public int getScore() {
-        return score;
+        return globalScore;
     }
 
     /**
+     * Sets a new score.
      * 
      * @param score
      *          the new score to set
      */
     public void setScore(final int score) {
-        this.score = score;
+        this.globalScore = score;
     }
 
     /**
@@ -63,11 +65,30 @@ public class Score {
      * Decreases the score of a specified value.
      */
     public void decreaseScore() {
-        this.setPoints(DECREASING_VALUE);
+        if (this.globalScore > 0) {
+            this.setPoints(DECREASING_VALUE);
+        }
     }
 
+    /**
+     * Increments the combo.
+     */
+    public void incCombo() {
+        this.combo++;
+    }
+
+    /**
+     * Resets the combo.
+     */
+    public void resetCombo() {
+        this.combo = 1;
+    }
+
+    /**
+     * Converts the score to a string.
+     */
     @Override
     public String toString() {
-        return Integer.toString(score);
+        return Integer.toString(globalScore);
     }
 }
