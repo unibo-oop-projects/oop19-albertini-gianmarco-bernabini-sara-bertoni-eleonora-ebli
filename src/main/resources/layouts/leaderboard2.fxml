@@ -8,9 +8,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUILeaderboardController">
+<AnchorPane prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUILeaderboardController">
    <children>
-      <ImageView pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="800.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/prova.jpg" />
          </image>
@@ -44,6 +44,9 @@
                      <GridPane.margin>
                         <Insets right="50.0" />
                      </GridPane.margin>
+                     <tooltip>
+                        <Tooltip anchorLocation="WINDOW_TOP_RIGHT" text="Empty Tooltip" />
+                     </tooltip>
                   </Button>
                </children>
                <opaqueInsets>
@@ -60,10 +63,10 @@
          <center>
             <TableView fx:id="leaderboardTable" blendMode="MULTIPLY" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
               <columns>
-                <TableColumn fx:id="positionClmn" editable="false" prefWidth="75.0" text="Position" />
-                  <TableColumn fx:id="nameClmn" prefWidth="75.0" text="Name" />
-                <TableColumn fx:id="timeClmn" prefWidth="75.0" text="Time" />
-                  <TableColumn fx:id="scoreClmn" prefWidth="75.0" text="Score" />
+                <TableColumn fx:id="positionClmn" editable="false" prefWidth="75.0" sortable="false" text="Position" />
+                  <TableColumn fx:id="nameClmn" editable="false" prefWidth="75.0" sortable="false" text="Name" />
+                <TableColumn fx:id="timeClmn" editable="false" prefWidth="75.0" sortable="false" text="Time" />
+                  <TableColumn fx:id="scoreClmn" editable="false" prefWidth="75.0" sortable="false" text="Score" />
               </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

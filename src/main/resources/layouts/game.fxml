@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import java.lang.*?>
@@ -32,7 +33,7 @@
       </GridPane>
    </top>
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="vrtBox" alignment="CENTER" fillWidth="false" layoutX="381.0" layoutY="202.0" spacing="50.0" BorderPane.alignment="CENTER">
          <children>
             <Label fx:id="readyLbl" text="Are you ready to play?" />
             <Button fx:id="readyBtn" onMouseClicked="#readyBtnOnClickHandler" text="Let's start!" />
