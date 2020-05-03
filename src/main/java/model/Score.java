@@ -42,22 +42,18 @@ public class Score {
     /**
      * Adds points to the global score.
      * 
-     * @param amount
+     * @param letters
      *          the points to add to the score
      */
-    public void setPoints(final int amount) {
-        this.setScore(this.getScore() + amount);
+    public void setPoints(final int letters) {
+        this.setScore(this.getScore() + this.computePoints(letters));
     }
 
-    /**
+    /*
      * Computes how many points made the user based on the number of letters,
      * the score of a letter and the current combo.
-     * 
-     * @param letters
-     *          the number of letters of a word entered correctly by the user
-     * @return the computed points
      */
-    public int computePoints(final int letters) {
+    private int computePoints(final int letters) {
         return letters * LETTER_VALUE * this.combo;
     }
 
