@@ -6,12 +6,11 @@ import javafx.util.Pair;
 
 //devi importare personaggio e punteggio, generatore(per il set a cui aggiungo, tolgo)!
 
+//SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
 public class WordImpl {
     //aggiungo la parola al set di parole in word
-/**
- * @javadoc
- * 
- */
+
+    private static final int COMBO_DEFAULT = 1;
     private char firstLetter; 
     private String word;
     private boolean isActive;
@@ -30,9 +29,7 @@ public class WordImpl {
         this.speed = speed;
         this.position = position;
     }
-//    //aggiungo il thread alla parola DUBBI GRANDI!!!1
-    private Threads thread = new ThreadsImpl();
-    { thread.run(); }
+
     /**
      * @return a 
      */
@@ -124,16 +121,16 @@ public class WordImpl {
         int point;
         if (this.length == this.typed) {
           combo++;
-          personaggio.changeAim(); //da attivo per quella parola lo disattivo
-          point = points.setPoints(this.typed, combo);
+         /**!?!?*/ unicorn.changeAim(); //da attivo per quella parola lo disattivo
+          point = globalScore.setPoints(this.typed);
           wordSet.remove(this.word);
         }
         if (this.length > this.typed) {
-            error(combo);
+            combo = COMBO_DEFAULT;
             this.length = this.length - this.typed;
             this.typed = 0;
             this.isActive = false;
-            point = points.setPoints(this.typed, combo);
+            point = globalScore.setPoints(this.typed, combo);
         }
         return point;
     }
@@ -146,18 +143,16 @@ public class WordImpl {
             //il settagio del personaggio lo faccio in changeActive
 
         } else {
-            //flag!?
             throw new IllegalArgumentException();
             //System.out.println("non sono la parola su cui stai lavorando");
         }
     }
     /**
      * 
-     * @param word
      * @return the first letter of the word
      */
-    public char pickFirstLetter(final String word) {
-      return word.charAt(0);
+    public char pickFirstLetter() {
+      return this.word.charAt(0);
     }
 
     /**
@@ -169,7 +164,4 @@ public class WordImpl {
         setWord.add(word);
     }
 
-    private void error(int combo) {
-         combo = 1;
-    }
 }
