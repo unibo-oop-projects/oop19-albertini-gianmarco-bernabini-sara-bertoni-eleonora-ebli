@@ -1,26 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.image.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.media.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIExitController">
    <children>
-      <VBox fx:id="vertBox" alignment="CENTER" layoutX="640.0" layoutY="93.0" prefHeight="414.0" prefWidth="282.0" spacing="50.0">
-         <children>
-            <Button fx:id="continueBtn" mnemonicParsing="false" onMouseClicked="#continueBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Continue" />
-            <Button fx:id="tutorialBtn" mnemonicParsing="false" onMouseClicked="#tutorialBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Tutorial" />
-            <Button fx:id="menuBtn" mnemonicParsing="false" onMouseClicked="#menuBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Menù" />
-            <Button fx:id="exitBtn" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Exit" />
-         </children>
-      </VBox>
-      <ImageView fx:id="sadUni" fitHeight="276.0" fitWidth="262.0" layoutX="423.0" layoutY="154.0">
+      <ImageView fx:id="backgroundImage" fitHeight="327.0" fitWidth="265.0" layoutX="672.0" layoutY="101.0">
          <image>
-            <Image url="@../../../../../../images/waiting.png" />
+            <Image url="@../images/sad.jpg" />
          </image>
       </ImageView>
+      <Text fx:id="sureText" fill="#c724a8" layoutX="405.0" layoutY="152.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Are you sure?!" wrappingWidth="276.0546875">
+         <font>
+            <Font name="Ravie" size="56.0" />
+         </font></Text>
+      <Button fx:id="noBtn" layoutX="398.0" layoutY="339.0" onMouseClicked="#noBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="No..." />
+      <Button fx:id="yesBtn" layoutX="604.0" layoutY="339.0" onMouseClicked="#yesBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="YES" />
    </children>
 </AnchorPane>
