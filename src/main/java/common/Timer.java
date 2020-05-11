@@ -7,15 +7,17 @@ package common;
  */
 public class Timer implements Runnable {
 
-    private static final int ONE_SECOND_PAUSE = 1000;
-    private static final int MAX_SECONDS = 59;
-    private static final int MAX_MINUTES = 59;
+    private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
+    private static final int MAX_MINUTES = 59;
+    private static final int MAX_SECONDS = 59;
+    private static final int MAX_TENTHS = 9;
     private volatile boolean running;
     private volatile boolean pause;
     private int hours;
     private int minutes;
     private int seconds;
+    private int tenths;
 
     /**
      * Builds a timer.
@@ -24,6 +26,7 @@ public class Timer implements Runnable {
         this.hours = 0;
         this.minutes = 0;
         this.seconds = 0;
+        this.tenths = 0;
         this.running = true;
     }
 
@@ -55,6 +58,10 @@ public class Timer implements Runnable {
         this.seconds = 0;
     }
 
+    private void resetTenths() {
+        this.tenths = 0;
+    }
+
     private void incHours() {
         this.hours += 1;
     }
@@ -67,6 +74,10 @@ public class Timer implements Runnable {
         this.seconds += 1;
     }
 
+    private void incTenths() {
+        this.tenths += 1;
+    }
+
     private boolean hoursLimitReached() {
         return this.hours == MAX_HOURS;
     }
@@ -77,6 +88,10 @@ public class Timer implements Runnable {
 
     private boolean secondsLimitReached() {
         return this.seconds == MAX_SECONDS;
+    }
+
+    private boolean tenthsLimitReached() {
+        return this.tenths == MAX_TENTHS;
     }
 
     private void checkHours() {
@@ -106,17 +121,27 @@ public class Timer implements Runnable {
         }
     }
 
+    private void checkTenths() {
+        if (this.tenthsLimitReached()) {
+            this.resetTenths();
+            this.checkSeconds();
+        } else {
+            this.incTenths();
+        }
+    }
+
     private void reset() {
         this.resetHours();
         this.resetMinutes();
         this.resetSeconds();
+        this.resetTenths();
     }
 
     /**
      * Updates the timer.
      */
     protected void increment() {
-        this.checkSeconds();
+        this.checkTenths();
     }
 
     /**
@@ -126,7 +151,7 @@ public class Timer implements Runnable {
      *      if the thread is interrupted during the sleep
      */
     protected void sleepForASecond() throws InterruptedException {
-        Thread.sleep(ONE_SECOND_PAUSE);
+        Thread.sleep(ONE_TENTH_PAUSE);
     }
 
     /**
@@ -172,6 +197,7 @@ public class Timer implements Runnable {
      */
     @Override
     public String toString() {
-        return Integer.toString(hours) + " : " + Integer.toString(minutes) + " : " + Integer.toString(seconds);
+        return String.format("%02d", this.hours) + " : " + String.format("%02d", this.minutes)
+                + " : " + String.format("%02d", this.seconds) + " : " + String.format("%02d", this.tenths);
     }
 }
