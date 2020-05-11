@@ -32,14 +32,13 @@ public class GUIExitController {
      */
     @FXML
     public void noBtnOnClickHandler() throws IOException {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layout/menu.fxml"));
-        Scene gameScene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
+        final Scene gameScene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
         Main.getPrimaryStage().setTitle("Menu");
         Main.getPrimaryStage().setScene(gameScene);
         Main.getPrimaryStage().show();
     }
 
-    //rivedi per la menata!!!
     /**
      * 
      * @throws IOException
