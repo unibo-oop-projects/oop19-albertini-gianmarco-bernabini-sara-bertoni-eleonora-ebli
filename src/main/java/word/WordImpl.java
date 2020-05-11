@@ -118,7 +118,7 @@ public class WordImpl {
 
 //metodi
     private void changeActive(final Set<String> setWord) {
-        Score globalScore = new Score();
+        final Score globalScore = new Score();
         if (this.length == this.typed) {
           globalScore.incCombo();
           globalScore.setPoints(this.typed);
