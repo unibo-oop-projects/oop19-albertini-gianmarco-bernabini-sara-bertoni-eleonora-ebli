@@ -5,13 +5,14 @@ package common;
  * Models a timer which stops at 23:59:59.
  *
  */
-public class Timer implements Runnable {
+public abstract class Timer implements Runnable {
 
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
     private static final int MAX_MINUTES = 59;
     private static final int MAX_SECONDS = 59;
     private static final int MAX_TENTHS = 9;
+    private static final String STANDARD_FORMAT = "%02d";
     private volatile boolean running;
     private volatile boolean pause;
     private int hours;
@@ -34,17 +35,7 @@ public class Timer implements Runnable {
      * Runs the timer.
      */
     @Override
-    public void run() {
-        while (running) {
-            try {
-                this.sleepForASecond();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-                System.out.print(this.toString());
-                this.increment();
-        }
-    }
+    public abstract void run();
 
     private void resetHours() {
         this.hours = 0;
@@ -150,7 +141,7 @@ public class Timer implements Runnable {
      * @throws InterruptedException
      *      if the thread is interrupted during the sleep
      */
-    protected void sleepForASecond() throws InterruptedException {
+    protected void sleepForATenth() throws InterruptedException {
         Thread.sleep(ONE_TENTH_PAUSE);
     }
 
@@ -197,7 +188,7 @@ public class Timer implements Runnable {
      */
     @Override
     public String toString() {
-        return String.format("%02d", this.hours) + " : " + String.format("%02d", this.minutes)
-                + " : " + String.format("%02d", this.seconds) + " : " + String.format("%02d", this.tenths);
+        return String.format(STANDARD_FORMAT, this.hours) + " : " + String.format(STANDARD_FORMAT, this.minutes)
+                + " : " + String.format(STANDARD_FORMAT, this.seconds) + " : " + String.format(STANDARD_FORMAT, this.tenths);
     }
 }
