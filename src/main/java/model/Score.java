@@ -5,19 +5,33 @@ package model;
  * Models the score that can change through the game.
  *
  */
-public class Score {
+public final class Score {
 
     private static final int LETTER_VALUE = 2;
     private static final int DECREASING_VALUE = -1;
     private int globalScore;
     private int combo;
 
-    /**
-     * Builds the score for the game.
-     */
-    public Score() {
+    private static class LazyHolderScore {
+        private static final Score SINGLETON = new Score();
+    }
+
+    private Score() {
         this.combo = 1;
         this.globalScore = 0;
+    }
+
+    private int computePoints(final int letters) {
+        return letters * LETTER_VALUE * this.combo;
+    }
+
+    /**
+     * Returns the instance of this class.
+     * 
+     * @return the instance of this class
+     */
+    public static Score getScore() {
+        return LazyHolderScore.SINGLETON;
     }
 
     /**
@@ -25,8 +39,8 @@ public class Score {
      * 
      * @return score
      */
-    public int getScore() {
-        return globalScore;
+    public int getGlobalScore() {
+        return this.globalScore;
     }
 
     /**
@@ -46,15 +60,7 @@ public class Score {
      *          the points to add to the score
      */
     public void setPoints(final int letters) {
-        this.setScore(this.getScore() + this.computePoints(letters));
-    }
-
-    /*
-     * Computes how many points made the user based on the number of letters,
-     * the score of a letter and the current combo.
-     */
-    private int computePoints(final int letters) {
-        return letters * LETTER_VALUE * this.combo;
+        this.setScore(this.getGlobalScore() + this.computePoints(letters));
     }
 
     /**
@@ -80,9 +86,6 @@ public class Score {
         this.combo = 1;
     }
 
-    /**
-     * Converts the score to a string.
-     */
     @Override
     public String toString() {
         return Integer.toString(globalScore);

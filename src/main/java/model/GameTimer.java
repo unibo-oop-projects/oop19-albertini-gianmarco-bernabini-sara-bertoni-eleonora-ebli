@@ -8,21 +8,18 @@ import common.Timer;
  * which decreases the score of one point every second.
  *
  */
-public class GameTimer extends Timer {
+public final class GameTimer extends Timer {
 
     private static final int IN_BETWEEN_PAUSE = 3000;
     private volatile boolean wordSetPause;
     private volatile Score globalScore;
 
-    /**
-     * Builds the timer for the game.
-     * 
-     * @param score
-     *          the global score to decrease every second
-     */
-    public GameTimer(final Score score) {
+    private static class LazyHolderGameTimer {
+        private static final GameTimer SINGLETON = new GameTimer();
+    }
+    private GameTimer() {
         super();
-        this.globalScore = score;
+        this.globalScore = Score.getScore();
     }
 
     private void inBetweenPause() throws InterruptedException {
@@ -42,7 +39,7 @@ public class GameTimer extends Timer {
  
     private synchronized void update() {
         try {
-            super.sleepForASecond();
+            super.sleepForATenth();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -50,6 +47,15 @@ public class GameTimer extends Timer {
         super.increment();
         System.out.print(this.toString() + "\n");
         this.checkWordSetPause();
+    }
+
+    /**
+     * Returns the instance of this class.
+     * 
+     * @return the instance of this class
+     */
+    public static GameTimer getGameTimer() {
+        return LazyHolderGameTimer.SINGLETON;
     }
 
     /**
