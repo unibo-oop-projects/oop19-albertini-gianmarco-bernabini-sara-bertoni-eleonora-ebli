@@ -46,8 +46,8 @@ public final class GUIGameController {
     @FXML
     public void readyBtnOnClickHandler() {
         vrtBox.setVisible(false);
-        final Score score = new Score();
-        final GameTimer timer = new GameTimer(score);
+        final Score score = Score.getScore();
+        final GameTimer timer = GameTimer.getGameTimer();
         final Thread timerThread = new Thread(timer);
         timerThread.start();
         new Thread(() -> {
