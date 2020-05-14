@@ -3,10 +3,9 @@ package model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Comparator;
 import java.util.List;
-import java.util.Spliterator;
-import java.util.stream.Stream;
-
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -24,46 +23,62 @@ public class LeaderboardTest {
     private static Player p4;
     private static Player p5;
 
-
+    /**
+     * 
+     */
     @BeforeAll
-    public static void setup() {
+    public static void prepare() {
         lb = Leaderboard.getLeaderboard();
-        p1 = Player.createPlayer("00:01", 10, lb);
-        p2 = Player.createPlayer("00:02", 2, lb);
-        p3 = Player.createPlayer("00:03", 5, lb);
-        p4 = Player.createPlayer("00:04", 20, lb);
-        p5 = Player.createPlayer("00:05", 100, lb);
+        p1 = new Player("p1", "10:01", 10);
+        lb.addPlayer(p1);
+        p2 = new Player("p2", "00:02", 2);
+        lb.addPlayer(p2);
+        p3 = new Player("p3", "00:03", 5);
+        lb.addPlayer(p3);
+        p4 = new Player("p4", "00:04", 10);
+        lb.addPlayer(p4);
+        p5 = new Player("p5", "00:05", 100);
+        lb.addPlayer(p5);
+        System.out.println(p1.getFinalScore() + p1.getGameTimer() + p1.getNickname() + p1.getPosition());
+        System.out.println(p2.getFinalScore() + p2.getGameTimer() + p2.getNickname() + p2.getPosition());
+        System.out.println(p3.getFinalScore() + p3.getGameTimer() + p3.getNickname() + p3.getPosition());
+        System.out.println(p4.getFinalScore() + p4.getGameTimer() + p4.getNickname() + p4.getPosition());
+        System.out.println(p5.getFinalScore() + p5.getGameTimer() + p5.getNickname() + p5.getPosition());
     }
 
+    /**
+     * 
+     */
     @Test
     public void testAddPlayerAndGetPlayersList() {
-        lb.addPlayer(p1);
-        lb.addPlayer(p2);
-        lb.addPlayer(p3);
-        lb.addPlayer(p4);
-        lb.addPlayer(p5);
-        List<Player> list = lb.getPlayersList();
-        for (Player p : list) {
+        final List<Player> list = lb.getPlayersList();
+        for (final Player p : list) {
             assertTrue(list.contains(p));
         }
     }
 
+    /**
+     * 
+     */
     @Test
-    public void testGetSortedPlayersStream() {
-        Stream<Player> stream = lb.getSortedPlayersStream();
-        assertTrue(stream.spliterator().hasCharacteristics(Spliterator.SORTED));
+    public void testGetSortedPlayersList() {
+        final List<Player> orderedList = lb.getSortedPlayersList();
+        final List<Player> list = lb.getPlayersList();
+//        assertEquals(orderedList, list.stream().sorted(new Comparator<Player>() {
+//                @Override
+//                public int compare(final Player p1, final Player p2) {
+//                    return p2.compareTo(p1);
+//                }
+//            }).collect(Collectors.toList()));
+//        assertTrue(list.stream().spliterator().hasCharacteristics(Spliterator.SORTED));
     }
 
+    /**
+     * 
+     */
     @Test
     public void testCountPlayers() {
-        long count = lb.countPlayers();
+        final long count = lb.countPlayers();
         assertEquals(5L, count);
-    }
-
-    @Test
-    public void testUpdatePlayersPosition() {
-        Player p6 = Player.createPlayer("00:06", 50, lb);
-        lb.addPlayer(p6);
-        assertEquals(2, p6.getPosition());
     }
 }
