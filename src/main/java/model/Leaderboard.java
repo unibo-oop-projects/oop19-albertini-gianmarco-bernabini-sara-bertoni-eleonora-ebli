@@ -1,18 +1,20 @@
 package model;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Stream;
-
+import java.util.stream.Collectors;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonIOException;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
+import com.google.gson.stream.JsonReader;
 
 /**
  * 
@@ -30,12 +32,18 @@ public class Leaderboard {
     }
 
     private void createFile() {
-        if (directory.mkdir()) {
+        if (directory.mkdir() || !file.exists()) {
             try {
                 file.createNewFile();
             } catch (IOException e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    private void checkFile() {
+        if (!file.exists()) {
+            this.createFile();
         }
     }
 
@@ -56,11 +64,14 @@ public class Leaderboard {
      */
     public void addPlayer(final Player p) {
         final Gson gson = new Gson();
-        if (!file.exists()) {
-            this.createFile();
-        }
+        final List<Player> playersList = this.getPlayersList();
+        playersList.add(p);
+        final String json = gson.toJson(playersList);
+        this.checkFile();
         try {
-            gson.toJson(p, new FileWriter(directory.toString() + File.separator + FILE_NAME));
+            final FileWriter writer = new FileWriter(file);
+            writer.write(json);
+            writer.close();
         } catch (JsonIOException | IOException e) {
             e.printStackTrace();
         }
@@ -74,10 +85,19 @@ public class Leaderboard {
     public List<Player> getPlayersList() {
         final Gson gson = new Gson();
         List<Player> playersList = new ArrayList<>();
+        this.checkFile();
         try {
-            playersList = gson.fromJson(new FileReader(directory.toString() + File.separator + FILE_NAME),
+            final JsonReader jsonReader = new JsonReader(new FileReader(file));
+            final JsonElement js = JsonParser.parseReader(jsonReader);
+            if (js.isJsonObject()) {
+                final JsonObject jsonObject = js.getAsJsonObject();
+                playersList.add(gson.fromJson(jsonObject, Player.class));
+            } else if (js.isJsonArray()) {
+                playersList = gson.fromJson(js,
                         new TypeToken<List<Player>>() { }.getType());
-        } catch (JsonSyntaxException | JsonIOException | FileNotFoundException e) {
+            }
+            jsonReader.close();
+        } catch (JsonSyntaxException | JsonIOException | IOException e) {
             e.printStackTrace();
         }
         if (playersList.isEmpty()) {
@@ -91,18 +111,18 @@ public class Leaderboard {
      * 
      * @return the sorted list of players
      */
-    public Stream<Player> getSortedPlayersStream() {
-        if (!this.getPlayersList().isEmpty()) {
+    public List<Player> getSortedPlayersList() {
+//        if (!this.getPlayersList().isEmpty()) {
             final List<Player> sortedPlayersList = this.getPlayersList();
             return sortedPlayersList.stream().sorted(new Comparator<Player>() {
                 @Override
                 public int compare(final Player p1, final Player p2) {
                     return p2.compareTo(p1);
                 }
-            });
-        } else {
-            return Stream.empty();
-        }
+            }).collect(Collectors.toList());
+//        } else {
+//            return sortedPlayersList;
+//        }
     }
 
     /**
@@ -113,17 +133,5 @@ public class Leaderboard {
     public long countPlayers() {
         final List<Player> playersList = this.getPlayersList();
         return playersList.stream().count();
-    }
-
-    /**
-     * Updates the players' positions after adding a new player.
-     * 
-     * @param p
-     *      the new player
-     */
-    public void updatePlayersPosition(final Player p) {
-        final Stream<Player> sortedPlayerStream = this.getSortedPlayersStream();
-        sortedPlayerStream.filter((player) -> player.getFinalScore() < p.getFinalScore())
-                          .forEach((player) -> player.incPosition());
     }
 }

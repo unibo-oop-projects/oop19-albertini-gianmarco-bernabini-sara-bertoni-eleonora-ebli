@@ -1,7 +1,6 @@
 package model;
 
-import java.util.Optional;
-import java.util.stream.Stream;
+import java.util.List;
 
 /**
  * 
@@ -11,54 +10,55 @@ import java.util.stream.Stream;
  */
 public final class Player implements Comparable<Player> {
 
-    private String nickname;
+    private final String nickname;
     private final String gameTimer;
     private final int finalScore;
-    private int position;
-
-    private Player(final String gameTimer, final int finalScore) {
-        this.gameTimer = gameTimer;
-        this.finalScore = finalScore;
-    }
-
-    private void setPosition(final Leaderboard lb) {
-        final Stream<Player> sortedPlayerStream = lb.getSortedPlayersStream();
-        final Optional<Player> replacement = sortedPlayerStream.filter((player) -> player.getFinalScore() <= this.getFinalScore()).findFirst();
-        if (!replacement.isEmpty()) {
-            this.position = replacement.get().getPosition();
-            lb.updatePlayersPosition(this);
-        } else {
-            this.position = 1;
-        } 
-    }
 
     /**
-     * Builds a new player and computes his position based on the leaderboard.
+     * Builds a new player.
      * 
+     * @param nickname
+     *      nickname of the player
      * @param gameTimer
      *      time of the game
      * @param finalScore
      *      the final score
-     * @param lb
-     *      the leaderboard
-     * @return p
-     *      the new player
      */
-    public static Player createPlayer(final String gameTimer, final int finalScore, final Leaderboard lb) {
-        final Player p = new Player(gameTimer, finalScore);
-        p.setPosition(lb);
-        return p;
+    public Player(final String nickname, final String gameTimer, final int finalScore) {
+        this.nickname = nickname;
+        this.gameTimer = gameTimer;
+        this.finalScore = finalScore;
     }
 
-    /**
-     * Sets the nickname of the player.
-     *
-     * @param s
-     *      name of the player
-     */
-    public void setNickname(final String s) {
-        this.nickname = s;
+    private long getAllPrevPlayers() {
+        final Leaderboard lb = Leaderboard.getLeaderboard();
+        final List<Player> sortedPlayersList = lb.getSortedPlayersList();
+        return sortedPlayersList.stream().filter((player) -> player.getFinalScore() > this.getFinalScore()).count();
     }
+
+    private Player getPrevPlayer() {
+        final Leaderboard lb = Leaderboard.getLeaderboard();
+        final List<Player> sortedPlayersList = lb.getSortedPlayersList();
+        final long positions = this.getAllPrevPlayers();
+        return sortedPlayersList.stream().filter((player) -> player.getFinalScore() > this.getFinalScore()).skip(positions - 1).findFirst().get();
+    }
+
+//    /**
+//     * Builds a new player.
+//     * 
+//     * @param nickname
+//     *      nickname of the player
+//     * @param gameTimer
+//     *      time of the game
+//     * @param finalScore
+//     *      the final score
+//     * @return p
+//     *      the new player
+//     */
+//    public static Player createPlayer(final String nickname, final String gameTimer, final int finalScore) {
+//        final Player p = new Player(nickname, gameTimer, finalScore);
+//        return p;
+//    }
 
     /**
      * Returns the nickname of this player.
@@ -88,19 +88,23 @@ public final class Player implements Comparable<Player> {
     }
 
     /**
-     * Returns the final score of this player.
+     * Returns the current position of this player.
      * 
-     * @return the score
+     * @return the current position
      */
     public int getPosition() {
-        return this.position;
-    }
-
-    /**
-     * Increments the current position by one.
-     */
-    public void incPosition() {
-        this.position++;
+        final long positions = this.getAllPrevPlayers();
+        System.out.println(positions);
+        if (positions == 0) {
+            return 1;
+        } else {
+            final Player p = this.getPrevPlayer();
+            if (p.finalScore == this.finalScore) {
+                return (int) positions;
+            } else {
+                return (int) positions + 1;
+            }
+        }
     }
 
     @Override
