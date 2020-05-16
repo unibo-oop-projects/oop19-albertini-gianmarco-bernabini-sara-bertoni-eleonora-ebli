@@ -37,7 +37,7 @@ public final class Main extends Application {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
         final Scene scene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
         // Stage configuration
-        stage.setTitle("JavaFX - Complete Example");
+        stage.setTitle("UNItype");
         stage.setScene(scene);
         stage.show();
     }

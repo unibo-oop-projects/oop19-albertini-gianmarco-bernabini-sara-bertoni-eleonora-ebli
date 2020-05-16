@@ -1,16 +1,16 @@
 package word;
 
 import java.util.Set;
-
+import model.Score; 
+import model.World;
 import javafx.util.Pair;
 
-//devi importare personaggio e punteggio, generatore(per il set a cui aggiungo, tolgo)!
+//devi importare personaggio e generatore(per il set a cui aggiungo, tolgo)!
 
 //SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
 public class WordImpl {
     //aggiungo la parola al set di parole in word
 
-    private static final int COMBO_DEFAULT = 1;
     private char firstLetter; 
     private String word;
     private boolean isActive;
@@ -117,29 +117,28 @@ public class WordImpl {
     }
 
 //metodi
-    private int changeActive(final int combo) {
-        int point;
+    private void changeActive(final Set<String> setWord) {
+        final Score globalScore = new Score();
         if (this.length == this.typed) {
-          combo++;
-         /**!?!?*/ unicorn.changeAim(); //da attivo per quella parola lo disattivo
-          point = globalScore.setPoints(this.typed);
-          wordSet.remove(this.word);
+          globalScore.incCombo();
+          globalScore.setPoints(this.typed);
+          setWord.remove(this.word);
         }
         if (this.length > this.typed) {
-            combo = COMBO_DEFAULT;
+            globalScore.resetCombo();
             this.length = this.length - this.typed;
             this.typed = 0;
             this.isActive = false;
-            point = globalScore.setPoints(this.typed, combo);
+            globalScore.setPoints(this.typed);
         }
-        return point;
-    }
+        //unicorn.changeAim(); //da attivo per quella parola lo disattivo
+     }
 
-    private void isHit(final int combo) {
+    private void isHit(final Set<String> setWord) {
         if (this.isActive) {
             this.typed++;
             this.firstLetter = word.charAt(this.typed);
-            changeActive(combo);
+            changeActive(setWord);
             //il settagio del personaggio lo faccio in changeActive
 
         } else {
