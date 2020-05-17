@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+
+<VBox alignment="CENTER" fillWidth="false" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIPopupController">
+   <children>
+      <Label text="Hi, wanna get a higher score?" />
+      <TextArea editable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;&#10;&#10;" wrapText="true" VBox.vgrow="ALWAYS" />
+      <Button fx:id="closeBtn" mnemonicParsing="false" onMouseClicked="#closeBtnOnClickHandler" text="Close" />
+   </children>
+</VBox>
