@@ -2,10 +2,10 @@ package common;
 
 /**
  * 
- * Models a timer which stops at 23:59:59.
+ * Models a timer which stops at 23:59:59:09.
  *
  */
-public abstract class Timer implements Runnable {
+public abstract class Timer implements Runnable, Comparable<Timer> {
 
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
@@ -128,6 +128,14 @@ public abstract class Timer implements Runnable {
         this.resetTenths();
     }
 
+    private int compareSec(final Timer t) {
+        return (this.seconds != t.seconds) ? this.seconds - t.seconds : this.tenths - t.tenths;
+    }
+
+    private int compareMin(final Timer t) {
+        return (this.minutes != t.minutes) ? this.minutes - t.minutes : this.compareSec(t);
+    }
+
     /**
      * Updates the timer.
      */
@@ -181,6 +189,11 @@ public abstract class Timer implements Runnable {
      */
     public void restart() {
         this.pause = false;
+    }
+
+    @Override
+    public final int compareTo(final Timer t) {
+        return (this.hours != t.hours) ? this.hours - t.hours : this.compareMin(t);
     }
 
     /**
