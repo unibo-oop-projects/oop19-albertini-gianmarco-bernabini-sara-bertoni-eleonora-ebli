@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.media.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIPause1Controller">
+   <children>
+      <VBox fx:id="vertBox" alignment="CENTER" layoutX="640.0" layoutY="93.0" prefHeight="414.0" prefWidth="282.0" spacing="50.0">
+         <children>
+            <Button fx:id="continueBtn" mnemonicParsing="false" onMouseClicked="#continueBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Continue" />
+            <Button fx:id="tutorialBtn" mnemonicParsing="false" onMouseClicked="#tutorialBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Tutorial" />
+            <Button fx:id="menuBtn" mnemonicParsing="false" onMouseClicked="#menuBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Menù" />
+            <Button fx:id="exitBtn" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Exit" />
+         </children>
+      </VBox>
+      <ImageView fx:id="sadUni" fitHeight="276.0" fitWidth="262.0" layoutX="429.0" layoutY="216.0">
+         <image>
+            <Image url="@../../../../../../images/waiting.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="pauseLbl" layoutX="452.0" layoutY="118.0" prefHeight="85.0" prefWidth="231.0" text="Pause" textFill="#c724a8">
+         <font>
+            <Font name="Ravie" size="58.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
