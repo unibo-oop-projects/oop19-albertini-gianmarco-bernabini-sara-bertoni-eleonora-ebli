@@ -25,6 +25,10 @@ public final class Score {
         return letters * LETTER_VALUE * this.combo;
     }
 
+    private void resetGlobalScore() {
+        this.globalScore = 0;
+    }
+
     /**
      * Returns the instance of this class.
      * 
@@ -44,23 +48,13 @@ public final class Score {
     }
 
     /**
-     * Sets a new score.
-     * 
-     * @param score
-     *          the new score to set
-     */
-    public void setScore(final int score) {
-        this.globalScore = score;
-    }
-
-    /**
      * Adds points to the global score.
      * 
      * @param letters
      *          the points to add to the score
      */
     public void setPoints(final int letters) {
-        this.setScore(this.getGlobalScore() + this.computePoints(letters));
+        this.globalScore += this.computePoints(letters);
     }
 
     /**
@@ -84,6 +78,14 @@ public final class Score {
      */
     public void resetCombo() {
         this.combo = 1;
+    }
+
+    /**
+     * Resets the global score and the combo.
+     */
+    public void reset() {
+        this.resetGlobalScore();
+        this.resetCombo();
     }
 
     @Override
