@@ -1,11 +1,9 @@
 package application;
 
+import controllers.SceneFactory;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
-import view.PreferredSceneSize;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -13,6 +11,13 @@ import view.PreferredSceneSize;
 public final class Main extends Application {
 
     private static Stage primaryStage;
+//    private static Leaderboard lb = Leaderboard.getLeaderboard();
+//    private static GameTimer gm;
+//    private static Player p1;
+//    private static Player p2;
+//    private static Player p3;
+//    private static Player p4;
+//    private static Player p5;
 
     /**
      * 
@@ -34,12 +39,21 @@ public final class Main extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         setPrimaryStage(stage);
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
-        final Scene scene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
-        // Stage configuration
-        stage.setTitle("JavaFX - Complete Example");
-        stage.setScene(scene);
-        stage.show();
+        stage.setTitle("UNItype - Typing and Spelling");
+        stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
+        SceneFactory.createScene("menu");
+
+//        gm = GameTimer.getGameTimer();
+//        p1 = new Player("p1", gm, 10);
+//        lb.addPlayer(p1);
+//        p2 = new Player("p2", gm, 2);
+//        lb.addPlayer(p2);
+//        p3 = new Player("p3", gm, 5);
+//        lb.addPlayer(p3);
+//        p4 = new Player("p4", gm, 20);
+//        lb.addPlayer(p4);
+//        p5 = new Player("p5", gm, 100);
+//        lb.addPlayer(p5);
     }
 
     /**

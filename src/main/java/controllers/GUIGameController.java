@@ -1,7 +1,11 @@
 package controllers;
 
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -12,7 +16,7 @@ import model.Score;
  * The Controller related to the main.fxml GUI.
  *
  */
-public final class GUIGameController {
+public final class GUIGameController implements Initializable {
 
     @FXML
     private Button backBtn;
@@ -60,7 +64,6 @@ public final class GUIGameController {
                     try {
                         Thread.sleep(100);
                     } catch (InterruptedException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     } 
                 } 
@@ -98,5 +101,13 @@ public final class GUIGameController {
 //            timer.stop();
 //           Thread.currentThread().interrupt();
 //        }).start();
+    }
+
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
+        final Score score = Score.getScore();
+        final GameTimer timer = GameTimer.getGameTimer();
+        timerLbl.setText(timer.toString());
+        scoreLbl.setText(score.toString());
     }
 }
