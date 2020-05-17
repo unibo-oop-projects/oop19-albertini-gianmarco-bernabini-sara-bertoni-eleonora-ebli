@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonIOException;
@@ -66,12 +65,13 @@ public class Leaderboard {
         final Gson gson = new Gson();
         final List<Player> playersList = this.getPlayersList();
         playersList.add(p);
+//        this.sortPlayersList(playersList);
+//        playersList.forEach((player) -> player.setPosition());
         final String json = gson.toJson(playersList);
         this.checkFile();
-        try {
-            final FileWriter writer = new FileWriter(file);
+        try (FileWriter writer = new FileWriter(file)) {
             writer.write(json);
-            writer.close();
+            writer.flush();
         } catch (JsonIOException | IOException e) {
             e.printStackTrace();
         }
@@ -86,8 +86,7 @@ public class Leaderboard {
         final Gson gson = new Gson();
         List<Player> playersList = new ArrayList<>();
         this.checkFile();
-        try {
-            final JsonReader jsonReader = new JsonReader(new FileReader(file));
+        try (JsonReader jsonReader = new JsonReader(new FileReader(file))) {
             final JsonElement js = JsonParser.parseReader(jsonReader);
             if (js.isJsonObject()) {
                 final JsonObject jsonObject = js.getAsJsonObject();
@@ -96,42 +95,54 @@ public class Leaderboard {
                 playersList = gson.fromJson(js,
                         new TypeToken<List<Player>>() { }.getType());
             }
-            jsonReader.close();
         } catch (JsonSyntaxException | JsonIOException | IOException e) {
             e.printStackTrace();
-        }
-        if (playersList.isEmpty()) {
-            return new ArrayList<Player>();
         }
         return playersList;
     }
 
     /**
-     * Returns a sorted stream of the players' list.
+     * 
+     * @param playersList
+     *      the list to sort
+     */
+    public void sortPlayersList(final List<Player> playersList) {
+        playersList.sort(new Comparator<Player>() {
+            @Override
+            public int compare(final Player p1, final Player p2) {
+                return p1.compareTo(p2);
+            }
+        });
+    }
+
+    /**
+     * Returns a sorted list of the players.
      * 
      * @return the sorted list of players
      */
     public List<Player> getSortedPlayersList() {
-//        if (!this.getPlayersList().isEmpty()) {
-            final List<Player> sortedPlayersList = this.getPlayersList();
-            return sortedPlayersList.stream().sorted(new Comparator<Player>() {
-                @Override
-                public int compare(final Player p1, final Player p2) {
-                    return p2.compareTo(p1);
-                }
-            }).collect(Collectors.toList());
-//        } else {
-//            return sortedPlayersList;
-//        }
+        final Leaderboard lb = Leaderboard.getLeaderboard();
+        final List<Player> sortedPlayersList = lb.getPlayersList();
+        this.sortPlayersList(sortedPlayersList);
+        return sortedPlayersList;
     }
 
+//    /**
+//     * Returns the number of players in the leaderboard.
+//     * 
+//     * @return the sorted list of players
+//     */
+//    public long countPlayers() {
+//        final List<Player> playersList = this.getPlayersList();
+//        return playersList.stream().count();
+//    }
+
     /**
-     * Returns the number of players in the leaderboard.
+     * Deletes the file.
      * 
-     * @return the sorted list of players
+     * @return true if the file is deleted
      */
-    public long countPlayers() {
-        final List<Player> playersList = this.getPlayersList();
-        return playersList.stream().count();
+    public boolean deleteLeaderboard() {
+        return this.file.delete();
     }
 }

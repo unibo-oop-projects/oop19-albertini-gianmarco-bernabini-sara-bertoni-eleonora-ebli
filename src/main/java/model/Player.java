@@ -8,10 +8,10 @@ import java.util.List;
  * Remembers the nickname, the time of the game and the final score.
  *
  */
-public final class Player implements Comparable<Player> {
+public class Player implements Comparable<Player> {
 
     private final String nickname;
-    private final String gameTimer;
+    private final GameTimer gameTimer;
     private final int finalScore;
 
     /**
@@ -24,7 +24,7 @@ public final class Player implements Comparable<Player> {
      * @param finalScore
      *      the final score
      */
-    public Player(final String nickname, final String gameTimer, final int finalScore) {
+    public Player(final String nickname, final GameTimer gameTimer, final int finalScore) {
         this.nickname = nickname;
         this.gameTimer = gameTimer;
         this.finalScore = finalScore;
@@ -74,7 +74,7 @@ public final class Player implements Comparable<Player> {
      * 
      * @return the time of the game
      */
-    public String getGameTimer() {
+    public GameTimer getGameTimer() {
         return this.gameTimer;
     }
 
@@ -93,6 +93,9 @@ public final class Player implements Comparable<Player> {
      * @return the current position
      */
     public int getPosition() {
+//        Leaderboard lb = Leaderboard.getLeaderboard();
+//        List<Player> sortedPlayersList = lb.getSortedPlayersList();
+//        return sortedPlayersList.indexOf(this) + 1;
         final long positions = this.getAllPrevPlayers();
         System.out.println(positions);
         if (positions == 0) {
@@ -108,12 +111,12 @@ public final class Player implements Comparable<Player> {
     }
 
     @Override
-    public int compareTo(final Player p) {
-        return p.finalScore - this.finalScore;
+    public final int compareTo(final Player p) {
+        return (p.finalScore != this.finalScore) ? p.finalScore - this.finalScore : this.gameTimer.compareTo(p.getGameTimer());
     }
 
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + finalScore;
@@ -121,7 +124,7 @@ public final class Player implements Comparable<Player> {
     }
 
     @Override
-    public boolean equals(final Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
