@@ -13,7 +13,6 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-
 <AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIMenuController">
    <children>
       <ImageView fitHeight="800.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="true">
@@ -31,7 +30,7 @@
                   <Glow />
                </effect>
             </Label>
-            <Button fx:id="startBtn" onMouseClicked="#startBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Start" textFill="WHITE">
+            <Button fx:id="startBtn" onMouseClicked="#startBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Start">
                <effect>
                   <DropShadow />
                </effect>
@@ -47,6 +46,11 @@
                </effect>
             </Button>
             <Button fx:id="settingsBtn" onMouseClicked="#settingsBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Settings">
+               <effect>
+                  <DropShadow />
+               </effect>
+            </Button>
+            <Button fx:id="exitBtn" mnemonicParsing="false" prefHeight="51.0" prefWidth="154.0" text="Exit">
                <effect>
                   <DropShadow />
                </effect>
