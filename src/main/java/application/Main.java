@@ -39,7 +39,6 @@ public final class Main extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         setPrimaryStage(stage);
-<<<<<<< HEAD
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
         SceneFactory.createScene("menu");
@@ -55,14 +54,6 @@ public final class Main extends Application {
 //        lb.addPlayer(p4);
 //        p5 = new Player("p5", gm, 100);
 //        lb.addPlayer(p5);
-=======
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
-        final Scene scene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
-        // Stage configuration
-        stage.setTitle("UNItype");
-        stage.setScene(scene);
-        stage.show();
->>>>>>> 06b842e22705489216289b5854341b90c20dd42f
     }
 
     /**
