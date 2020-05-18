@@ -31,7 +31,7 @@ public class WordImpl {
     }
 
     /**
-     * @return a 
+     * @return the char at index 0.
      */
     public char getFirstLetter() {
         return firstLetter;
@@ -44,7 +44,7 @@ public class WordImpl {
     }
 
     /**
-     * @return a 
+     * @return the word.
      */
     public String getWord() {
         return this.word;
@@ -56,7 +56,7 @@ public class WordImpl {
         this.word = word;
     }
     /**
-     * @return a 
+     * @return true if the word is active.
      */
     public boolean isActive() {
         return this.isActive;
@@ -68,7 +68,7 @@ public class WordImpl {
         this.isActive = isActive;
     }
     /**
-     * @return a 
+     * @return the word length.
      */
     public int getLength() {
         return this.length;
@@ -80,7 +80,7 @@ public class WordImpl {
         this.length = length;
     }
     /**
-     * @return a 
+     * @return how many letters of the word were typed. 
      */
     public int getTyped() {
         return this.typed;
@@ -92,7 +92,7 @@ public class WordImpl {
         this.typed = typed;
     }
     /**
-     * @return a 
+     * @return the word's position.
      */
     public Pair<Double, Double> getPosition() {
         return this.position;
@@ -104,7 +104,7 @@ public class WordImpl {
         this.position = position;
     }
     /**
-     * @return a 
+     * @return the word's speed
      */
     public int getSpeed() {
         return speed;
@@ -116,9 +116,9 @@ public class WordImpl {
         this.speed = speed;
     }
 
-//metodi
+
     private void changeActive(final Set<String> setWord) {
-        final Score globalScore=null;
+        final Score globalScore = Score.getScore();
         if (this.length == this.typed) {
           globalScore.incCombo();
           globalScore.setPoints(this.typed);
@@ -155,9 +155,11 @@ public class WordImpl {
     }
 
     /**
+     * Add the word to the current set.
      * 
      * @param setWord
      * @param  word 
+     * 
      */
     public void addWordToSet(final Set<String> setWord, final String word) {
         setWord.add(word);
