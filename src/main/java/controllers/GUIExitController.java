@@ -2,16 +2,11 @@ package controllers;
 
 import java.io.IOException;
 
-import application.Main;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import view.PreferredSceneSize;
 public class GUIExitController {
 
     @FXML
@@ -32,11 +27,7 @@ public class GUIExitController {
      */
     @FXML
     public void noBtnOnClickHandler() throws IOException {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
-        final Scene gameScene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
-        Main.getPrimaryStage().setTitle("Menu");
-        Main.getPrimaryStage().setScene(gameScene);
-        Main.getPrimaryStage().show();
+        SceneFactory.createScene("menu");
     }
 
     /**
