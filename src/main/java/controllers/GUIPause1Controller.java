@@ -1,18 +1,22 @@
 package controllers;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
 
-import application.Main;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import model.GameState;
+import model.GameStateImpl;
 
-public class GUIPause1Controller {
+public class GUIPause1Controller implements Initializable {
 
     @FXML
     private VBox vertBox;
@@ -35,13 +39,23 @@ public class GUIPause1Controller {
     @FXML
     private Label pauseLbl;
     
+    @FXML
+    private TextArea tutorialText;
+    
+    @FXML
+    private Button closeBtn;
+    
+    private final GameState gs = new GameStateImpl();
+    
     /**
      * 
      * @throws IOException
      */
     @FXML
     public void continueBtnOnClickHandler() throws IOException {
+        //richiama la gui di gioco di ele
         System.out.println("il gioco riprende");
+        gs.continueState();
     }
     
     /**
@@ -50,7 +64,9 @@ public class GUIPause1Controller {
      */
     @FXML
     public void tutorialBtnOnClickHandler() throws IOException {
-        System.out.println("tutorial testuale");
+        //fai il popup che si apre sopra
+        tutorialText.setVisible(true);
+        closeBtn.setVisible(true);
     }
     
     /**
@@ -60,6 +76,7 @@ public class GUIPause1Controller {
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
         SceneFactory.createScene("menu");
+        gs.gameOverState();
     }
     
     /**
@@ -70,4 +87,24 @@ public class GUIPause1Controller {
     public void exitBtnOnClickHandler() throws IOException {
         SceneFactory.createScene("exit");
     }
+    
+    /**
+     * 
+     */
+    @FXML
+    public void closeBtnOnClickHandler() throws IOException {
+        tutorialText.setVisible(false);
+        closeBtn.setVisible(false);
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
+        gs.pauseState();
+        tutorialText.setVisible(false);
+        closeBtn.setVisible(false);
+    }
+    
 }
