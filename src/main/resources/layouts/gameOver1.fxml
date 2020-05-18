@@ -30,12 +30,12 @@
 <!--             <Button fx:id="exitBtn" alignment="CENTER" lineSpacing="50.0" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Exit" /> -->
          </children>
       </VBox>
-      <Label fx:id="placeLbl" layoutX="792.0" layoutY="173.0" text="Label">
+      <Label fx:id="placeLbl" layoutX="767.0" layoutY="174.0" text="Label">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
-      <Label fx:id="timerLbl" layoutX="481.0" layoutY="175.0" text="Label">
+      <Label fx:id="timerLbl" layoutX="435.0" layoutY="174.0" text="Label">
          <font>
             <Font size="24.0" />
          </font>
