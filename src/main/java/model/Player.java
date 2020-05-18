@@ -2,6 +2,8 @@ package model;
 
 import java.util.List;
 
+import com.google.gson.annotations.Expose;
+
 /**
  * 
  * Models a player.
@@ -10,8 +12,11 @@ import java.util.List;
  */
 public class Player implements Comparable<Player> {
 
+    @Expose
     private final String nickname;
+    @Expose
     private final GameTimer gameTimer;
+    @Expose
     private final int finalScore;
 
     /**

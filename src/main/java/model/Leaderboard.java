@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonIOException;
 import com.google.gson.JsonObject;
@@ -62,7 +63,9 @@ public class Leaderboard {
      *      to add to the leaderboard
      */
     public void addPlayer(final Player p) {
-        final Gson gson = new Gson();
+        final Gson gson = new GsonBuilder()
+                            .excludeFieldsWithoutExposeAnnotation()
+                            .create();
         final List<Player> playersList = this.getPlayersList();
         playersList.add(p);
 //        this.sortPlayersList(playersList);

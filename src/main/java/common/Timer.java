@@ -1,5 +1,7 @@
 package common;
 
+import com.google.gson.annotations.Expose;
+
 /**
  * 
  * Models a timer which stops at 23:59:59:09.
@@ -15,9 +17,13 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
     private static final String STANDARD_FORMAT = "%02d";
     private volatile boolean running;
     private volatile boolean pause;
+    @Expose
     private int hours;
+    @Expose
     private int minutes;
+    @Expose
     private int seconds;
+    @Expose
     private int tenths;
 
     /**
