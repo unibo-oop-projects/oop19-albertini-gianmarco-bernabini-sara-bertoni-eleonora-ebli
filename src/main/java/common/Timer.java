@@ -127,13 +127,6 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
         }
     }
 
-    private void reset() {
-        this.resetHours();
-        this.resetMinutes();
-        this.resetSeconds();
-        this.resetTenths();
-    }
-
     private int compareSec(final Timer t) {
         return (this.seconds != t.seconds) ? this.seconds - t.seconds : this.tenths - t.tenths;
     }
@@ -169,19 +162,19 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
     }
 
     /**
-     * Sets the flag that stops the timer.
-     */
-    public void stop() {
-        this.running = false;
-    } 
-
-    /**
      * Returns whether the timer is paused or not.
      * @return the status of the pause
      */
     public boolean isPaused() {
         return pause;
     }
+
+    /**
+     * Sets the flag that stops the timer.
+     */
+    public void stop() {
+        this.running = false;
+    } 
 
     /**
      * Pauses the timer until it's notified.
@@ -195,6 +188,16 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
      */
     public void restart() {
         this.pause = false;
+    }
+
+    /**
+     * Resets the timer.
+     */
+    public void reset() {
+        this.resetHours();
+        this.resetMinutes();
+        this.resetSeconds();
+        this.resetTenths();
     }
 
     @Override
