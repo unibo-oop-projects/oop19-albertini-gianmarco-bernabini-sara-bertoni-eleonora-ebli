@@ -11,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import view.PreferredSceneSize;
 
 public class GUIPause1Controller {
 
@@ -60,11 +59,7 @@ public class GUIPause1Controller {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/menu.fxml"));
-        final Scene gameScene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
-        Main.getPrimaryStage().setTitle("Menu");
-        Main.getPrimaryStage().setScene(gameScene);
-        Main.getPrimaryStage().show();
+        SceneFactory.createScene("menu");
     }
     
     /**
@@ -73,10 +68,6 @@ public class GUIPause1Controller {
      */
     @FXML
     public void exitBtnOnClickHandler() throws IOException {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/exit.fxml"));
-        final Scene gameScene = new Scene(root, PreferredSceneSize.getSceneWidth(), PreferredSceneSize.getSceneHeight());
-        Main.getPrimaryStage().setTitle("Exit");
-        Main.getPrimaryStage().setScene(gameScene);
-        Main.getPrimaryStage().show();
+        SceneFactory.createScene("exit");
     }
 }
