@@ -1,14 +1,22 @@
 package controllers;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 
 /**
  * The Controller related to the main.fxml GUI.
  *
  */
-public final class GUIPopupController {
+public final class GUIPopupController implements Initializable {
+
+    @FXML
+    private ImageView img;
 
     @FXML
     private Button closeBtn;
@@ -22,5 +30,10 @@ public final class GUIPopupController {
     @FXML
     public void closeBtnOnClickHandler() throws IOException {
         SceneFactory.createScene("leaderboard2");
+    }
+
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
+        SceneFactory.setBackground(img);
     }
 }

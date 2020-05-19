@@ -1,16 +1,23 @@
 package controllers;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 
 /**
  * The Controller related to the menu.fxml GUI.
  *
  */
-public final class GUIMenuController {
+public final class GUIMenuController implements Initializable {
+
+    @FXML
+    private ImageView img;
 
     @FXML
     private Label titleLbl;
@@ -74,5 +81,10 @@ public final class GUIMenuController {
     @FXML
     public void exitBtnOnClickHandler() {
         System.out.print("settings");
+    }
+
+    @Override
+    public void initialize(final URL location, final ResourceBundle resources) {
+        SceneFactory.setBackground(img);
     }
 }
