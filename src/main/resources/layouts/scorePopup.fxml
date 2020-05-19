@@ -9,12 +9,12 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIPopupController">
    <children>
-      <ImageView fx:id="img" fitHeight="800.0" fitWidth="1280.0" pickOnBounds="true">
+      <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
          <image>
             <Image url="@../images/prova.jpg" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" fillWidth="false" prefHeight="800.0" prefWidth="1280.0" spacing="50.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="CENTER" fillWidth="false" spacing="50.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
             <Label focusTraversable="false" text="Hi, wanna get a higher score?">
                <font>

@@ -1,7 +1,5 @@
 package controllers;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
 import java.io.IOException;
 
 import application.Main;
@@ -18,10 +16,9 @@ import javafx.stage.Stage;
  */
 public final class SceneFactory {
 
-    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double SCENE_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
-    private static final double SCENE_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
     private static Stage stage = Main.getPrimaryStage();
+    private static final double SCENE_WIDTH = stage.getMinWidth();
+    private static final double SCENE_HEIGHT = stage.getMinHeight();
 
     private SceneFactory() { }
 

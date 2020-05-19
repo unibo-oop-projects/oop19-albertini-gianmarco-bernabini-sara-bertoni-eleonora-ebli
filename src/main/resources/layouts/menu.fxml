@@ -13,14 +13,14 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIMenuController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIMenuController">
    <children>
-      <ImageView fx:id="img" fitHeight="800.0" fitWidth="1280.0" pickOnBounds="true">
+      <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
          <image>
             <Image url="@../images/prova.jpg" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" fillWidth="true" prefHeight="800.0" prefWidth="1280.0" spacing="50.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <VBox alignment="CENTER" fillWidth="true" spacing="50.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                <children>
             <Label fx:id="titleLbl" focusTraversable="false" text="UNICORN Type" textAlignment="CENTER" textFill="#da1e92" wrapText="true">
                <font>
