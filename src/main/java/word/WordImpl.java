@@ -3,12 +3,12 @@ package word;
 import java.util.Set;
 import model.Score; 
 import model.World;
-import javafx.util.Pair;
+import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
 
 //devi importare personaggio e generatore(per il set a cui aggiungo, tolgo)!
 
 //SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
-public class WordImpl {
+public class WordImpl implements Word {
     //aggiungo la parola al set di parole in word
 
     private char firstLetter; 
@@ -17,15 +17,14 @@ public class WordImpl {
     private int length;
     private int typed;
     private int speed;
-    private Pair<Double, Double> position; 
+    private Pair<Integer, Integer> position; 
 
-    public WordImpl(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
-            final Pair<Double, Double> position) {
-        this.firstLetter = firstLetter;
+    public WordImpl(final String word, final int speed, final Pair<Integer, Integer> position) {
+        this.firstLetter = word.charAt(0);
         this.word = word;
-        this.isActive = isActive;
-        this.length = length;
-        this.typed = typed;
+        this.isActive = false; //se di default è false toglilo
+        this.length = this.word.length();
+        this.typed = 0;
         this.speed = speed;
         this.position = position;
     }
@@ -94,13 +93,13 @@ public class WordImpl {
     /**
      * @return the word's position.
      */
-    public Pair<Double, Double> getPosition() {
+    public Pair<Integer, Integer> getPosition() {
         return this.position;
     }
     /**
      * @param position
      */
-    public void setPosition(final Pair<Double, Double> position) {
+    public void setPosition(final Pair<Integer, Integer> position) {
         this.position = position;
     }
     /**
@@ -146,13 +145,7 @@ public class WordImpl {
             //System.out.println("non sono la parola su cui stai lavorando");
         }
     }
-    /**
-     * 
-     * @return the first letter of the word
-     */
-    public char pickFirstLetter() {
-      return this.word.charAt(0);
-    }
+
 
     /**
      * Add the word to the current set.
@@ -163,6 +156,15 @@ public class WordImpl {
      */
     public void addWordToSet(final Set<String> setWord, final String word) {
         setWord.add(word);
+    }
+
+    /**
+     * 
+     * @return the first letter of the word
+     */
+    @Override
+    public char pickFirstLetter(final String word) {
+        return this.word.charAt(0);
     }
 
 }
