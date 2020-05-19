@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import model.GameTimer;
 import model.Score;
@@ -17,6 +18,9 @@ import model.Score;
  *
  */
 public final class GUIGameController implements Initializable {
+
+    @FXML
+    private ImageView img;
 
     @FXML
     private Button backBtn;
@@ -49,7 +53,7 @@ public final class GUIGameController implements Initializable {
      */
     @FXML
     public void readyBtnOnClickHandler() {
-        vrtBox.setVisible(false);
+        vrtBox.setDisable(true);
         final Score score = Score.getScore();
         final GameTimer timer = GameTimer.getGameTimer();
         final Thread timerThread = new Thread(timer);
@@ -105,6 +109,7 @@ public final class GUIGameController implements Initializable {
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
+        SceneFactory.setBackground(img);
         final Score score = Score.getScore();
         final GameTimer timer = GameTimer.getGameTimer();
         timerLbl.setText(timer.toString());

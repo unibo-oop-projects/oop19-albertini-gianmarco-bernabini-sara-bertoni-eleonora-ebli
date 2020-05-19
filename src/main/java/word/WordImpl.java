@@ -3,12 +3,12 @@ package word;
 import java.util.Set;
 import model.Score; 
 import model.World;
-import javafx.util.Pair;
+import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
 
 //devi importare personaggio e generatore(per il set a cui aggiungo, tolgo)!
 
 //SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
-public class WordImpl {
+public class WordImpl implements Word {
     //aggiungo la parola al set di parole in word
 
     private char firstLetter; 
@@ -17,21 +17,20 @@ public class WordImpl {
     private int length;
     private int typed;
     private int speed;
-    private Pair<Double, Double> position; 
+    private Pair<Integer, Integer> position; 
 
-    public WordImpl(final char firstLetter, final String word, final boolean isActive, final int length, final int typed, final int speed,
-            final Pair<Double, Double> position) {
-        this.firstLetter = firstLetter;
+    public WordImpl(final String word, final int speed, final Pair<Integer, Integer> position) {
+        this.firstLetter = word.charAt(0);
         this.word = word;
-        this.isActive = isActive;
-        this.length = length;
-        this.typed = typed;
+        this.isActive = false; //se di default è false toglilo
+        this.length = this.word.length();
+        this.typed = 0;
         this.speed = speed;
         this.position = position;
     }
 
     /**
-     * @return a 
+     * @return the char at index 0.
      */
     public char getFirstLetter() {
         return firstLetter;
@@ -44,7 +43,7 @@ public class WordImpl {
     }
 
     /**
-     * @return a 
+     * @return the word.
      */
     public String getWord() {
         return this.word;
@@ -56,7 +55,7 @@ public class WordImpl {
         this.word = word;
     }
     /**
-     * @return a 
+     * @return true if the word is active.
      */
     public boolean isActive() {
         return this.isActive;
@@ -68,7 +67,7 @@ public class WordImpl {
         this.isActive = isActive;
     }
     /**
-     * @return a 
+     * @return the word length.
      */
     public int getLength() {
         return this.length;
@@ -80,7 +79,7 @@ public class WordImpl {
         this.length = length;
     }
     /**
-     * @return a 
+     * @return how many letters of the word were typed. 
      */
     public int getTyped() {
         return this.typed;
@@ -92,19 +91,19 @@ public class WordImpl {
         this.typed = typed;
     }
     /**
-     * @return a 
+     * @return the word's position.
      */
-    public Pair<Double, Double> getPosition() {
+    public Pair<Integer, Integer> getPosition() {
         return this.position;
     }
     /**
      * @param position
      */
-    public void setPosition(final Pair<Double, Double> position) {
+    public void setPosition(final Pair<Integer, Integer> position) {
         this.position = position;
     }
     /**
-     * @return a 
+     * @return the word's speed
      */
     public int getSpeed() {
         return speed;
@@ -116,9 +115,9 @@ public class WordImpl {
         this.speed = speed;
     }
 
-//metodi
+
     private void changeActive(final Set<String> setWord) {
-        final Score globalScore=null;
+        final Score globalScore = Score.getScore();
         if (this.length == this.typed) {
           globalScore.incCombo();
           globalScore.setPoints(this.typed);
@@ -146,21 +145,26 @@ public class WordImpl {
             //System.out.println("non sono la parola su cui stai lavorando");
         }
     }
+
+
     /**
+     * Add the word to the current set.
      * 
-     * @return the first letter of the word
+     * @param setWord
+     * @param  word 
+     * 
      */
-    public char pickFirstLetter() {
-      return this.word.charAt(0);
+    public void addWordToSet(final Set<String> setWord, final String word) {
+        setWord.add(word);
     }
 
     /**
      * 
-     * @param setWord
-     * @param  word 
+     * @return the first letter of the word
      */
-    public void addWordToSet(final Set<String> setWord, final String word) {
-        setWord.add(word);
+    @Override
+    public char pickFirstLetter(final String word) {
+        return this.word.charAt(0);
     }
 
 }

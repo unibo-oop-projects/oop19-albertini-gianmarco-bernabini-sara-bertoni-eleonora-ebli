@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.ImageView;
 import model.Leaderboard;
 import model.Player;
 
@@ -20,6 +21,9 @@ import model.Player;
  *
  */
 public final class GUILeaderboardController implements Initializable {
+
+    @FXML
+    private ImageView img;
 
     @FXML
     private Button backBtn;
@@ -69,6 +73,7 @@ public final class GUILeaderboardController implements Initializable {
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
+        SceneFactory.setBackground(img);
         positionClmn.setCellValueFactory(new PropertyValueFactory<>("position"));
         nameClmn.setCellValueFactory(new PropertyValueFactory<>("nickname"));
         timeClmn.setCellValueFactory(new PropertyValueFactory<>("gameTimer"));
