@@ -8,6 +8,8 @@ import application.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 
 /**
  * 
@@ -19,6 +21,7 @@ public final class SceneFactory {
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double SCENE_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
     private static final double SCENE_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
+    private static Stage stage = Main.getPrimaryStage();
 
     private SceneFactory() { }
 
@@ -33,7 +36,18 @@ public final class SceneFactory {
     public static void createScene(final String s) throws IOException {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/" + s + ".fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
-        Main.getPrimaryStage().setScene(scene);
-        Main.getPrimaryStage().show();
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    /**
+     * Sets the image to dynamically resize with its stage.
+     * 
+     * @param background
+     *      the imageview to set as background
+     */
+    public static void setBackground(final ImageView background) {
+        background.fitHeightProperty().bind(stage.heightProperty());
+        background.fitWidthProperty().bind(stage.widthProperty());
     }
 }

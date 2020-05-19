@@ -1,13 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import java.lang.*?>
 <?import javafx.scene.control.*?>
 
-<VBox alignment="CENTER" fillWidth="false" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIPopupController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIPopupController">
    <children>
-      <Label text="Hi, wanna get a higher score?" />
-      <TextArea editable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;&#10;&#10;" wrapText="true" VBox.vgrow="ALWAYS" />
-      <Button fx:id="closeBtn" mnemonicParsing="false" onMouseClicked="#closeBtnOnClickHandler" text="Close" />
+      <ImageView fx:id="img" fitHeight="800.0" fitWidth="1280.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/prova.jpg" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER" fillWidth="false" prefHeight="800.0" prefWidth="1280.0" spacing="50.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label focusTraversable="false" text="Hi, wanna get a higher score?">
+               <font>
+                  <Font name="Candara" size="53.0" />
+               </font>
+            </Label>
+            <TextArea blendMode="MULTIPLY" editable="false" focusTraversable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;" wrapText="true" VBox.vgrow="NEVER">
+               <font>
+                  <Font size="30.0" />
+               </font></TextArea>
+            <Button fx:id="closeBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#closeBtnOnClickHandler" text="Close" />
+         </children>
+      </VBox>
    </children>
-</VBox>
+</AnchorPane>
