@@ -1,9 +1,11 @@
 package model;
 
+import java.util.Set;
+
 public interface GameState {
 
     void gameOverState();
-    void pauseState();
     void continueState();
+    void pauseState();
 
 }
