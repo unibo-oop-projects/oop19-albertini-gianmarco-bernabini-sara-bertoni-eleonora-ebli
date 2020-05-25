@@ -90,7 +90,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-          textText.setPromptText("write your name");
+          textText.setPromptText("write your name, max10!?!?");
           textText.setOnKeyPressed(ke -> {
           final KeyCode keyCode = ke.getCode();
               if (keyCode.equals(KeyCode.ENTER)) {
@@ -112,7 +112,7 @@ public class GUIGameOver1Controller implements Initializable {
                } else {
                    //metto il nome di default
                    textText.setText("player#");
-                   String nickname = textText.getText();
+                   nickname = textText.getText();
                     //System.out.println(nickname);
                     textText.setEditable(false);
                 }

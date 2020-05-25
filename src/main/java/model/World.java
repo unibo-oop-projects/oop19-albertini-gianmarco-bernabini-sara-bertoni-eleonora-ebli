@@ -5,7 +5,17 @@ import word.WordImpl;
 
 public class World {
 
-    private Set<String> setWord;
+    /**
+     * 
+     */
+    public Set<String> setWord;
+
+    /**
+     * 
+     */
+    public void resetSet() {
+        setWord.clear();
+    }
 
 
 }

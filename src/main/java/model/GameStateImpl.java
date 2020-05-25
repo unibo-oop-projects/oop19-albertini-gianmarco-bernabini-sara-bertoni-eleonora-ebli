@@ -1,10 +1,14 @@
 package model;
 
+import java.util.Set;
+
 import word.WordImpl;
 //import model.unicorn;
+import model.World;
 
 public class GameStateImpl implements GameState {
-
+    //se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
+    private World setWord;
     private Score score = Score.getScore();
     private GameTimer timer = GameTimer.getGameTimer();
 
@@ -14,7 +18,8 @@ public class GameStateImpl implements GameState {
      * @return true if the word get the maximum position with the pair's value.
      */
     public boolean isGameOver(final WordImpl word) {
-        return word.getPosition().getValue().equals(0.0); //N.B PER ORA LASCIO 0.0 PERCHE' NON SO QUANTO SIA IL MASSIMO VALORE ASSUNTO DA Y
+        return word.getPosition().getValue().equals(0);
+        //N.B PER ORA LASCIO 0.0 PERCHE' NON SO QUANTO SIA IL MASSIMO VALORE ASSUNTO DA Y
     }
     /**
      * reset everything.
@@ -25,6 +30,7 @@ public class GameStateImpl implements GameState {
         //aggiungi unicorno e lo resetto alla posizione 0
         score.reset();
         timer.reset();
+        setWord.resetSet();
         //CHIAMO RESET DIFFICOLTA' ELEONORA
 
     }
@@ -46,9 +52,9 @@ public class GameStateImpl implements GameState {
      */
     @Override
     public void continueState() {
-        //riattivo tutto quello che ho stoppato con pauseState
+        //riattivo tutto quello che ho stoppato con pauseState!!notifyAll delle parole
         timer.restart();
         //unicorn.restart()
-        //notifyAll delle parole
     }
+
 }

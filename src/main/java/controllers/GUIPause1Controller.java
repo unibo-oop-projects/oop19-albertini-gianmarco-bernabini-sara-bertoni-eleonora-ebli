@@ -96,6 +96,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void exitBtnOnClickHandler() throws IOException {
         SceneFactory.createScene("exit");
+        gs.gameOverState();
     }
 
     /**

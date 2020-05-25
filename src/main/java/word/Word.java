@@ -2,9 +2,18 @@ package word;
 
 import java.util.Set;
 
+import javafx.util.Pair;
+
 
 public interface Word {
 
-    char pickFirstLetter(String word);
     void addWordToSet(Set<String> setWord, String word);
+    char getNextLetter(String word);
+    char getFirstLetter();
+    String getWord();
+    boolean isActive();
+    int getLength();
+    int getTyped();
+    Pair<Integer, Integer> getPosition();
+    int getSpeed();
 }
