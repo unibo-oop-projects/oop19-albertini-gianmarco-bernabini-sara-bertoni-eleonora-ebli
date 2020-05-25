@@ -159,12 +159,15 @@ public class WordImpl implements Word {
     }
 
     /**
-     * 
-     * @return the first letter of the word
+     * return the char at index 0.
      */
     @Override
-    public char pickFirstLetter(final String word) {
-        return this.word.charAt(0);
+    public char getNextLetter(final String word) {
+        if (isActive && word.length() > 1) {
+            return word.charAt(0);
+        }
+        return 0;
+
     }
 
 }
