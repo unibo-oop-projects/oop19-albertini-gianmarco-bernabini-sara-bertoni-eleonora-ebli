@@ -21,6 +21,7 @@ public interface Difficulty {
 
     /**
      * Method to get the maximum speed the words of the wave can assume.
+     * 
      * @return maximum speed
      */
     int getMaxSpeed();
@@ -38,5 +39,10 @@ public interface Difficulty {
      * @return the number of long words to spawn.
      */
     int getNLong();
+
+    /**
+     * Method to bring the parameters to their initial conditions.
+     */
+    void reset();
 
 }

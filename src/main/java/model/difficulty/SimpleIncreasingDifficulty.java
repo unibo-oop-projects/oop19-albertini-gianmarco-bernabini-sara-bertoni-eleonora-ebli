@@ -38,4 +38,16 @@ public class SimpleIncreasingDifficulty extends AbstractDifficultyImpl {
     private boolean isLimitReached() {
         return this.getNLong() + this.getNShort() >= limit;
     }
+    
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void reset() {
+        this.resetnShort();
+        this.resetOffset();
+        this.resetnLong();
+        this.shortTurn = true;
+
+    }
 }
