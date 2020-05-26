@@ -32,17 +32,17 @@
                         <Font name="Ink Free" size="89.0" />
                      </font>
                   </Label>
-                  <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back" BorderPane.alignment="CENTER_LEFT">
+                  <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back to menu" BorderPane.alignment="CENTER_LEFT">
                      <GridPane.margin>
                         <Insets left="50.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="infoBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#infoBtnOnClickHandler" text="Info Score" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+                  <Button fx:id="infoBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#infoBtnOnClickHandler" text="Info" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                      <GridPane.margin>
                         <Insets right="50.0" />
                      </GridPane.margin>
                      <tooltip>
-                        <Tooltip anchorLocation="CONTENT_TOP_RIGHT" anchorX="0.0" anchorY="0.0" text="Click me if you wanna get a higher score ;)" wrapText="true" x="0.0" y="0.0" />
+                        <Tooltip fx:id="tooltip" anchorLocation="CONTENT_TOP_RIGHT" anchorX="0.0" anchorY="0.0" text="Click me if you wanna get a higher score ;)" wrapText="true" x="0.0" y="0.0" />
                      </tooltip>
                   </Button>
                </children>
@@ -55,21 +55,39 @@
             </GridPane>
          </top>
          <center>
-            <ScrollPane blendMode="MULTIPLY" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" prefViewportHeight="657.0" prefViewportWidth="1252.0">
-               <content>
-                  <TableView fx:id="leaderboardTable" blendMode="MULTIPLY" focusTraversable="false" BorderPane.alignment="CENTER">
-                    <columns>
-                      <TableColumn fx:id="positionClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Position" />
-                        <TableColumn fx:id="nameClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Name" />
-                      <TableColumn fx:id="timeClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Score" />
-                        <TableColumn fx:id="scoreClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Time" />
-                    </columns>
-                     <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                     </columnResizePolicy>
-                  </TableView>
-               </content>
-            </ScrollPane>
+            <StackPane>
+               <children>
+                  <ScrollPane fx:id="leaderboardPane" blendMode="MULTIPLY" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" prefViewportHeight="657.0" prefViewportWidth="1252.0">
+                     <content>
+                        <TableView fx:id="leaderboardTable" blendMode="MULTIPLY" focusTraversable="false" BorderPane.alignment="CENTER">
+                          <columns>
+                            <TableColumn fx:id="positionClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Position" />
+                              <TableColumn fx:id="nameClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Name" />
+                            <TableColumn fx:id="timeClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Score" />
+                              <TableColumn fx:id="scoreClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Time" />
+                          </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                     </content>
+                  </ScrollPane>
+                  <VBox fx:id="infoScoreDialog" alignment="CENTER" fillWidth="false" spacing="50.0" visible="false">
+                     <children>
+                        <Label focusTraversable="false" text="Hi, wanna get a higher score?">
+                           <font>
+                              <Font name="Candara" size="53.0" />
+                           </font>
+                        </Label>
+                        <TextArea blendMode="MULTIPLY" editable="false" focusTraversable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;" wrapText="true" VBox.vgrow="NEVER">
+                           <font>
+                              <Font size="30.0" />
+                           </font>
+                        </TextArea>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
          </center>
       </BorderPane>
    </children>

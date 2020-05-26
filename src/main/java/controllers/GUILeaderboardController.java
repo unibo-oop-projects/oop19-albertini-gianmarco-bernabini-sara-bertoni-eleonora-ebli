@@ -9,10 +9,13 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import model.Leaderboard;
 import model.Player;
 
@@ -23,10 +26,22 @@ import model.Player;
 public final class GUILeaderboardController implements Initializable {
 
     @FXML
+    private ScrollPane leaderboardPane;
+
+    @FXML
+    private VBox infoScoreDialog;
+
+    @FXML
     private ImageView img;
 
     @FXML
     private Button backBtn;
+
+    @FXML
+    private Button infoBtn;
+
+    @FXML
+    private Tooltip tooltip;
 
     @FXML
     private TableView<Player> leaderboardTable;
@@ -68,7 +83,17 @@ public final class GUILeaderboardController implements Initializable {
      */
     @FXML
     public void infoBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("scorePopup");
+        if (leaderboardPane.isVisible()) {
+            leaderboardPane.setVisible(false);
+            infoScoreDialog.setVisible(true);
+            infoBtn.setText("Back to the leaderboard");
+            tooltip.setText("Click me if you wanna return to the leaderboard ;)");
+        } else {
+            leaderboardPane.setVisible(true);
+            infoScoreDialog.setVisible(false);
+            infoBtn.setText("Info");
+            tooltip.setText("Click me if you wanna get a higher score ;)");
+        }
     }
 
     @Override
