@@ -14,9 +14,7 @@ import word.WordImpl;
  *
  */
 public class WordGenerator {
-    // DOVRO' METTERE INTERFACCIA
-    // AGGIUNGERE LIMITE MASSIMO PAROLE
-    // stringManager, positionSelector, speedSelector
+
     private final Set<WordImpl> words;
     private final Difficulty difficulty; 
     private final StringManager wordsSelector;
