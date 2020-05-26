@@ -74,10 +74,10 @@ public final class GameTimer extends Timer {
      */
     @Override
     public void run() {
-        while (this.isRunning()) {
-            if (!super.isPaused()) {
+        while (isRunning()) {
+            if (!isPaused()) {
                 this.update();
-            } 
+            }
         }
     }
 }
