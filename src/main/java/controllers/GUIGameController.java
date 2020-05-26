@@ -109,7 +109,7 @@ public final class GUIGameController implements Initializable {
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        SceneFactory.setBackground(img);
+        SceneManager.setSceneBackground(img);
         final Score score = Score.getScore();
         final GameTimer timer = GameTimer.getGameTimer();
         timerLbl.setText(timer.toString());
