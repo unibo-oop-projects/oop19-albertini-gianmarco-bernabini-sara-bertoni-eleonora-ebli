@@ -29,11 +29,11 @@ public final class GUIPopupController implements Initializable {
      */
     @FXML
     public void closeBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("leaderboard2");
+        SceneManager.loadScene("leaderboard2");
     }
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        SceneFactory.setBackground(img);
+        SceneManager.setSceneBackground(img);
     }
 }

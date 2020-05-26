@@ -14,13 +14,13 @@ import javafx.stage.Stage;
  * Builds a scene.
  *
  */
-public final class SceneFactory {
+public final class SceneManager {
 
     private static Stage stage = Main.getPrimaryStage();
     private static final double SCENE_WIDTH = stage.getMinWidth();
     private static final double SCENE_HEIGHT = stage.getMinHeight();
 
-    private SceneFactory() { }
+    private SceneManager() { }
 
     /**
      * Loads an fxml file, then creates the scene and finally shows it.
@@ -30,7 +30,7 @@ public final class SceneFactory {
      * @throws IOException
      *      if the name of the fxml is wrong
      */
-    public static void createScene(final String s) throws IOException {
+    public static void loadScene(final String s) throws IOException {
         final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/" + s + ".fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
         stage.setScene(scene);
@@ -43,7 +43,7 @@ public final class SceneFactory {
      * @param background
      *      the imageview to set as background
      */
-    public static void setBackground(final ImageView background) {
+    public static void setSceneBackground(final ImageView background) {
         background.fitHeightProperty().bind(stage.heightProperty());
         background.fitWidthProperty().bind(stage.widthProperty());
     }

@@ -82,7 +82,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("menu");
+        SceneManager.loadScene("menu");
         gs.gameOverState();
     }
 
@@ -95,7 +95,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void exitBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("exit");
+        SceneManager.loadScene("exit");
         gs.gameOverState();
     }
 

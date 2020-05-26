@@ -57,7 +57,7 @@ public final class GUILeaderboardController implements Initializable {
      */
     @FXML
     public void backBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("menu");
+        SceneManager.loadScene("menu");
     }
 
     /**
@@ -68,12 +68,12 @@ public final class GUILeaderboardController implements Initializable {
      */
     @FXML
     public void infoBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("scorePopup");
+        SceneManager.loadScene("scorePopup");
     }
 
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        SceneFactory.setBackground(img);
+        SceneManager.setSceneBackground(img);
         positionClmn.setCellValueFactory(new PropertyValueFactory<>("position"));
         nameClmn.setCellValueFactory(new PropertyValueFactory<>("nickname"));
         timeClmn.setCellValueFactory(new PropertyValueFactory<>("gameTimer"));

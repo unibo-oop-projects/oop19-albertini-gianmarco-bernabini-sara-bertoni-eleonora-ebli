@@ -65,7 +65,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("game");
+        SceneManager.loadScene("game");
     }
 
     /**
@@ -77,7 +77,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("menu");
+        SceneManager.loadScene("menu");
     }
 
     /**
