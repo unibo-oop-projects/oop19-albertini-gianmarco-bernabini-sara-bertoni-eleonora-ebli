@@ -15,8 +15,8 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
     private static final int MAX_SECONDS = 59;
     private static final int MAX_TENTHS = 9;
     private static final String STANDARD_FORMAT = "%02d";
-    private volatile boolean running;
-    private volatile boolean pause;
+//    private volatile boolean running;
+//    private volatile boolean pause;
     @Expose
     private int hours;
     @Expose
@@ -34,7 +34,7 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
         this.minutes = 0;
         this.seconds = 0;
         this.tenths = 0;
-        this.running = true;
+//        this.running = true;
     }
 
     /**
@@ -152,42 +152,42 @@ public abstract class Timer implements Runnable, Comparable<Timer> {
         Thread.sleep(ONE_TENTH_PAUSE);
     }
 
-    /**
-     * Returns the current status of the timer.
-     * 
-     * @return the status
-     */
-    public boolean isRunning() {
-        return this.running;
-    }
-
-    /**
-     * Returns whether the timer is paused or not.
-     * @return the status of the pause
-     */
-    public boolean isPaused() {
-        return pause;
-    }
+//    /**
+//     * Returns the current status of the timer.
+//     * 
+//     * @return the status
+//     */
+//    public boolean isRunning() {
+//        return this.running;
+//    }
+//
+//    /**
+//     * Returns whether the timer is paused or not.
+//     * @return the status of the pause
+//     */
+//    public boolean isPaused() {
+//        return pause;
+//    }
 
     /**
      * Sets the flag that stops the timer.
      */
     public void stop() {
-        this.running = false;
+//        this.running = false;
     } 
 
     /**
      * Pauses the timer until it's notified.
      */
     public void pause() {
-        this.pause = true;
+//        this.pause = true;
     }
 
     /**
      * Restarts the timer when it's paused.
      */
     public void restart() {
-        this.pause = false;
+//        this.pause = false;
     }
 
     /**

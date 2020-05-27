@@ -58,21 +58,21 @@ public final class GUIGameController implements Initializable {
         final GameTimer timer = GameTimer.getGameTimer();
         final Thread timerThread = new Thread(timer);
         timerThread.start();
-        new Thread(() -> {
-            while (timer.isRunning()) {
-                if (!timer.isPaused()) {
-                    Platform.runLater(() -> {
-                        timerLbl.setText(timer.toString());
-                        scoreLbl.setText(score.toString());
-                    });
-                    try {
-                        Thread.sleep(100);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    } 
-                } 
-            }
-        }).start();
+//        new Thread(() -> {
+//            while (timer.isRunning()) {
+//                if (!timer.isPaused()) {
+//                    Platform.runLater(() -> {
+//                        timerLbl.setText(timer.toString());
+//                        scoreLbl.setText(score.toString());
+//                    });
+//                    try {
+//                        Thread.sleep(100);
+//                    } catch (InterruptedException e) {
+//                        e.printStackTrace();
+//                    } 
+//                } 
+//            }
+//        }).start();
 //        TESTS THE TIMER
 //        new Thread(() -> {
 //            try {
