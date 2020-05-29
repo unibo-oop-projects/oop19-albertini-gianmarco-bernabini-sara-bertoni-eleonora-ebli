@@ -1,7 +1,7 @@
 package model;
 
+import java.util.Iterator;
 import java.util.List;
-
 import com.google.gson.annotations.Expose;
 
 import common.TimerImpl;
@@ -17,7 +17,7 @@ public class PlayerImpl implements Player {
     @Expose
     private final String nickname;
     @Expose
-    private final TimerImpl gameTimer;
+    private final GameTimerImpl gameTimer;
     @Expose
     private final int finalScore;
 
@@ -31,7 +31,7 @@ public class PlayerImpl implements Player {
      * @param finalScore
      *      the final score
      */
-    public PlayerImpl(final String nickname, final TimerImpl gameTimer, final int finalScore) {
+    public PlayerImpl(final String nickname, final GameTimerImpl gameTimer, final int finalScore) {
         this.nickname = nickname;
         this.gameTimer = gameTimer;
         this.finalScore = finalScore;
@@ -48,6 +48,30 @@ public class PlayerImpl implements Player {
         final List<Player> sortedPlayersList = lb.getSortedPlayersList();
         final long positions = this.getAllPrevPlayers();
         return sortedPlayersList.stream().filter((player) -> player.getFinalScore() > this.getFinalScore()).skip(positions - 1).findFirst().get();
+    }
+
+    private int computePosition() {
+//      Leaderboard lb = LeaderboardImpl.getLeaderboard();
+//      List<Player> sortedPlayersList = lb.getSortedPlayersList();
+//      return sortedPlayersList.indexOf(this) + 1;
+      final long positions = this.getAllPrevPlayers();
+      System.out.println(positions);
+      if (positions == 0) {
+          return 1;
+      } else {
+          final Player p = this.getPrevPlayer();
+          if (p.getFinalScore() == this.finalScore) {
+              return (int) positions;
+          } else {
+              return (int) positions + 1;
+          }
+      } 
+//      int count = 1;
+//      Iterator<Player> iterator = sortedPlayersList.iterator();
+//      while (!iterator.next().equals(this)) {
+//          count++;
+//      }
+//      return count; 
     }
 
 //    /**
@@ -96,21 +120,7 @@ public class PlayerImpl implements Player {
      */
     @Override
     public int getPosition() {
-//        Leaderboard lb = Leaderboard.getLeaderboard();
-//        List<Player> sortedPlayersList = lb.getSortedPlayersList();
-//        return sortedPlayersList.indexOf(this) + 1;
-        final long positions = this.getAllPrevPlayers();
-        System.out.println(positions);
-        if (positions == 0) {
-            return 1;
-        } else {
-            final Player p = this.getPrevPlayer();
-            if (p.getFinalScore() == this.finalScore) {
-                return (int) positions;
-            } else {
-                return (int) positions + 1;
-            }
-        }
+        return this.computePosition();
     }
 
     @Override
