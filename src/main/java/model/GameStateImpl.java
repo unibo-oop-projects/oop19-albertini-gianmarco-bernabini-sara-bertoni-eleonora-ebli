@@ -9,8 +9,8 @@ import model.World;
 public class GameStateImpl implements GameState {
     //se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
     private World setWord;
-    private Score score = Score.getScore();
-    private GameTimer timer = GameTimer.getGameTimer();
+    private ScoreImpl score = ScoreImpl.getScore();
+    private GameTimerImpl timer = GameTimerImpl.getGameTimer();
 
     /**
      * 
@@ -41,7 +41,7 @@ public class GameStateImpl implements GameState {
     @Override
     public void pauseState() {
         //wait sulle parole!! 
-        timer.pause();
+        //timer.pause();
         //unicorn.pause();
         //se blocco il tempo le parole non hanno la cadenza per scendere
         //se blocco il tempo i punti non sacalano.
@@ -53,7 +53,7 @@ public class GameStateImpl implements GameState {
     @Override
     public void continueState() {
         //riattivo tutto quello che ho stoppato con pauseState!!notifyAll delle parole
-        timer.restart();
+        //timer.restart();
         //unicorn.restart()
     }
 

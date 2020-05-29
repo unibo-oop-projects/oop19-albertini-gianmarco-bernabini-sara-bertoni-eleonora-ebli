@@ -15,9 +15,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.GameState;
 import model.GameStateImpl;
-import model.GameTimer;
-import model.Player;
-import model.Score;
+import model.GameTimerImpl;
+import model.PlayerImpl;
+import model.ScoreImpl;
 
 public class GUIGameOver1Controller implements Initializable {
 
@@ -119,11 +119,11 @@ public class GUIGameOver1Controller implements Initializable {
               }
           });
 
-        Score score = Score.getScore();
+        ScoreImpl score = ScoreImpl.getScore();
         scoreLbl.setText(score.toString());
-        GameTimer timer = GameTimer.getGameTimer();
+        GameTimerImpl timer = GameTimerImpl.getGameTimer();
         timerLbl.setText(timer.toString());
-        Player player = new Player(nickname, timer, score.getGlobalScore());
+        PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
         player.getPosition();
         gs.gameOverState();
 

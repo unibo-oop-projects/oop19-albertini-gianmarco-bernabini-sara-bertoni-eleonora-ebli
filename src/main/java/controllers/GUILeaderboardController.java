@@ -16,7 +16,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import model.Leaderboard;
+import model.LeaderboardImpl;
 import model.Player;
 
 /**
@@ -60,7 +60,7 @@ public final class GUILeaderboardController implements Initializable {
 
     private ObservableList<Player> getPlayers() {
         final ObservableList<Player> players = FXCollections.observableArrayList();
-        players.addAll(Leaderboard.getLeaderboard().getSortedPlayersList());
+        players.addAll(LeaderboardImpl.getLeaderboard().getSortedPlayersList());
         return players;
     }
 

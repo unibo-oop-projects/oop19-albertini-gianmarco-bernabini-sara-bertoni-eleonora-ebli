@@ -1,7 +1,7 @@
 package word;
 
 import java.util.Set;
-import model.Score; 
+import model.ScoreImpl; 
 import model.World;
 import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
 
@@ -117,7 +117,7 @@ public class WordImpl implements Word {
 
 
     private void changeActive(final Set<String> setWord) {
-        final Score globalScore = Score.getScore();
+        final ScoreImpl globalScore = ScoreImpl.getScore();
         if (this.length == this.typed) {
           globalScore.incCombo();
           globalScore.setPoints(this.typed);

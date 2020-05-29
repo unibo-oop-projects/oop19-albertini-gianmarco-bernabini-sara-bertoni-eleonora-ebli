@@ -10,8 +10,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import model.GameTimer;
-import model.Score;
+import model.GameTimerImpl;
+import model.ScoreImpl;
 
 /**
  * The Controller related to the main.fxml GUI.
@@ -54,8 +54,8 @@ public final class GUIGameController implements Initializable {
     @FXML
     public void readyBtnOnClickHandler() {
         vrtBox.setDisable(true);
-        final Score score = Score.getScore();
-        final GameTimer timer = GameTimer.getGameTimer();
+        final ScoreImpl score = ScoreImpl.getScore();
+        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
         final Thread timerThread = new Thread(timer);
         timerThread.start();
 //        new Thread(() -> {
@@ -110,8 +110,8 @@ public final class GUIGameController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
-        final Score score = Score.getScore();
-        final GameTimer timer = GameTimer.getGameTimer();
+        final ScoreImpl score = ScoreImpl.getScore();
+        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
         timerLbl.setText(timer.toString());
         scoreLbl.setText(score.toString());
     }
