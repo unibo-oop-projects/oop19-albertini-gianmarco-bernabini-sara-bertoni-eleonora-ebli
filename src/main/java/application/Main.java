@@ -49,8 +49,8 @@ public final class Main extends Application {
         stage.setMinHeight(MIN_HEIGHT);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
-        SceneFactory.createScene("menu");
-
+        SceneFactory.createScene("game");
+        
 //        gm = GameTimer.getGameTimer();
 //        p1 = new Player("p1", gm, 10);
 //        lb.addPlayer(p1);
