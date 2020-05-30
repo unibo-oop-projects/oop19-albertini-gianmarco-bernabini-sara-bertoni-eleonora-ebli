@@ -90,7 +90,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-          textText.setPromptText("write your name");
+          textText.setPromptText("Default name : player#");
           textText.setOnKeyPressed(ke -> {
           final KeyCode keyCode = ke.getCode();
               if (keyCode.equals(KeyCode.ENTER)) {
