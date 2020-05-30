@@ -52,7 +52,7 @@
       </Text>
       <TextField fx:id="textText" layoutX="615.0" layoutY="239.0">
          <tooltip>
-            <Tooltip fx:id="infoName" text="Max 10 char. Do not start with space. Press enter to save. Default name player#" />
+            <Tooltip fx:id="infoName" text="Max 10 char. Do not start with space. Press enter to save" />
          </tooltip></TextField>
    </children>
 </AnchorPane>
