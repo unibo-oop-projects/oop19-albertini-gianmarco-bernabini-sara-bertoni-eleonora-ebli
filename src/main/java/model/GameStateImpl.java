@@ -1,16 +1,34 @@
 package model;
 
-import java.util.Set;
 
+import model.difficulty.AbstractDifficultyImpl;
+import model.difficulty.Difficulty;
+import model.difficulty.SimpleIncreasingDifficulty;
 import word.WordImpl;
 //import model.unicorn;
-import model.World;
+//import model.World;
 
 public class GameStateImpl implements GameState {
     //se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
     private World setWord;
     private Score score = Score.getScore();
     private GameTimer timer = GameTimer.getGameTimer();
+    private final Thread timerThread = new Thread(timer);
+    private Difficulty diff = new SimpleIncreasingDifficulty();
+
+    /**
+     * 
+     */
+    public void startThread() {
+        timerThread.start();
+    }
+
+    /**
+     * 
+     */
+    public void stopThread() {
+        timerThread.interrupt();
+    }
 
     /**
      * 
@@ -21,30 +39,34 @@ public class GameStateImpl implements GameState {
         return word.getPosition().getValue().equals(0);
         //N.B PER ORA LASCIO 0.0 PERCHE' NON SO QUANTO SIA IL MASSIMO VALORE ASSUNTO DA Y
     }
+    
     /**
      * reset everything.
      */
     @Override
     public void gameOverState() {
-        //uccidi i thread delle paroleeeee! INTERRUPT
         //aggiungi unicorno e lo resetto alla posizione 0
         score.reset();
         timer.reset();
+        timerThread.interrupt();
         setWord.resetSet();
-        //CHIAMO RESET DIFFICOLTA' ELEONORA
+        stopThread(); //forse non ci va
+       //diff.re
 
     }
+    
     /**
      * freeze everything, waiting for what the player choose. 
      * !?!?
      */
     @Override
     public void pauseState() {
-        //wait sulle parole!! 
-        timer.pause();
+        while (true) {
+            try {
+             timerThread.wait();
+            } catch (InterruptedException e) { } 
+        }
         //unicorn.pause();
-        //se blocco il tempo le parole non hanno la cadenza per scendere
-        //se blocco il tempo i punti non sacalano.
     }
 
     /**
@@ -53,7 +75,7 @@ public class GameStateImpl implements GameState {
     @Override
     public void continueState() {
         //riattivo tutto quello che ho stoppato con pauseState!!notifyAll delle parole
-        timer.restart();
+        timerThread.notify();
         //unicorn.restart()
     }
 

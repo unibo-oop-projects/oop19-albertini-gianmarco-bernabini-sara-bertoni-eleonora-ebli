@@ -1,6 +1,5 @@
 package model;
 
-import java.util.Set;
 
 public interface GameState {
 
