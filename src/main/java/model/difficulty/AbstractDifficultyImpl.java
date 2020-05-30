@@ -1,14 +1,15 @@
 package model.difficulty;
+
 /**
  * 
- * Abstract class that models the increasing difficulty of the game.
- * It increases its parameters but it stays generic in how to do it.
+ * Abstract class that models the increasing difficulty of the game. It
+ * increases its parameters but it stays generic in how to do it.
  *
  */
 public abstract class AbstractDifficultyImpl implements Difficulty {
     /* valori da aggiustare in seguito ai test */
     /* aumento il range delle velocità */
-    private static final int BASE_SPEED = 3;
+    private static final int BASE_SPEED = 1;
     private static final int DEFAULT_SHORT_WORDS = 2;
     private static final int DEFAULT_LONG_WORDS = 1;
 
@@ -48,6 +49,28 @@ public abstract class AbstractDifficultyImpl implements Difficulty {
      */
     public int getNLong() {
         return this.nLong;
+    }
+
+    /**
+     * method to bring offset to its initial value.
+     */
+    protected void resetOffset() {
+        this.offset = 0;
+    }
+
+    /**
+     * method to bring number of short words to its initial value.
+     */
+    protected void resetnShort() {
+        this.nShort = DEFAULT_SHORT_WORDS;
+    }
+
+    /**
+     * method to bring number of long words to its initial value.
+     * 
+     */
+    protected void resetnLong() {
+        this.nLong = DEFAULT_LONG_WORDS;
     }
 
     /**

@@ -3,7 +3,7 @@ package application;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-import controllers.SceneFactory;
+import controllers.SceneManager;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -49,8 +49,9 @@ public final class Main extends Application {
         stage.setMinHeight(MIN_HEIGHT);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
-        SceneFactory.createScene("game");
-        
+        SceneManager.loadScene("menu");
+
+>>>>>>> ae27381be91529679144f36848293cbca8e00ea3
 //        gm = GameTimer.getGameTimer();
 //        p1 = new Player("p1", gm, 10);
 //        lb.addPlayer(p1);

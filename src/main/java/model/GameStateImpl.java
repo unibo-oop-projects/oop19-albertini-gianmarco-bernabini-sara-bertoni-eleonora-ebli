@@ -51,7 +51,7 @@ public class GameStateImpl implements GameState {
         timerThread.interrupt();
         setWord.resetSet();
         stopThread(); //forse non ci va
-       //diff.re
+       
 
     }
     

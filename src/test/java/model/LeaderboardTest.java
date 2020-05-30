@@ -18,13 +18,13 @@ import org.junit.jupiter.api.Test;
 public class LeaderboardTest {
 
 //    private static final long TOT_PLAYER = 5L;
-    private static Leaderboard lb = Leaderboard.getLeaderboard();
-    private static GameTimer gm;
-    private static Player p1;
-    private static Player p2;
-    private static Player p3;
-    private static Player p4;
-    private static Player p5;
+    private static Leaderboard lb = LeaderboardImpl.getLeaderboard();
+    private static GameTimerImpl gm;
+    private static PlayerImpl p1;
+    private static PlayerImpl p2;
+    private static PlayerImpl p3;
+    private static PlayerImpl p4;
+    private static PlayerImpl p5;
 
 //    /**
 //     * Prepares the tests by creating and adding 5 players to the leaderboard.
@@ -45,16 +45,16 @@ public class LeaderboardTest {
      */
     @Test
     public void testAddPlayerAndGetPlayersList() {
-        gm = GameTimer.getGameTimer();
-        p1 = new Player("p1", gm, 10);
+        gm = GameTimerImpl.getGameTimer();
+        p1 = new PlayerImpl("p1", gm, 10);
         lb.addPlayer(p1);
-        p2 = new Player("p2", gm, 2);
+        p2 = new PlayerImpl("p2", gm, 2);
         lb.addPlayer(p2);
-        p3 = new Player("p3", gm, 5);
+        p3 = new PlayerImpl("p3", gm, 5);
         lb.addPlayer(p3);
-        p4 = new Player("p4", gm, 20);
+        p4 = new PlayerImpl("p4", gm, 20);
         lb.addPlayer(p4);
-        p5 = new Player("p5", gm, 100);
+        p5 = new PlayerImpl("p5", gm, 100);
         lb.addPlayer(p5);
         final List<Player> list = lb.getPlayersList();
         for (final Player p : list) {

@@ -101,7 +101,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("menu");
+        SceneManager.loadScene("menu");
         gs.gameOverState();
     }
 
@@ -113,9 +113,21 @@ public class GUIPause1Controller implements Initializable {
      *              if the name of the fxml is wrong
      */
     @FXML
+
+    public void exitBtnOnClickHandler() throws IOException {
+        SceneManager.loadScene("exit");
+        gs.gameOverState();
+    }
+
+    /**
+     * 
+     * @throws IOException
+     */
+    @FXML
     public void closeBtnOnClickHandler() throws IOException {
         tutorialText.setVisible(false);
         closeBtn.setVisible(false);
+
     }
     
     /**
@@ -145,7 +157,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
-        SceneFactory.createScene("game");
+        SceneManager.loadScene("game");
     }
 
     /**
