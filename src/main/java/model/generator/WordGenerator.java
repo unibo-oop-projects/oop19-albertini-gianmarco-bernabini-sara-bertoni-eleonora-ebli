@@ -6,6 +6,7 @@ import java.util.Set;
 
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
+import word.Word;
 import word.WordImpl;
 
 /**
@@ -15,11 +16,11 @@ import word.WordImpl;
  */
 public class WordGenerator {
 
-    private final Set<WordImpl> words;
+    private final Set<Word> words;
     private final Difficulty difficulty; 
     private final StringManager wordsSelector;
 
-    public WordGenerator(final Set<WordImpl> words, final Difficulty difficulty, final StringManager sm) {
+    public WordGenerator(final Set<Word> words, final Difficulty difficulty, final StringManager sm) {
         this.words = words;
         this.difficulty = difficulty;
         this.wordsSelector = sm;

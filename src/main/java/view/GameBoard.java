@@ -15,7 +15,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import word.WordImpl;
+import word.Word;
 
 /**
  * 
@@ -49,9 +49,9 @@ public class GameBoard extends Pane {
      * 
      */
     /* TODO va bene accettare direttamente le words? */
-    public void refresh(final Set<WordImpl> words) {
+    public void refresh(final Set<Word> words) {
         this.getChildren().clear();
-        for (WordImpl w : words) {
+        for (Word w : words) {
             this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey(), w.getPosition().getValue()));
 
         }
