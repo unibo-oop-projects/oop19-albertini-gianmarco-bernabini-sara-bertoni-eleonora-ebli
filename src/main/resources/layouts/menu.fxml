@@ -50,7 +50,7 @@
                   <DropShadow />
                </effect>
             </Button>
-            <Button fx:id="exitBtn" focusTraversable="false" mnemonicParsing="false" prefHeight="51.0" prefWidth="154.0" text="Exit">
+            <Button fx:id="exitBtn" focusTraversable="false" onMouseClicked="#exitBtnOnClickHandler" mnemonicParsing="false" prefHeight="51.0" prefWidth="154.0" text="Exit">
                <effect>
                   <DropShadow />
                </effect>
