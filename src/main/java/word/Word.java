@@ -20,6 +20,7 @@ public interface Word {
     void setPosition(Pair<Integer, Integer> pos);
     int getSpeed();
     void setSpeed(int speed);
-    void addWordToSet(Set<String> setWord, String word);
+    void addWordToSet(Set<Word> setWord);
     char getNextLetter(String word);
+    char getCharAt(final int index);
 }

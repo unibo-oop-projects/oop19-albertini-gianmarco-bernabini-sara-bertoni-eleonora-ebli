@@ -5,11 +5,8 @@ import model.ScoreImpl;
 import model.World;
 import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
 
-//devi importare personaggio e generatore(per il set a cui aggiungo, tolgo)!
-
 //SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
 public class WordImpl implements Word {
-    //aggiungo la parola al set di parole in word
 
     private char firstLetter; 
     private String word;
@@ -18,6 +15,7 @@ public class WordImpl implements Word {
     private int typed;
     private int speed;
     private Pair<Integer, Integer> position; 
+    private World world;
 
     public WordImpl(final String word, final int speed, final Pair<Integer, Integer> position) {
         this.firstLetter = word.charAt(0);
@@ -116,46 +114,44 @@ public class WordImpl implements Word {
     }
 
 
-    private void changeActive(final Set<String> setWord) {
-        final ScoreImpl globalScore = ScoreImpl.getScore();
-        if (this.length == this.typed) {
-          globalScore.incCombo();
-          globalScore.setPoints(this.typed);
-          setWord.remove(this.word);
-        }
-        if (this.length > this.typed) {
-            globalScore.resetCombo();
-            this.length = this.length - this.typed;
-            this.typed = 0;
-            this.isActive = false;
-            globalScore.setPoints(this.typed);
-        }
-        //unicorn.changeAim(); //da attivo per quella parola lo disattivo
-     }
+//    private void changeActive(final Set<String> setWord) {
+//        final ScoreImpl globalScore = ScoreImpl.getScore();
+//        if (this.length == this.typed) {
+//          globalScore.incCombo();
+//          globalScore.setPoints(this.typed);
+//          setWord.remove(this.word);
+//        }
+//        if (this.length > this.typed) {
+//            globalScore.resetCombo();
+//            this.length = this.length - this.typed;
+//            this.typed = 0;
+//            this.isActive = false;
+//            globalScore.setPoints(this.typed);
+//        }
+//        //unicorn.changeAim(); //da attivo per quella parola lo disattivo
+//     }
 
-    private void isHit(final Set<String> setWord) {
-        if (this.isActive) {
-            this.typed++;
-            this.firstLetter = word.charAt(this.typed);
-            changeActive(setWord);
-            //il settagio del personaggio lo faccio in changeActive
-
-        } else {
-            throw new IllegalArgumentException();
-            //System.out.println("non sono la parola su cui stai lavorando");
-        }
-    }
+//    private void isHit(final Set<String> setWord) {
+//        if (this.isActive) {
+//            this.typed++;
+//            this.firstLetter = word.charAt(this.typed);
+//            world.changeActive();
+//
+//        } else {
+//            throw new IllegalArgumentException();
+//            //System.out.println("non sono la parola su cui stai lavorando");
+//        }
+//    }
 
 
     /**
      * Add the word to the current set.
      * 
      * @param setWord
-     * @param  word 
      * 
      */
-    public void addWordToSet(final Set<String> setWord, final String word) {
-        setWord.add(word);
+    public void addWordToSet(final Set<Word> setWord) {
+        setWord.add(this);
     }
 
     /**
@@ -167,7 +163,14 @@ public class WordImpl implements Word {
             return word.charAt(0);
         }
         return 0;
-
     }
 
+    /**
+     * 
+     * @param index
+     * @return the chat at index given by parametre
+     */
+    public char getCharAt(final int index) {
+        return this.word.charAt(index);
+    }
 }
