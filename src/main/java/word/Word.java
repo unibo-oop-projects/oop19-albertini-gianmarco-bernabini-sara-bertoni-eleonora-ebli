@@ -7,13 +7,19 @@ import javafx.util.Pair;
 
 public interface Word {
 
-    void addWordToSet(Set<String> setWord, String word);
-    char getNextLetter(String word);
     char getFirstLetter();
+    void setFirstLetter(char firstLetter);
     String getWord();
     boolean isActive();
+    void setActive(boolean isActive);
     int getLength();
+    void setLength(int length);
     int getTyped();
+    void setTyped(int typed);
     Pair<Integer, Integer> getPosition();
+    void setPosition(Pair<Integer, Integer> pos);
     int getSpeed();
+    void setSpeed(int speed);
+    void addWordToSet(Set<String> setWord, String word);
+    char getNextLetter(String word);
 }

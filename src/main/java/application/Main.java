@@ -51,7 +51,6 @@ public final class Main extends Application {
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
         SceneManager.loadScene("menu");
 
->>>>>>> ae27381be91529679144f36848293cbca8e00ea3
 //        gm = GameTimer.getGameTimer();
 //        p1 = new Player("p1", gm, 10);
 //        lb.addPlayer(p1);
