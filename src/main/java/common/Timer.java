@@ -1,6 +1,6 @@
 package common;
 
-public interface Timer {
+public interface Timer  {
 
     /**
      * Resets the timer.
