@@ -16,7 +16,7 @@
             <Image url="@../images/prova.jpg" />
          </image>
       </ImageView>
-      <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <BorderPane fx:id="borderPane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <GridPane prefHeight="100.0" BorderPane.alignment="CENTER">
               <columnConstraints>
