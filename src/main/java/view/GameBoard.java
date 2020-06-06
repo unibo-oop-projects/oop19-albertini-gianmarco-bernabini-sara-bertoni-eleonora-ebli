@@ -2,19 +2,27 @@ package view;
 
 import java.util.Set;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.util.Pair;
 import word.Word;
 
 /**
@@ -30,12 +38,17 @@ public class GameBoard extends Pane {
     private static final double FONT_SIZE = 30;
 
     private final Image cloud;
+
     private final Background background;
 
     public GameBoard(final double width, final double height) {
-
-        this.setPrefSize(width, height);
+        //this.resize(width, height);
+        
         this.cloud = new Image(URL_IMAGE);
+        
+        //per debug
+        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK)));
+        
         this.background = createBackground();
         this.setBackground(this.background);
 
@@ -56,6 +69,15 @@ public class GameBoard extends Pane {
 
         }
     }
+
+    // public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>> words) {
+    // this.getChildren().clear();
+    // for (Pair<String, Pair<Integer, Integer>> w : words) {
+    // this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(),
+    // w.getValue().getKey()));
+    //
+    // }
+    // }
 
     /*
      * Method to get the chosen graphic representation for the words
@@ -84,9 +106,16 @@ public class GameBoard extends Pane {
     }
 
     private Background createBackground() {
-        return new Background(new BackgroundImage(new Image(URL_BACKGROUND), BackgroundRepeat.NO_REPEAT,
-                BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-                new BackgroundSize(this.getPrefWidth(), this.getPrefHeight(), false, false, false, false)));
+        // NO PERCHE' NON RESIZA CORRETTAMENTE
+        // return new Background(new BackgroundImage(new Image(URL_BACKGROUND),
+        // BackgroundRepeat.NO_REPEAT,
+        // BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
+        // new BackgroundSize(BackgroundSize.AUTO,BackgroundSize.AUTO, false,
+        // false,false , false)));
+
+        BackgroundFill backgroundFill = new BackgroundFill(new ImagePattern(new Image(URL_BACKGROUND)), CornerRadii.EMPTY,
+                Insets.EMPTY);
+        return new Background(backgroundFill);
     }
 
 }
