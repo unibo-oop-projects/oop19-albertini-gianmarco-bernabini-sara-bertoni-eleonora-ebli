@@ -8,6 +8,7 @@ public class CharacterImpl implements Character {
     
     public CharacterImpl(Pair<Integer, Integer> pos) {
         this.location = pos;
+        this.aiming = false;
     }
     
     public Pair<Integer, Integer> getLocation() {
