@@ -6,6 +6,10 @@ public class CharacterImpl implements Character {
     private Pair<Integer, Integer> location;
     private boolean aiming;
     
+    public CharacterImpl(Pair<Integer, Integer> pos) {
+        this.location = pos;
+    }
+    
     public Pair<Integer, Integer> getLocation() {
         return this.location;
     }
@@ -16,6 +20,10 @@ public class CharacterImpl implements Character {
     
     public boolean isAiming() {
         return this.aiming;
+    }
+    
+    public void changeAiming(boolean aiming) {
+        this.aiming = aiming;
     }
     
     public void hit(String letter) {
