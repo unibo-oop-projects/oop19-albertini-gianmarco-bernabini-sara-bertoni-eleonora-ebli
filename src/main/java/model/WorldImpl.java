@@ -12,7 +12,7 @@ import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
 import word.Word;
 
-public class WorldImpl {
+public class WorldImpl implements World{
 
     private final Set<Word> wordSet = new HashSet<>();
     private Word activeWord;
