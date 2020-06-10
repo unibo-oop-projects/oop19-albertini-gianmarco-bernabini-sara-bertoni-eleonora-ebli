@@ -17,13 +17,13 @@ public class GameStateImpl implements GameState {
     //se dovesse servire fatti passare quella del world!
 //    private Difficulty diff = inizializzata nel costruttore, ma la faccio passare dal world;
 
-    protected GameStateImpl(final Set<Word> wordSet, final Character unicorn) {
+    public GameStateImpl(final Set<Word> wordSet, final Character unicorn) {
         this.wordSet = wordSet;
         this.score = ScoreImpl.getScore();
         this.timer = GameTimerImpl.getGameTimer();
         this.unicorn = unicorn;
     }
-    
+
 
     /**
      * 
@@ -32,7 +32,6 @@ public class GameStateImpl implements GameState {
         timerThread.start();
     }
 
-    
 
     /**
      * 
@@ -87,8 +86,11 @@ public class GameStateImpl implements GameState {
     }
 
 
-    @Override
-    public boolean isGameOver(WordImpl word) {
+    /**
+     * @param word
+     * @return what
+     */
+    public boolean isGameOver(final WordImpl word) {
         // TODO Auto-generated method stub
         return false;
     }

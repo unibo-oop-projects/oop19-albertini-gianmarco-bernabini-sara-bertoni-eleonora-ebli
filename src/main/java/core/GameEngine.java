@@ -41,7 +41,7 @@ public class GameEngine {
         //wordGenerator = new WordGenerator(null, null, null);
 //setWord = da inizializzare con il set di questo turno!
 //personaggio
-        //gameState = new GameStateImpl();
+        gameState = new GameStateImpl(world.getWordSet(), world.getUnicorn());
 //controller, view 
     }
 
@@ -53,11 +53,11 @@ public class GameEngine {
         long previous = System.currentTimeMillis();
         render();
         //while (!gameState.isGameOver(word)) {
-            
+
           long current = System.currentTimeMillis();
           int elapsed = (int) (current - previous);
           update(elapsed);
-          
+
           //waitForNextFrame(current);
           previous = current;
        // }

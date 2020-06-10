@@ -18,6 +18,7 @@ import model.GameStateImpl;
 import model.GameTimerImpl;
 import model.PlayerImpl;
 import model.ScoreImpl;
+import model.World;
 
 public class GUIGameOver1Controller implements Initializable {
 
@@ -51,7 +52,9 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     private TextField textText;
 
-//private final GameState gs = new GameStateImpl(null, null);
+    private World world;
+
+    private final GameState gs = new GameStateImpl(world.getWordSet(), world.getUnicorn());
 
 //   private String nickname = "player#";
     private String nickname;
@@ -125,7 +128,7 @@ public class GUIGameOver1Controller implements Initializable {
         timerLbl.setText(timer.toString());
         PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
         player.getPosition();
-  // gs.gameOverState();
+        gs.gameOverState();
 
       }
 
