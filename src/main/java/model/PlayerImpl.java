@@ -3,6 +3,7 @@ package model;
 import java.util.List;
 import com.google.gson.annotations.Expose;
 
+import common.Timer;
 import common.TimerImpl;
 
 /**
@@ -16,7 +17,7 @@ public class PlayerImpl implements Player {
     @Expose
     private final String nickname;
     @Expose
-    private final GameTimerImpl gameTimer;
+    private final Timer gameTimer;
     @Expose
     private final int finalScore;
 
@@ -30,7 +31,7 @@ public class PlayerImpl implements Player {
      * @param finalScore
      *      the final score
      */
-    public PlayerImpl(final String nickname, final GameTimerImpl gameTimer, final int finalScore) {
+    public PlayerImpl(final String nickname, final Timer gameTimer, final int finalScore) {
         this.nickname = nickname;
         this.gameTimer = gameTimer;
         this.finalScore = finalScore;
@@ -102,7 +103,7 @@ public class PlayerImpl implements Player {
      * {@inheritDoc}
      */
     @Override
-    public TimerImpl getGameTimer() {
+    public Timer getGameTimer() {
         return this.gameTimer;
     }
 

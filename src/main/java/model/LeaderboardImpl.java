@@ -65,6 +65,7 @@ public class LeaderboardImpl implements Leaderboard {
                             .excludeFieldsWithoutExposeAnnotation()
                             .create();
         final List<Player> playersList = this.getPlayersList();
+//        playersList.toString();
         playersList.add(p);
 //        this.sortPlayersList(playersList);
 //        playersList.forEach((player) -> player.setPosition());

@@ -7,7 +7,7 @@ import com.google.gson.annotations.Expose;
  * Models a timer which stops at 23:59:59:09.
  *
  */
-public abstract class TimerImpl implements Timer, Runnable, Comparable<TimerImpl> {
+public abstract class TimerImpl implements Timer, Runnable {
 
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
@@ -35,6 +35,22 @@ public abstract class TimerImpl implements Timer, Runnable, Comparable<TimerImpl
         this.seconds = 0;
         this.tenths = 0;
 //        this.running = true;
+    }
+
+    public int getHours() {
+        return hours;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public int getSeconds() {
+        return seconds;
+    }
+
+    public int getTenths() {
+        return tenths;
     }
 
     private void resetHours() {
@@ -121,12 +137,12 @@ public abstract class TimerImpl implements Timer, Runnable, Comparable<TimerImpl
         }
     }
 
-    private int compareSec(final TimerImpl t) {
-        return (this.seconds != t.seconds) ? this.seconds - t.seconds : this.tenths - t.tenths;
+    private int compareSec(final Timer t) {
+        return (this.seconds != t.getSeconds()) ? this.seconds - t.getSeconds() : this.tenths - t.getTenths();
     }
 
-    private int compareMin(final TimerImpl t) {
-        return (this.minutes != t.minutes) ? this.minutes - t.minutes : this.compareSec(t);
+    private int compareMin(final Timer t) {
+        return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
     }
 
     /**
@@ -202,8 +218,8 @@ public abstract class TimerImpl implements Timer, Runnable, Comparable<TimerImpl
     public abstract void run();
 
     @Override
-    public final int compareTo(final TimerImpl t) {
-        return (this.hours != t.hours) ? this.hours - t.hours : this.compareMin(t);
+    public final int compareTo(final Timer t) {
+        return (this.hours != t.getHours()) ? this.hours - t.getHours() : this.compareMin(t);
     }
 
     /**

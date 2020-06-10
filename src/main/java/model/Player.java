@@ -1,6 +1,6 @@
 package model;
 
-import common.TimerImpl;
+import common.Timer;
 
 public interface Player extends Comparable<Player> {
 
@@ -16,7 +16,7 @@ public interface Player extends Comparable<Player> {
      * 
      * @return the time of the game as a string
      */
-    TimerImpl getGameTimer();
+    Timer getGameTimer();
 
     /**
      * Returns the final score of this player.
