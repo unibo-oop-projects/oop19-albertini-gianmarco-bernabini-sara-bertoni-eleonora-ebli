@@ -1,59 +1,131 @@
 package model;
 
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
 
+import javafx.util.Pair;
+import model.difficulty.Difficulty;
+import model.difficulty.SimpleIncreasingDifficulty;
+import model.generator.StringManager;
+import model.generator.StringManagerImpl;
+import model.generator.WordGenerator;
+import model.generator.WordGeneratorImpl;
 import word.Word;
 
-public class World {
+public class WorldImpl {
 
-    /**
-     * 
-     */
-    private final Set<Word> setWord = new HashSet<>();
+    private final Set<Word> wordSet = new HashSet<>();
     private Word activeWord;
     private Character unicorn;
+    private GameState gameState;
+    private Difficulty diff;
+    private WordGenerator wordGenerator;
 
-    /**
-     * 
-     * @return active Word
-     */
-    public Word currentActiveWord() {
-        for (var i : this.setWord) {
-            if (i.isActive()) {
-                activeWord = i;
-            }
-        }
-// SE NON CE NE SONO ATTIVE!?!?
-        return activeWord;
+    protected WorldImpl(final Word activeWord) {
+        this.activeWord = activeWord;
+   //pos unicorn
+        this.unicorn = new CharacterImpl(new Pair<>(0, 0));
+        this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
+        StringManager stringManager = new StringManagerImpl("file/parole.txt");
+        this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
+        this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
     }
 
     /**
      * 
+     * @return wordSet
+     *                  the set that contain all the words of this set
+     */
+    public Set<Word> getWordSet() {
+        return wordSet;
+    }
+
+
+
+    /**
+     * 
+     * @return activeWord
+     *                     the unique word active in this moment
+     */
+    public Word currentActiveWord() {
+        for (var i : this.wordSet) {
+            if (i.isActive()) {
+                activeWord = i;
+            }
+        }
+        return activeWord;
+//se da bug sistema
+    }
+
+    /** 
+     *  with the spawnWords method add all the words generated for this set in the setWord.
+     */
+    public void addWords() {
+//dimensioni 
+        //sono aggiunte automaticamente al set
+       wordGenerator.spawnWords(0, 1000, 0);
+    }
+
+    /**
+     * 
+     * @return gameState
+     */
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    /**
+     * 
+     * @param gameState
+     *
+     */
+    public void setGameState(final GameState gameState) {
+        this.gameState = gameState;
+    }
+
+    /**
+     * 
+     * @return unicorn
+     */
+    public Character getUnicorn() {
+        return unicorn;
+    }
+
+
+    /**
+     *  when you complete a word, this method remove the word from the set
+     *  if you chose to change the word that you are typing, this method set all the param to save the 
+     *  state of the word.
+     *  this method also change the state of the character
      */
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
         if (this.activeWord.getLength() == this.activeWord.getTyped()) {
           globalScore.incCombo();
           globalScore.setPoints(this.activeWord.getTyped());
-          setWord.remove(this.activeWord);
+          wordSet.remove(this.activeWord);
         }
         if (this.activeWord.getLength() > this.activeWord.getTyped()) {
             globalScore.resetCombo();
             this.activeWord.setLength(this.activeWord.getLength() - this.activeWord.getTyped());
-            this.activeWord.getTyped();
+            activeWord.setWord(activeWord.getWord().substring(this.activeWord.getTyped()));
+            this.activeWord.setTyped(0);
             this.activeWord.setActive(false);
             globalScore.setPoints(this.activeWord.getTyped());
         }
-        //unicorn. //da attivo per quella parola lo disattivo
+        unicorn.changeAiming(false); 
      }
 
     /**
      * 
      * @param setWord
+     *              the set containing this set's words 
+     *
+     *  if you're typing the right letter of the active word 
+     *  this method set which is the next letter to control.
+     *  else, it throw an IllegalArgumentException
      */
-    public void isHit(final Set<String> setWord) {
+    public void damaged(final Set<String> setWord) {
         if (this.activeWord.isActive()) {
             this.activeWord.setTyped(this.activeWord.getTyped() + 1);
             this.activeWord.setFirstLetter(activeWord.getCharAt(this.activeWord.getTyped())); 
@@ -66,10 +138,10 @@ public class World {
     }
 
     /**
-     * 
+     * it clear this set.
      */
     public void resetSet() {
-        setWord.clear();
+        wordSet.clear();
     }
 
 
