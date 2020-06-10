@@ -1,7 +1,5 @@
 package word;
 
-import java.util.Set;
-
 import javafx.util.Pair;
 
 
@@ -10,6 +8,7 @@ public interface Word {
     char getFirstLetter();
     void setFirstLetter(char firstLetter);
     String getWord();
+    void setWord(String word);
     boolean isActive();
     void setActive(boolean isActive);
     int getLength();
@@ -20,7 +19,8 @@ public interface Word {
     void setPosition(Pair<Integer, Integer> pos);
     int getSpeed();
     void setSpeed(int speed);
-    void addWordToSet(Set<Word> setWord);
+    //void addWordToSet(Set<Word> setWord);
     char getNextLetter(String word);
-    char getCharAt(final int index);
+    char getCharAt(int index);
+    int wordGetY();
 }

@@ -1,8 +1,5 @@
 package word;
 
-import java.util.Set;
-import model.ScoreImpl; 
-import model.World;
 import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
 
 //SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
@@ -15,7 +12,6 @@ public class WordImpl implements Word {
     private int typed;
     private int speed;
     private Pair<Integer, Integer> position; 
-    private World world;
 
     public WordImpl(final String word, final int speed, final Pair<Integer, Integer> position) {
         this.firstLetter = word.charAt(0);
@@ -49,6 +45,7 @@ public class WordImpl implements Word {
     /**
      * @param  word
      */
+
     public void setWord(final String word) {
         this.word = word;
     }
@@ -144,15 +141,15 @@ public class WordImpl implements Word {
 //    }
 
 
-    /**
-     * Add the word to the current set.
-     * 
-     * @param setWord
-     * 
-     */
-    public void addWordToSet(final Set<Word> setWord) {
-        setWord.add(this);
-    }
+//    /**
+//     * Add the word to the current set.
+//     * 
+//     * @param setWord
+//     * 
+//     */
+//    public void addWordToSet(final Set<Word> setWord) {
+//        setWord.add(this);
+//    }
 
     /**
      * return the char at index 0.
@@ -168,9 +165,17 @@ public class WordImpl implements Word {
     /**
      * 
      * @param index
-     * @return the chat at index given by parametre
+     * @return the chat at index given by param
      */
     public char getCharAt(final int index) {
         return this.word.charAt(index);
     }
+
+    /**
+     * @return the second coordinate of this word
+     */
+    public int wordGetY() {
+        return this.getPosition().getValue();
+    }
+
 }
