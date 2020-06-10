@@ -1,6 +1,9 @@
 package model;
 
+import java.util.Comparator;
+import java.util.Set;
 import javafx.util.Pair;
+import word.Word;
 
 public class CharacterImpl implements Character {
     private Pair<Integer, Integer> location;
@@ -27,33 +30,44 @@ public class CharacterImpl implements Character {
         this.aiming = aiming;
     }
     
-    public void hit(String letter) {
+    public void hit(char letter, Set<Word> setWord) {
         if(this.isAiming()) {
             if(this.isCorrect(letter)) {
-                //parolaAttiva.isHit();
+                //parolaAttiva.damaged();
             }
             else {
                 ScoreImpl.getScore().resetCombo();
             }
         }
         else {
-            /*
-            if(Metodo Check) {
-                this.setLocation(parolaCorretta.getLocation);
-                parolaCorretta.setActive(true);
-                this.aiming = true;
-                this.hit(letter);   
+            if(this.checkPresence(letter, setWord)) {
+                Word correctWord = getCorrectWord(letter, setWord);
+                this.setLocation(correctWord.getPosition());
+                correctWord.setActive(true);
+                this.changeAiming(true);
+                this.hit(letter, setWord);   
             }
             else {
                 ScoreImpl.getScore().resetCombo();
             }
-            */
         }
     }
     
-    private boolean isCorrect(String letter) {
+    private boolean isCorrect(char letter) {
         //return letter == getNextLetter(parolaAttiva);
-        return true; //WATCH HERE!
     }
-
+    
+    private boolean checkPresence(char letter, Set<Word> wordSet) {
+        return wordSet.stream()
+                    .anyMatch(i -> i.getFirstLetter() == letter);     
+    }
+    
+    private Word getCorrectWord(char letter, Set<Word> wordSet) {
+        return wordSet.stream()
+                    .filter(i -> i.getFirstLetter() == letter)
+                    .sorted(Comparator.comparingInt(Word::wordGetY))
+                    //.reversed()
+                    //.sorted((w1,w2) -> w1.getAge() - w2.getAge())
+                    .findFirst();
+    }
 }
