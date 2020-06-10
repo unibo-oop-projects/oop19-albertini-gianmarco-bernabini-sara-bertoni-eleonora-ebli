@@ -1,20 +1,29 @@
 package model;
 
+import java.util.Set;
+
 import common.Timer;
-import model.difficulty.Difficulty;
-import model.difficulty.SimpleIncreasingDifficulty;
+import word.Word;
 import word.WordImpl;
-//import model.World;
 
 public class GameStateImpl implements GameState {
     //se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
-    private World setWord;
-    private Score score = ScoreImpl.getScore();
-    private Timer timer = GameTimerImpl.getGameTimer();
-    private Character unicorn = new CharacterImpl();
+    private Set<Word> wordSet;
+    private Score score;
+    private Timer timer;
+    private Character unicorn;
     private final Thread timerThread = new Thread();
-    private int limit;
-    private Difficulty diff = new SimpleIncreasingDifficulty(limit);
+ 
+    //se dovesse servire fatti passare quella del world!
+//    private Difficulty diff = inizializzata nel costruttore, ma la faccio passare dal world;
+
+    protected GameStateImpl(final Set<Word> wordSet, final Character unicorn) {
+        this.wordSet = wordSet;
+        this.score = ScoreImpl.getScore();
+        this.timer = GameTimerImpl.getGameTimer();
+        this.unicorn = unicorn;
+    }
+    
 
     /**
      * 
@@ -22,6 +31,8 @@ public class GameStateImpl implements GameState {
     public void startThread() {
         timerThread.start();
     }
+
+    
 
     /**
      * 
@@ -35,7 +46,7 @@ public class GameStateImpl implements GameState {
      * @param word
      * @return true if the word get the maximum position with the pair's value.
      */
-    public boolean isGameOver(final WordImpl word) {
+    public boolean isGameOver(final Word word) {
         return word.getPosition().getValue().equals(unicorn.getLocation().getValue());
     }
 
@@ -47,10 +58,10 @@ public class GameStateImpl implements GameState {
         score.reset();
         timer.reset();
         timerThread.interrupt();
-        setWord.resetSet();
+  //wordSet.resetSet();
         stopThread(); //forse non ci va
-        diff.reset();
- //unicorn.setPosition(metti quella di default del mezzo);
+                    //diff.reset(); se resta senza toglilo
+  //unicorn.setLocation(metti quella di default del mezzo);
 
     }
 
@@ -65,7 +76,6 @@ public class GameStateImpl implements GameState {
              timerThread.wait();
             } catch (InterruptedException e) { } 
         }
-//unicorn.pause(); 
     }
 
     /**
@@ -74,7 +84,13 @@ public class GameStateImpl implements GameState {
     @Override
     public void continueState() {
         timerThread.notify();
-        //unicorn.restart()
+    }
+
+
+    @Override
+    public boolean isGameOver(WordImpl word) {
+        // TODO Auto-generated method stub
+        return false;
     }
 
 }
