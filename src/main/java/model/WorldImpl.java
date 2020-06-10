@@ -21,7 +21,7 @@ public class WorldImpl implements World{
     private Difficulty diff;
     private WordGenerator wordGenerator;
 
-    protected WorldImpl() {
+    public WorldImpl() {
    //pos unicorn
         this.unicorn = new CharacterImpl(new Pair<>(0, 0));
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);

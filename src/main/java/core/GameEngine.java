@@ -41,7 +41,7 @@ public class GameEngine {
         //wordGenerator = new WordGenerator(null, null, null);
 //setWord = da inizializzare con il set di questo turno!
 //personaggio
-        gameState = new GameStateImpl();
+        //gameState = new GameStateImpl();
 //controller, view 
     }
 
