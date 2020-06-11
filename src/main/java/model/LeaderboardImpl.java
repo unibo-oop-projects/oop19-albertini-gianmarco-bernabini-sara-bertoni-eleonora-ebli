@@ -16,6 +16,9 @@ import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 
+import common.InterfaceAdapter;
+import common.Timer;
+
 /**
  * 
  * Models the leaderboard for the game.
@@ -63,6 +66,7 @@ public class LeaderboardImpl implements Leaderboard {
     public void addPlayer(final Player p) {
         final Gson gson = new GsonBuilder()
                             .excludeFieldsWithoutExposeAnnotation()
+//                            .registerTypeHierarchyAdapter(Timer.class, new InterfaceAdapter<Timer>())
                             .create();
         final List<Player> playersList = this.getPlayersList();
 //        playersList.toString();

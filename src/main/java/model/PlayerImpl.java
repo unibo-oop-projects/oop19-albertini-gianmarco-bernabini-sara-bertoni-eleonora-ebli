@@ -17,7 +17,7 @@ public class PlayerImpl implements Player {
     @Expose
     private final String nickname;
     @Expose
-    private final Timer gameTimer;
+    private final GameTimerImpl gameTimer;
     @Expose
     private final int finalScore;
 
@@ -31,7 +31,7 @@ public class PlayerImpl implements Player {
      * @param finalScore
      *      the final score
      */
-    public PlayerImpl(final String nickname, final Timer gameTimer, final int finalScore) {
+    public PlayerImpl(final String nickname, final GameTimerImpl gameTimer, final int finalScore) {
         this.nickname = nickname;
         this.gameTimer = gameTimer;
         this.finalScore = finalScore;
@@ -103,7 +103,7 @@ public class PlayerImpl implements Player {
      * {@inheritDoc}
      */
     @Override
-    public Timer getGameTimer() {
+    public GameTimerImpl getGameTimer() {
         return this.gameTimer;
     }
 
