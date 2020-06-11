@@ -7,7 +7,7 @@ import com.google.gson.annotations.Expose;
  * Models a timer which stops at 23:59:59:09.
  *
  */
-public abstract class TimerImpl implements Timer, Runnable {
+public class TimerImpl implements Timer, Runnable {
 
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
@@ -69,20 +69,8 @@ public abstract class TimerImpl implements Timer, Runnable {
         this.tenths = 0;
     }
 
-    private void incHours() {
-        this.hours += 1;
-    }
-
-    private void incMinutes() {
-        this.minutes += 1;
-    }
-
-    private void incSeconds() {
-        this.seconds += 1;
-    }
-
-    private void incTenths() {
-        this.tenths += 1;
+    private void inc(int time) {
+        time += 1;
     }
 
     private boolean hoursLimitReached() {
@@ -104,9 +92,8 @@ public abstract class TimerImpl implements Timer, Runnable {
     private void checkHours() {
         if (this.hoursLimitReached()) {
             this.reset();
-//            this.stop();
         } else {
-            this.incHours();
+            this.inc(this.hours);
         }
     }
 
@@ -115,7 +102,7 @@ public abstract class TimerImpl implements Timer, Runnable {
             this.resetMinutes();
             this.checkHours();
         } else {
-            this.incMinutes();
+            this.inc(this.minutes);
         }
     }
 
@@ -124,7 +111,7 @@ public abstract class TimerImpl implements Timer, Runnable {
             this.resetSeconds();
             this.checkMinutes();
         } else {
-            this.incSeconds();
+            this.inc(this.seconds);
         }
     }
 
@@ -133,7 +120,7 @@ public abstract class TimerImpl implements Timer, Runnable {
             this.resetTenths();
             this.checkSeconds();
         } else {
-            this.incTenths();
+            this.inc(this.tenths);
         }
     }
 
@@ -145,60 +132,15 @@ public abstract class TimerImpl implements Timer, Runnable {
         return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
     }
 
-    /**
-     * Updates the timer.
-     */
-    protected void increment() {
-        this.checkTenths();
-    }
-
-    /**
-     *Makes the thread sleep for a second.
-     *
-     * @throws InterruptedException
-     *      if the thread is interrupted during the sleep
-     */
-    protected void sleepForATenth() throws InterruptedException {
+//    /**
+//     *Makes the thread sleep for a second.
+//     *
+//     * @throws InterruptedException
+//     *      if the thread is interrupted during the sleep
+//     */
+    private void sleepForATenth() throws InterruptedException {
         Thread.sleep(ONE_TENTH_PAUSE);
     }
-
-//    /**
-//     * Returns the current status of the timer.
-//     * 
-//     * @return the status
-//     */
-//    public boolean isRunning() {
-//        return this.running;
-//    }
-//
-//    /**
-//     * Returns whether the timer is paused or not.
-//     * @return the status of the pause
-//     */
-//    public boolean isPaused() {
-//        return pause;
-//    }
-
-//    /**
-//     * Sets the flag that stops the timer.
-//     */
-//    public void stop() {
-////        this.running = false;
-//    } 
-//
-//    /**
-//     * Pauses the timer until it's notified.
-//     */
-//    public void pause() {
-////        this.pause = true;
-//    }
-//
-//    /**
-//     * Restarts the timer when it's paused.
-//     */
-//    public void restart() {
-////        this.pause = false;
-//    }
 
     /**
      * {@inheritDoc}
@@ -211,15 +153,66 @@ public abstract class TimerImpl implements Timer, Runnable {
         this.resetTenths();
     }
 
+    public synchronized void update() {
+        try {
+            this.sleepForATenth();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        this.checkTenths();
+    }
+
     /**
      * Runs the timer.
      */
     @Override
-    public abstract void run();
+    public void run() {
+        while (true) {
+            this.update();
+        }
+    }
 
     @Override
     public final int compareTo(final Timer t) {
         return (this.hours != t.getHours()) ? this.hours - t.getHours() : this.compareMin(t);
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + hours;
+        result = prime * result + minutes;
+        result = prime * result + seconds;
+        result = prime * result + tenths;
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        TimerImpl other = (TimerImpl) obj;
+        if (hours != other.hours) {
+            return false;
+        }
+        if (minutes != other.minutes) {
+            return false;
+        }
+        if (seconds != other.seconds) {
+            return false;
+        }
+        if (tenths != other.tenths) {
+            return false;
+        }
+        return true;
     }
 
     /**

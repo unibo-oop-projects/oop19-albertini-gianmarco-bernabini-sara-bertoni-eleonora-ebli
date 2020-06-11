@@ -17,6 +17,7 @@ public final class GameTimerImpl extends TimerImpl implements GameTimer {
     private static class LazyHolderGameTimer {
         private static final GameTimerImpl SINGLETON = new GameTimerImpl();
     }
+
     private GameTimerImpl() {
         super();
         this.globalScore = ScoreImpl.getScore();
@@ -37,15 +38,10 @@ public final class GameTimerImpl extends TimerImpl implements GameTimer {
         }
     }
  
-    private synchronized void update() {
-        try {
-            super.sleepForATenth();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+    public synchronized void update() {
+        super.update();
         globalScore.decreaseScore();
-        super.increment();
-        System.out.print(this.toString() + "\n");
+//        System.out.print(this.toString() + "\n");
         this.checkWordSetPause();
     }
 
