@@ -3,5 +3,10 @@ package controllers;
 import model.World;
 
 public interface KeyListenerController {
-    public void initialize(World world); //Creates the KeyListener and sets his behaviour
+    /**
+     * 
+     * @param world
+     *      Where to activate the KeyListener
+     */
+    void initialize(World world);
 }
