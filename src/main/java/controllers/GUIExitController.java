@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 public class GUIExitController {
 
     @FXML
-    private Text sureText;
+    private Text sureTxt;
 
     @FXML
     private Button noBtn;
