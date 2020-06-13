@@ -1,14 +1,20 @@
 package model;
 
-import word.WordImpl;
+import java.util.Set;
+
+import word.Word;
 
 public interface GameState {
 
     void gameOverState();
     void continueState();
     void pauseState();
-    boolean isGameOver(final WordImpl word);
+
+    boolean isGameOver(Set<Word> word);
+    boolean isPauseState();
+
     void startThread();
     void stopThread();
+    void waitThread();
 
 }

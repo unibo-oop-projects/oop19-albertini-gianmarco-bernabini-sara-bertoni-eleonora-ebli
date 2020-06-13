@@ -4,26 +4,32 @@ import java.util.Set;
 
 import common.Timer;
 import word.Word;
-import word.WordImpl;
 
 public class GameStateImpl implements GameState {
-    //se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
+    // se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
     private Set<Word> wordSet;
     private Score score;
     private Timer timer;
     private Character unicorn;
-    private final Thread timerThread = new Thread();
- 
-    //se dovesse servire fatti passare quella del world!
-//    private Difficulty diff = inizializzata nel costruttore, ma la faccio passare dal world;
+    private final Thread timerThread;
+    private boolean pause = false;
+
+    // se dovesse servire fatti passare quella del world!
+    // private Difficulty diff = inizializzata nel costruttore, ma la faccio passare
+    // dal world;
 
     public GameStateImpl(final Set<Word> wordSet, final Character unicorn) {
+
         this.wordSet = wordSet;
         this.score = ScoreImpl.getScore();
         this.timer = GameTimerImpl.getGameTimer();
         this.unicorn = unicorn;
-    }
 
+        // quando la gaia gambia il timer, cancella la linea sotto e lascia quello con
+        // (timer)
+        this.timerThread = new Thread();
+        // timerThread= new Thread(timer);
+    }
 
     /**
      * 
@@ -31,7 +37,6 @@ public class GameStateImpl implements GameState {
     public void startThread() {
         timerThread.start();
     }
-
 
     /**
      * 
@@ -42,11 +47,40 @@ public class GameStateImpl implements GameState {
 
     /**
      * 
-     * @param word
-     * @return true if the word get the maximum position with the pair's value.
      */
-    public boolean isGameOver(final Word word) {
-        return word.getPosition().getValue().equals(unicorn.getLocation().getValue());
+    public void waitThread() {
+        try {
+            timerThread.sleep(1);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * 
+     * @param wordSet
+     * @return true if the word get the maximum position, that's equal to the
+     *         unicorn position.
+     */
+    public boolean isGameOver(final Set<Word> wordSet) {
+        int count = 0;
+        for (var i : this.wordSet) {
+            if (i.getPosition().getValue().equals(unicorn.getLocation().getValue())) {
+                count++;
+            }
+        }
+        if (count > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * 
+     * @return true if the game is actually in a state of pause.
+     */
+    public boolean isPauseState() {
+        return pause;
     }
 
     /**
@@ -56,24 +90,24 @@ public class GameStateImpl implements GameState {
     public void gameOverState() {
         score.reset();
         timer.reset();
-        timerThread.interrupt();
-  //wordSet.resetSet();
-        stopThread(); //forse non ci va
-                    //diff.reset(); se resta senza toglilo
-  //unicorn.setLocation(metti quella di default del mezzo);
+        // timerThread.interrupt(); no perchè uccido il gioco?!
+        wordSet.clear();
+        // diff.reset(); se resta senza toglilo
+     //unicorn.setLocation(new Pair<>(0, 0));
 
     }
 
     /**
-     * freeze everything, waiting for what the player choose. 
-     * !?!?
+     * freeze everything, waiting for what the player choose. !?!?
      */
     @Override
     public void pauseState() {
-        while (true) {
+        pause = true;
+        while (pause) {
             try {
-             timerThread.wait();
-            } catch (InterruptedException e) { } 
+                timerThread.wait();
+            } catch (InterruptedException e) {
+            }
         }
     }
 
@@ -83,16 +117,6 @@ public class GameStateImpl implements GameState {
     @Override
     public void continueState() {
         timerThread.notify();
-    }
-
-
-    /**
-     * @param word
-     * @return what
-     */
-    public boolean isGameOver(final WordImpl word) {
-        // TODO Auto-generated method stub
-        return false;
     }
 
 }
