@@ -12,7 +12,7 @@ import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
 import word.Word;
 
-public class WorldImpl implements World{
+public class WorldImpl implements World {
 
     private final Set<Word> wordSet = new HashSet<>();
     private Word activeWord;
@@ -20,31 +20,56 @@ public class WorldImpl implements World{
     private GameState gameState;
     private Difficulty diff;
     private WordGenerator wordGenerator;
+    private Score score;
+    private GameTimer timer;
 
     public WorldImpl() {
-   //pos unicorn
+        // pos unicorn
         this.unicorn = new CharacterImpl(new Pair<>(0, 0));
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         StringManager stringManager = new StringManagerImpl("file/parole.txt");
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
+        score = ScoreImpl.getScore();
+        timer = GameTimerImpl.getGameTimer();
     }
 
     /**
      * 
-     * @return wordSet
-     *                  the set that contain all the words of this set
+     * @return wordSet the set that contain all the words of this set
      */
     public Set<Word> getWordSet() {
         return wordSet;
     }
 
-
+    /**
+     * 
+     * @return if the wordSet is empty.
+     */
+    public boolean isOver() {
+        return wordSet.isEmpty();
+    }
 
     /**
      * 
-     * @return activeWord
-     *                     the unique word active in this moment
+     * @return the current time
+     */
+    public GameTimer getTimer() {
+        return timer;
+    }
+
+    /**
+     * 
+     * @return th current score
+     */
+
+    public Score getScore() {
+        return score;
+    }
+
+    /**
+     * 
+     * @return activeWord the unique word active in this moment
      */
     public Word currentActiveWord() {
         for (var i : this.wordSet) {
@@ -53,16 +78,16 @@ public class WorldImpl implements World{
             }
         }
         return activeWord;
-//se da bug sistema
+        // se da bug sistema
     }
 
-    /** 
-     *  with the spawnWords method add all the words generated for this set in the setWord.
+    /**
+     * with the spawnWords method add all the words generated for this set in the
+     * setWord.
      */
     public void addWords() {
-//dimensioni 
-        //sono aggiunte automaticamente al set
-       wordGenerator.spawnWords(0, 1000, 0);
+        // dimensioni
+        wordGenerator.spawnWords(0, 1000, 0);
     }
 
     /**
@@ -90,19 +115,18 @@ public class WorldImpl implements World{
         return unicorn;
     }
 
-
     /**
-     *  when you complete a word, this method remove the word from the set
-     *  if you chose to change the word that you are typing, this method set all the param to save the 
-     *  state of the word.
-     *  this method also change the state of the character
+     * when you complete a word, this method remove the word from the set if you
+     * chose to change the word that you are typing, this method set all the param
+     * to save the state of the word. this method also change the state of the
+     * character
      */
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
         if (this.activeWord.getLength() == this.activeWord.getTyped()) {
-          globalScore.incCombo();
-          globalScore.setPoints(this.activeWord.getTyped());
-          wordSet.remove(this.activeWord);
+            globalScore.incCombo();
+            globalScore.setPoints(this.activeWord.getTyped());
+            wordSet.remove(this.activeWord);
         }
         if (this.activeWord.getLength() > this.activeWord.getTyped()) {
             globalScore.resetCombo();
@@ -112,27 +136,29 @@ public class WorldImpl implements World{
             this.activeWord.setActive(false);
             globalScore.setPoints(this.activeWord.getTyped());
         }
-        unicorn.changeAiming(false); 
-     }
+        unicorn.changeAiming(false);
+    }
 
     /**
      * 
-     * @param setWord
-     *              the set containing this set's words 
      *
-     *  if you're typing the right letter of the active word 
-     *  this method set which is the next letter to control.
-     *  else, it throw an IllegalArgumentException
+     * if you're typing the right letter of the active word this method set which is
+     * the next letter to control. else, it throw an IllegalArgumentException
      */
-    public void damaged(final Set<String> setWord) {
+    public void damageActiveWord() {
+        final ScoreImpl globalScore = ScoreImpl.getScore();
         if (this.activeWord.isActive()) {
             this.activeWord.setTyped(this.activeWord.getTyped() + 1);
-            this.activeWord.setFirstLetter(activeWord.getCharAt(this.activeWord.getTyped())); 
-            this.changeActive();
+            this.activeWord.setFirstLetter(activeWord.getCharAt(this.activeWord.getTyped()));
+            if (this.activeWord.getLength() == this.activeWord.getTyped()) {
+                globalScore.incCombo();
+                globalScore.setPoints(this.activeWord.getTyped());
+                wordSet.remove(this.activeWord);
+            }
 
         } else {
             throw new IllegalArgumentException();
-            //System.out.println("non sono la parola su cui stai lavorando");
+            // System.out.println("non sono la parola su cui stai lavorando");
         }
     }
 
@@ -143,5 +169,38 @@ public class WorldImpl implements World{
         wordSet.clear();
     }
 
+    /**
+     * 
+     */
+    public void update() {
+        // se gaia toglie singleton metti anche score e timer
+
+        if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
+                        // nuovo set, disabilito il personaggio.
+            unicorn.changeAiming(false);
+            getTimer().setWordSetPause();
+            diff.increase();
+            wordGenerator.spawnWords(0, 1000, 0);
+        } else { //
+            // per ora ho messo 0, ma poi nella y ci va quella massima!
+            // se non c'è una parola attiva? lo doveri mettere nel default
+            this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 0));
+            for (var i : this.wordSet) {
+                i.setPosition(new Pair<>(i.getPosition().getKey() + 1, i.getPosition().getValue()));
+            }
+            // come dire alle parole di scendere!?
+
+        }
+    }
+
+    /**
+     * 
+     */
+    public void render() {
+        unicorn.getLocation();
+        String time = timer.toString();
+        String score1 = score.toString();
+
+    }
 
 }
