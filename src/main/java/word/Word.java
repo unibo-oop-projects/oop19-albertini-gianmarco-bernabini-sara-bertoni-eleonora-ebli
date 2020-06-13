@@ -19,8 +19,6 @@ public interface Word {
     void setPosition(Pair<Integer, Integer> pos);
     int getSpeed();
     void setSpeed(int speed);
-    //void addWordToSet(Set<Word> setWord);
-    char getNextLetter(String word);
-    char getCharAt(int index);
     int wordGetY();
+    char getCharAt(int index);
 }

@@ -1,132 +1,120 @@
 package core;
 
-import java.util.LinkedList;
-
-import common.Timer;
-import model.GameState;
-import model.GameStateImpl;
-import model.GameTimerImpl;
-import model.Score;
-import model.ScoreImpl;
+import javafx.animation.AnimationTimer;
 import model.World;
-import model.WorldEvent;
-import model.generator.WordGenerator;
-import word.Word;
+import model.WorldImpl;
 
-//è solo di control o ne faccio uno generale?!
 public class GameEngine {
 
-    private static final long MS_PER_UPDATE = 60;
-    private Score score;
-    private Timer timer;
-    private Character unicorn;
-    private WordGenerator wordGenerator; 
-    private Word setWord;
-//controllo dei tasti gian!
-    private LinkedList<WorldEvent> eventQueue;
-    private GameState gameState;
+    private static final double MS_PER_UPDATE = 1.0 / 60.0;
+    private static final double VAL = 1000000000.0;
+
     private World world;
 
     public GameEngine() {
-        eventQueue = new LinkedList<WorldEvent>();
-    }
-
-    /**
-     * 
-     */
-    public void initGame() {
-        score = ScoreImpl.getScore();
-        timer = GameTimerImpl.getGameTimer();
-//per ele!
-        //wordGenerator = new WordGenerator(null, null, null);
-//setWord = da inizializzare con il set di questo turno!
-//personaggio
-        gameState = new GameStateImpl(world.getWordSet(), world.getUnicorn());
-//controller, view 
+        world = new WorldImpl();
     }
 
     /**
      * 
      */
     public void mainLoop() {
-//DOVE GETSIRE LA PAUSA?
-        long previous = System.currentTimeMillis();
+
+        boolean render = false;
+        world.getGameState().startThread();
+        double firstTime = 0;
+        double lastTime = System.nanoTime() / VAL;
+        double passTime = 0;
+        double unprocessedTime = 0;
+
+        double frameTime = 0;
+        int frames = 0;
+        int fps = 0;
+
         render();
-        //while (!gameState.isGameOver(word)) {
+        while (!world.getGameState().isGameOver(world.getWordSet())) { //fin tanto che non sono in gameOver
+            render = false;
 
-          long current = System.currentTimeMillis();
-          int elapsed = (int) (current - previous);
-          update(elapsed);
+            firstTime = System.nanoTime() / VAL;
+            passTime = firstTime - lastTime;
+            lastTime = firstTime;
 
-          //waitForNextFrame(current);
-          previous = current;
-       // }
-        renderGameOver();
+            unprocessedTime += passTime;
+            frameTime += passTime;
+
+            while (unprocessedTime >= MS_PER_UPDATE) {
+                unprocessedTime -= MS_PER_UPDATE;
+                render = true;
+                // se non ho perso e se non sono in pausa!
+                if (!world.getGameState().isGameOver(world.getWordSet()) && !world.getGameState().isPauseState()) {
+                    this.update();
+                }
+
+                if (frameTime >= 1.0) {
+                    frameTime = 0;
+                    fps = frames;
+                    frames = 0;
+                    System.out.println(fps);
+                }
+            }
+            if (render) {
+                frames++;
+                this.render();
+            } else {
+               world.getGameState().waitThread();
+            }
+
+        }
+
     }
-
-//    /**
-//     * 
-//     * @param current
-//     * se dt è minore della granularita MS_PER_UPDATE del gioco devo aspettare
-//     * prima di continuare il gioco.
-//     * esegui l'aggiornamento del gioco solo quando il programma passa attraverso 
-//     * il ciclo e il tempo trascorso dall'ultima volta in cui l'istruzione 
-//     * if eseguita è almeno 1/60 di secondo.
-//     */
-//    protected void waitForNextFrame(final long current) {
-//        long dt = System.currentTimeMillis() - current;
-//        if (dt < MS_PER_UPDATE) {
-//            try {
-//                Thread.sleep(MS_PER_UPDATE - dt);
-//            } catch (Exception e) { }
-//        }
-//    }
 
     /**
      * 
      */
-    protected void processInput() {
-        gameState.startThread();
-    }
-
-//    final ScoreImpl score = ScoreImpl.getScore();
-//    final GameTimerImpl timer = GameTimerImpl.getGameTimer();
-//    final Thread timerThread = new Thread(timer);
-//    timerThread.start();
-//    new Thread(() -> {
-//        while (timer.isRunning()) {
-//            if (!timer.isPaused()) {
-//                Platform.runLater(() -> {
-//                    timerLbl.setText(timer.toString());
-//                    scoreLbl.setText(score.toString());
-//                });
-//                try {
-//                    Thread.sleep(100);
-//                } catch (InterruptedException e) {
-//                    e.printStackTrace();
-//                } 
-//            } 
-//        }
-//}).start();
-
-    /**
-     * @param elapsed
-     */
-    protected void update(final int elapsed) {
-        //devo ritornare lo stato nell'istate elapsed di tempo, parole, punti, personaggio
+    protected void update() {
+        world.update();
     }
 
     /**
      * 
      */
     protected void render() {
-        //ridisegna tutto...
-    }
+        // ridisegna tutto...
+        AnimationTimer animTimer = new AnimationTimer() {
 
-    /**
-     * 
-     */
-    protected void renderGameOver() {
-        //come sopra!
+            @Override
+            public void handle(final long now) {
+                // settare etichetta score, timer, posizione parole(refresh)
+                world.render();
+            }
+        };
+        animTimer.start();
+        if (world.getGameState().isGameOver(world.getWordSet())) {
+            animTimer.stop();
+        }
+
     }
+ 
 }
+
+
+
+// final ScoreImpl score = ScoreImpl.getScore();
+    // final GameTimerImpl timer = GameTimerImpl.getGameTimer();
+    // final Thread timerThread = new Thread(timer);
+    // timerThread.start();
+    // new Thread(() -> {
+    // while (timer.isRunning()) {
+    // if (!timer.isPaused()) {
+    // Platform.runLater(() -> {
+    // timerLbl.setText(timer.toString());
+    // scoreLbl.setText(score.toString());
+    // });
+    // try {
+    // Thread.sleep(100);
+    // } catch (InterruptedException e) {
+    // e.printStackTrace();
+    // }
+    // }
+    // }
+    // }).start();
