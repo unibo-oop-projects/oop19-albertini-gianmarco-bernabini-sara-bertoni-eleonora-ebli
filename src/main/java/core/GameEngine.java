@@ -17,6 +17,22 @@ public class GameEngine {
 
     /**
      * 
+     * @return the current world
+     */
+    public World getWorld() {
+        return world;
+    }
+
+
+//vedi se va cancellato!!!
+    public void setWorld(World world) {
+        this.world = world;
+    }
+
+
+
+    /**
+     * 
      */
     public void mainLoop() {
 
