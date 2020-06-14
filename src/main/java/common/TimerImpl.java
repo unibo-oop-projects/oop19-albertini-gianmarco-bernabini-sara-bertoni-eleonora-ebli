@@ -15,8 +15,6 @@ public class TimerImpl implements Timer, Runnable {
     private static final int MAX_SECONDS = 59;
     private static final int MAX_TENTHS = 9;
     private static final String STANDARD_FORMAT = "%02d";
-//    private volatile boolean running;
-//    private volatile boolean pause;
     @Expose
     private int hours;
     @Expose
@@ -34,114 +32,24 @@ public class TimerImpl implements Timer, Runnable {
         this.minutes = 0;
         this.seconds = 0;
         this.tenths = 0;
-//        this.running = true;
     }
 
     public int getHours() {
-        return hours;
+        return this.hours;
     }
 
     public int getMinutes() {
-        return minutes;
+        return this.minutes;
     }
 
     public int getSeconds() {
-        return seconds;
+        return this.seconds;
     }
 
     public int getTenths() {
-        return tenths;
+        return this.tenths;
     }
-
-    private void resetHours() {
-        this.hours = 0;
-    }
-
-    private void resetMinutes() {
-        this.minutes = 0;
-    }
-
-    private void resetSeconds() {
-        this.seconds = 0;
-    }
-
-    private void resetTenths() {
-        this.tenths = 0;
-    }
-
-    private void inc(int time) {
-        time += 1;
-    }
-
-    private boolean hoursLimitReached() {
-        return this.hours == MAX_HOURS;
-    }
-
-    private boolean minutesLimitReached() {
-        return this.minutes == MAX_MINUTES;
-    }
-
-    private boolean secondsLimitReached() {
-        return this.seconds == MAX_SECONDS;
-    }
-
-    private boolean tenthsLimitReached() {
-        return this.tenths == MAX_TENTHS;
-    }
-
-    private void checkHours() {
-        if (this.hoursLimitReached()) {
-            this.reset();
-        } else {
-            this.inc(this.hours);
-        }
-    }
-
-    private void checkMinutes() {
-        if (this.minutesLimitReached()) {
-            this.resetMinutes();
-            this.checkHours();
-        } else {
-            this.inc(this.minutes);
-        }
-    }
-
-    private void checkSeconds() {
-        if (this.secondsLimitReached()) {
-            this.resetSeconds();
-            this.checkMinutes();
-        } else {
-            this.inc(this.seconds);
-        }
-    }
-
-    private void checkTenths() {
-        if (this.tenthsLimitReached()) {
-            this.resetTenths();
-            this.checkSeconds();
-        } else {
-            this.inc(this.tenths);
-        }
-    }
-
-    private int compareSec(final Timer t) {
-        return (this.seconds != t.getSeconds()) ? this.seconds - t.getSeconds() : this.tenths - t.getTenths();
-    }
-
-    private int compareMin(final Timer t) {
-        return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
-    }
-
-//    /**
-//     *Makes the thread sleep for a second.
-//     *
-//     * @throws InterruptedException
-//     *      if the thread is interrupted during the sleep
-//     */
-    private void sleepForATenth() throws InterruptedException {
-        Thread.sleep(ONE_TENTH_PAUSE);
-    }
-
+    
     /**
      * {@inheritDoc}
      */
@@ -222,5 +130,68 @@ public class TimerImpl implements Timer, Runnable {
     public String toString() {
         return String.format(STANDARD_FORMAT, this.hours) + " : " + String.format(STANDARD_FORMAT, this.minutes)
                 + " : " + String.format(STANDARD_FORMAT, this.seconds) + " : " + String.format(STANDARD_FORMAT, this.tenths);
+    }
+
+    private void resetHours() {
+        this.hours = 0;
+    }
+
+    private void resetMinutes() {
+        this.minutes = 0;
+    }
+
+    private void resetSeconds() {
+        this.seconds = 0;
+    }
+
+    private void resetTenths() {
+        this.tenths = 0;
+    }
+
+    private void checkHours() {
+        if (this.hours == MAX_HOURS) {
+            this.reset();
+        } else {
+            this.hours++;
+        }
+    }
+
+    private void checkMinutes() {
+        if (this.minutes == MAX_MINUTES) {
+            this.resetMinutes();
+            this.checkHours();
+        } else {
+            this.minutes++;
+        }
+    }
+
+    private void checkSeconds() {
+        if (this.seconds == MAX_SECONDS) {
+            this.resetSeconds();
+            this.checkMinutes();
+        } else {
+            this.seconds++;;
+        }
+    }
+
+    private void checkTenths() {
+        if (this.tenths == MAX_TENTHS) {
+            this.resetTenths();
+            this.checkSeconds();
+        } else {
+            this.tenths++;
+        }
+    }
+
+    private int compareSec(final Timer t) {
+        return (this.seconds != t.getSeconds()) ? this.seconds - t.getSeconds() : this.tenths - t.getTenths();
+    }
+
+    private int compareMin(final Timer t) {
+        return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
+    }
+
+    private void sleepForATenth() throws InterruptedException {
+        Thread.sleep(ONE_TENTH_PAUSE);
     }
 }
