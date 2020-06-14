@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -17,7 +19,6 @@ import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 
 import common.InterfaceAdapter;
-import common.Timer;
 
 /**
  * 
@@ -29,26 +30,6 @@ public class LeaderboardImpl implements Leaderboard {
     private final File directory = new File(System.getProperty("user.home"), ".unitype");
     private final File file = new File(directory, FILE_NAME);
     private static final String FILE_NAME = "unitype.json";
-
-    private static class LazyHolderLeaderboard {
-        private static final LeaderboardImpl SINGLETON = new LeaderboardImpl();
-    }
-
-    private void createFile() {
-        if (directory.mkdir() || !file.exists()) {
-            try {
-                file.createNewFile();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    private void checkFile() {
-        if (!file.exists()) {
-            this.createFile();
-        }
-    }
 
     /**
      * Returns the instance of this class.
@@ -64,15 +45,13 @@ public class LeaderboardImpl implements Leaderboard {
      */
     @Override
     public void addPlayer(final Player p) {
+        Player player = Objects.requireNonNull(p, "I can't add the invisible man to the leaderboard");
         final Gson gson = new GsonBuilder()
                             .excludeFieldsWithoutExposeAnnotation()
-//                            .registerTypeHierarchyAdapter(Timer.class, new InterfaceAdapter<Timer>())
+                            .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
                             .create();
         final List<Player> playersList = this.getPlayersList();
-//        playersList.toString();
-        playersList.add(p);
-//        this.sortPlayersList(playersList);
-//        playersList.forEach((player) -> player.setPosition());
+        playersList.add(player);
         final String json = gson.toJson(playersList);
         this.checkFile();
         try (FileWriter writer = new FileWriter(file)) {
@@ -88,7 +67,11 @@ public class LeaderboardImpl implements Leaderboard {
      */
     @Override
     public List<Player> getPlayersList() {
-        final Gson gson = new Gson();
+//        final Gson gson = new Gson();
+        final Gson gson = new GsonBuilder()
+                .excludeFieldsWithoutExposeAnnotation()
+                .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
+                .create();
         List<Player> playersList = new ArrayList<>();
         this.checkFile();
         try (JsonReader jsonReader = new JsonReader(new FileReader(file))) {
@@ -117,6 +100,7 @@ public class LeaderboardImpl implements Leaderboard {
                 return p1.compareTo(p2);
             }
         });
+        playersList.toString();
     }
 
     /**
@@ -146,5 +130,25 @@ public class LeaderboardImpl implements Leaderboard {
     @Override
     public boolean deleteLeaderboard() {
         return this.file.delete();
+    }
+
+    private static class LazyHolderLeaderboard {
+        private static final LeaderboardImpl SINGLETON = new LeaderboardImpl();
+    }
+
+    private void createFile() {
+        if (directory.mkdir() || !file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void checkFile() {
+        if (!file.exists()) {
+            this.createFile();
+        }
     }
 }

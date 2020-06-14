@@ -7,6 +7,13 @@ import controllers.SceneManager;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import model.GameTimerImpl;
+import model.Leaderboard;
+import model.LeaderboardImpl;
+import model.Player;
+import model.PlayerImpl;
+import model.TimerP;
+import model.TimerProva;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -17,8 +24,8 @@ public final class Main extends Application {
     private static final double MIN_HEIGHT = SCREEN_SIZE.getHeight() * 0.8;
     private static final double MIN_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
     private static Stage primaryStage;
-//    private static Leaderboard lb = Leaderboard.getLeaderboard();
-//    private static GameTimer gm;
+//    private static Leaderboard lb = LeaderboardImpl.getLeaderboard();
+//    private static GameTimerImpl gm;
 //    private static Player p1;
 //    private static Player p2;
 //    private static Player p3;
@@ -51,16 +58,16 @@ public final class Main extends Application {
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
         SceneManager.loadScene("menu");
 
-//        gm = GameTimer.getGameTimer();
-//        p1 = new Player("p1", gm, 10);
+//        gm = GameTimerImpl.getGameTimer();
+//        p1 = new PlayerImpl("p1", gm, 10);
 //        lb.addPlayer(p1);
-//        p2 = new Player("p2", gm, 2);
+//        p2 = new PlayerImpl("p2", gm, 2);
 //        lb.addPlayer(p2);
-//        p3 = new Player("p3", gm, 5);
+//        p3 = new PlayerImpl("p3", gm, 5);
 //        lb.addPlayer(p3);
-//        p4 = new Player("p4", gm, 20);
+//        p4 = new PlayerImpl("p4", gm, 20);
 //        lb.addPlayer(p4);
-//        p5 = new Player("p5", gm, 100);
+//        p5 = new PlayerImpl("p5", gm, 100);
 //        lb.addPlayer(p5);
     }
 
