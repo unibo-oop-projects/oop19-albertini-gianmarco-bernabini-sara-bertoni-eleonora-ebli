@@ -25,6 +25,12 @@ public class StringManagerImpl implements StringManager {
     private final int maxWord;
     private static final int MAX_LETTER_SHORT = 4; // numero idoneo per file e algoritmo di scelta usati
 
+    /**
+     * Constructs a new string manager.
+     * 
+     * @param fileName
+     *                     the name of the file it takes words from.
+     */
     public StringManagerImpl(final String fileName) {
         this.takeWordsFromFile(fileName);
         this.wordsGroupedByInitial = Collections.unmodifiableMap(new HashMap<>(
@@ -36,6 +42,7 @@ public class StringManagerImpl implements StringManager {
     /**
      * {@inheritDoc}
      */
+    @Override
     public Set<String> getWords(final int nShortWord, final int nLongWord) {
 
         Set<String> wordsToSpawn = new HashSet<>();
