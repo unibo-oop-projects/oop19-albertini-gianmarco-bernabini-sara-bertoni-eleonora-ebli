@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Optional;
 import java.util.Set;
 import word.Word;
 
@@ -7,7 +8,7 @@ public interface World {
 
     boolean isOver();
     Set<Word> getWordSet();
-    Word currentActiveWord();
+    Optional<Word> currentActiveWord();
     void addWords();
     GameTimer getTimer();
     Score getScore();
@@ -18,6 +19,5 @@ public interface World {
     void damageActiveWord();
     void resetSet();
     void update();
-    void render();
 
 }
