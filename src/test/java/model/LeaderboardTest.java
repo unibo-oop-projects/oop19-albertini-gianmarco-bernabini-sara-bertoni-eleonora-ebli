@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -26,18 +27,18 @@ public class LeaderboardTest {
     private static PlayerImpl p4;
     private static PlayerImpl p5;
 
-//    /**
-//     * Prepares the tests by creating and adding 5 players to the leaderboard.
-//     */
-//    @BeforeAll
-//    public static void before() {
-//        lb = Leaderboard.getLeaderboard();
-//        System.out.println(p1.getFinalScore() + p1.getGameTimer().toString() + p1.getNickname() + p1.getPosition());
-//        System.out.println(p2.getFinalScore() + p2.getGameTimer().toString() + p2.getNickname() + p2.getPosition());
-//        System.out.println(p3.getFinalScore() + p3.getGameTimer().toString() + p3.getNickname() + p3.getPosition());
-//        System.out.println(p4.getFinalScore() + p4.getGameTimer().toString() + p4.getNickname() + p4.getPosition());
-//        System.out.println(p5.getFinalScore() + p5.getGameTimer().toString() + p5.getNickname() + p5.getPosition());
-//    }
+    /**
+     * Prepares the tests by creating and adding 5 players to the leaderboard.
+     */
+    @BeforeAll
+    public static void before() {
+        lb = LeaderboardImpl.getLeaderboard();
+        System.out.println(p1.getFinalScore() + p1.getGameTimer().toString() + p1.getNickname() + p1.getPosition());
+        System.out.println(p2.getFinalScore() + p2.getGameTimer().toString() + p2.getNickname() + p2.getPosition());
+        System.out.println(p3.getFinalScore() + p3.getGameTimer().toString() + p3.getNickname() + p3.getPosition());
+        System.out.println(p4.getFinalScore() + p4.getGameTimer().toString() + p4.getNickname() + p4.getPosition());
+        System.out.println(p5.getFinalScore() + p5.getGameTimer().toString() + p5.getNickname() + p5.getPosition());
+    }
 
     /**
      * Creates 5 players and adds them to the leaderboard by writing them on a file,

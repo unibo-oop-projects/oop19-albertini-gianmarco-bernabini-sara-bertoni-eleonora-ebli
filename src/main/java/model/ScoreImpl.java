@@ -41,7 +41,7 @@ public final class ScoreImpl implements Score {
      */
     @Override
     public void setPoints(final int letters) {
-        int totLetters = Objects.requireNonNull(letters, "You need to give at least one point, null means nothing to me");
+        final int totLetters = Objects.requireNonNull(letters, "You need to give at least one point, null means nothing to me");
         this.globalScore += this.computePoints(totLetters);
     }
 

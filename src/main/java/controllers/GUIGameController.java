@@ -2,12 +2,10 @@ package controllers;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import application.Main;
 import core.GameEngine;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Bounds;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -15,8 +13,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import model.GameTimerImpl;
 import model.ScoreImpl;
-import model.World;
-import model.WorldImpl;
 import view.GameBoard;
 
 /**
@@ -131,6 +127,6 @@ public final class GUIGameController implements Initializable {
         timerLbl.setText(timer.toString());
         scoreLbl.setText(score.toString());
         Main.getPrimaryStage().setResizable(false);
-//        this.keyList.initialize(this.engine.getWorld()); 
+        this.keyList.initialize(this.engine.getWorld()); 
     }
 }
