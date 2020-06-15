@@ -9,16 +9,16 @@ package model.difficulty;
 public abstract class AbstractDifficultyImpl implements Difficulty {
     /* valori da aggiustare in seguito ai test */
     /* aumento il range delle velocità */
-    private static final int BASE_SPEED = 1;
+    private static final double BASE_SPEED = 0.05;
     private static final int DEFAULT_SHORT_WORDS = 2;
     private static final int DEFAULT_LONG_WORDS = 1;
 
-    private int offset;
+    private double speedOffset;
     private int nShort;
     private int nLong;
 
     public AbstractDifficultyImpl() {
-        this.offset = 0;
+        this.speedOffset = 0;
         this.nShort = DEFAULT_SHORT_WORDS;
         this.nLong = DEFAULT_LONG_WORDS;
     }
@@ -26,15 +26,15 @@ public abstract class AbstractDifficultyImpl implements Difficulty {
     /**
      * {@inheritDoc}
      */
-    public int getMinSpeed() {
+    public double getMinSpeed() {
         return BASE_SPEED;
     }
 
     /**
      * {@inheritDoc}
      */
-    public int getMaxSpeed() {
-        return BASE_SPEED + offset;
+    public double getMaxSpeed() {
+        return BASE_SPEED + speedOffset;
     }
 
     /**
@@ -55,7 +55,7 @@ public abstract class AbstractDifficultyImpl implements Difficulty {
      * method to bring offset to its initial value.
      */
     protected void resetOffset() {
-        this.offset = 0;
+        this.speedOffset = 0;
     }
 
     /**
@@ -79,8 +79,8 @@ public abstract class AbstractDifficultyImpl implements Difficulty {
      * @param n
      *              the increase
      */
-    protected void increaseOffset(final int n) {
-        this.offset = this.offset + n;
+    protected void increaseOffset(final double n) {
+        this.speedOffset = this.speedOffset + n;
     }
 
     /**
