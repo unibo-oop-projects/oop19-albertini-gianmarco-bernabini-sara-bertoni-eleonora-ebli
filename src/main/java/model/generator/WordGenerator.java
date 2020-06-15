@@ -12,6 +12,6 @@ public interface WordGenerator {
      * @param minY
      *                 the value that is assumed by y
      */
-    void spawnWords(int minX, int maxX, int minY);
+    void spawnWords(double minX, double maxX, double minY);
 
 }

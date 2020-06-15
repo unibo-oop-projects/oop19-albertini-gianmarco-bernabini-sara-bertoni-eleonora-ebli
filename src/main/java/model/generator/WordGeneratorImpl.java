@@ -20,8 +20,10 @@ public class WordGeneratorImpl implements WordGenerator {
     private final Set<Word> words;
     private final Difficulty difficulty;
     private final StringManager wordsSelector;
-
+    private final Random random;
+    
     public WordGeneratorImpl(final Set<Word> words, final Difficulty difficulty, final StringManager sm) {
+        this.random = new Random();
         this.words = words;
         this.difficulty = difficulty;
         this.wordsSelector = sm;
@@ -31,36 +33,35 @@ public class WordGeneratorImpl implements WordGenerator {
      * {@inheritDoc}
      */
     @Override
-    public void spawnWords(final int minX, final int maxX, final int minY) { // me li passa il model
+    public void spawnWords(final double minX, final double maxX, final double minY) { // me li passa il model
         if (!words.isEmpty()) {
             throw new IllegalStateException("You can spawn words only if the set is empty");
         }
         final Set<String> strings = this.wordsSelector.getWords(difficulty.getNShort(), difficulty.getNLong());
         Iterator<String> it = strings.iterator();
         while (it.hasNext()) {
-            int speed = selectSpeed(difficulty.getMinSpeed(), difficulty.getMaxSpeed());
-            Pair<Integer, Integer> position = new Pair<>(selectX(minX, maxX), minY);
+            double speed = selectSpeed(difficulty.getMinSpeed(), difficulty.getMaxSpeed());
+            Pair<Double, Double> position = new Pair<>(selectX(minX, maxX), minY);
             this.words.add(new WordImpl(it.next(), speed, position));
 
         }
     }
 
-    private int randomRangeInclusive(final int minValue, final int maxValue) {
-        final Random random = new Random();
-        return random.nextInt(maxValue - minValue + 1) + minValue;
+    private double randomRangeInclusive(final double minValue, final double maxValue) {
+        return random.doubles(1, minValue, maxValue).findFirst().getAsDouble();
 
     }
 
-    private int selectX(final int minX, final int maxX) {
+    private double selectX(final double minX, final double maxX) {
         while (true) {
-            int x = randomRangeInclusive(minX, maxX);
+            double x = randomRangeInclusive(minX, maxX);
             if (words.stream().filter(w -> w.getPosition().getKey().equals(x)).count() >= 0) {
                 return x;
             }
         }
     }
 
-    private int selectSpeed(final int minSpeed, final int maxSpeed) {
+    private double selectSpeed(final double minSpeed, final double maxSpeed) {
         return randomRangeInclusive(difficulty.getMinSpeed(), difficulty.getMaxSpeed());
     }
 }
