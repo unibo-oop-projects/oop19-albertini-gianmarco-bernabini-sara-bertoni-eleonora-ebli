@@ -84,16 +84,24 @@ public class CharacterImpl implements Character {
         }
     }
 
-    private boolean isCorrect(final char letter, final Word word) {
-         return letter == word.getFirstLetter();
+    private boolean isCorrect(final char letter, final Optional<Word> word) {
+        if (word.isPresent()) {
+            return letter == word.get().getFirstLetter();
+        } else {
+            System.out.println("Error, active word not present in the current set");
+            return false;
+        }
     }
 
     private boolean checkPresence(final char letter, final Set<Word> wordSet) {
-        return wordSet.stream().anyMatch(l -> l.getFirstLetter() == letter);
+        return wordSet.stream()
+                .anyMatch(l -> l.getFirstLetter() == letter);
     }
 
     private Optional<Word> getCorrectWord(final char letter, final Set<Word> wordSet) {
-        return wordSet.stream().filter(l -> l.getFirstLetter() == letter).sorted(Comparator.comparingInt(Word::wordGetY))
+        return wordSet.stream()
+                .filter(l -> l.getFirstLetter() == letter)
+                .sorted(Comparator.comparingInt(Word::wordGetY))
                 // .reversed()
                 // .sorted((w1,w2) -> w1.wordGetY() - w2.wordGetY())
                 .findFirst();
