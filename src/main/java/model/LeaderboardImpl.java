@@ -18,8 +18,6 @@ import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 
-import common.InterfaceAdapter;
-
 /**
  * 
  * Models the leaderboard for the game.
@@ -45,10 +43,10 @@ public class LeaderboardImpl implements Leaderboard {
      */
     @Override
     public void addPlayer(final Player p) {
-        Player player = Objects.requireNonNull(p, "I can't add the invisible man to the leaderboard");
+        final Player player = Objects.requireNonNull(p, "I can't add the invisible man to the leaderboard");
         final Gson gson = new GsonBuilder()
                             .excludeFieldsWithoutExposeAnnotation()
-                            .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
+//                            .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
                             .create();
         final List<Player> playersList = this.getPlayersList();
         playersList.add(player);
@@ -67,11 +65,11 @@ public class LeaderboardImpl implements Leaderboard {
      */
     @Override
     public List<Player> getPlayersList() {
-//        final Gson gson = new Gson();
-        final Gson gson = new GsonBuilder()
-                .excludeFieldsWithoutExposeAnnotation()
-                .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
-                .create();
+        final Gson gson = new Gson();
+//        final Gson gson = new GsonBuilder()
+//                .excludeFieldsWithoutExposeAnnotation()
+//                .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
+//                .create();
         List<Player> playersList = new ArrayList<>();
         this.checkFile();
         try (JsonReader jsonReader = new JsonReader(new FileReader(file))) {
@@ -89,28 +87,33 @@ public class LeaderboardImpl implements Leaderboard {
         return playersList;
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void sortPlayersList(final List<Player> playersList) {
-        playersList.sort(new Comparator<Player>() {
-            @Override
-            public int compare(final Player p1, final Player p2) {
-                return p1.compareTo(p2);
-            }
-        });
-        playersList.toString();
-    }
+//    /**
+//     * {@inheritDoc}
+//     */
+//    @Override
+//    public void sortPlayersList(final List<Player> playersList) {
+//        playersList.sort(new Comparator<Player>() {
+//            @Override
+//            public int compare(final Player p1, final Player p2) {
+//                return p1.compareTo(p2);
+//            }
+//        });
+//        playersList.toString();
+//    }
 
     /**
      * {@inheritDoc}
      */
     @Override
     public List<Player> getSortedPlayersList() {
-        final Leaderboard lb = LeaderboardImpl.getLeaderboard();
-        final List<Player> sortedPlayersList = lb.getPlayersList();
-        this.sortPlayersList(sortedPlayersList);
+        final List<Player> sortedPlayersList = this.getPlayersList();
+        sortedPlayersList.sort(new Comparator<Player>() {
+            @Override
+            public int compare(final Player p1, final Player p2) {
+                return p1.compareTo(p2);
+            }
+        });
+//        (p1,p2) -> p1.compareTo(p2)
         return sortedPlayersList;
     }
 
