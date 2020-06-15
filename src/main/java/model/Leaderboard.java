@@ -20,13 +20,6 @@ public interface Leaderboard {
     List<Player> getPlayersList();
 
     /**
-     * 
-     * @param playersList
-     *      the list to sort
-     */
-    void sortPlayersList(List<Player> playersList);
-
-    /**
      * Returns a sorted list of the players.
      * 
      * @return the sorted list of players

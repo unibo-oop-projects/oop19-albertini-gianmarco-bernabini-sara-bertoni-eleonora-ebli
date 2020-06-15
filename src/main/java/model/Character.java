@@ -8,14 +8,14 @@ public interface Character {
      * @return location
      *      Location of the character at this moment
      */
-    Pair<Integer, Integer> getLocation();
+    Pair<Double, Double> getLocation();
 
     /**
      * 
      * @param newPos
      *      New position of the character
      */
-    void setLocation(Pair<Integer, Integer> newPos);
+    void setLocation(Pair<Double, Double> newPos);
 
     /**
      * 

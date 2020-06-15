@@ -1,10 +1,8 @@
 package model;
 
-import java.util.List;
-import com.google.gson.annotations.Expose;
+import java.util.Objects;
 
-import common.Timer;
-import common.TimerImpl;
+import com.google.gson.annotations.Expose;
 
 /**
  * 
@@ -17,7 +15,7 @@ public class PlayerImpl implements Player {
     @Expose
     private final String nickname;
     @Expose
-    private final Timer gameTimer;
+    private final GameTimerImpl gameTimer;
     @Expose
     private final int finalScore;
 
@@ -31,47 +29,13 @@ public class PlayerImpl implements Player {
      * @param finalScore
      *      the final score
      */
-    public PlayerImpl(final String nickname, final Timer gameTimer, final int finalScore) {
-        this.nickname = nickname;
-        this.gameTimer = gameTimer;
-        this.finalScore = finalScore;
-    }
-
-    private long getAllPrevPlayers() {
-        final Leaderboard lb = LeaderboardImpl.getLeaderboard();
-        final List<Player> sortedPlayersList = lb.getSortedPlayersList();
-        return sortedPlayersList.stream().filter((player) -> player.getFinalScore() > this.getFinalScore()).count();
-    }
-
-    private Player getPrevPlayer() {
-        final Leaderboard lb = LeaderboardImpl.getLeaderboard();
-        final List<Player> sortedPlayersList = lb.getSortedPlayersList();
-        final long positions = this.getAllPrevPlayers();
-        return sortedPlayersList.stream().filter((player) -> player.getFinalScore() > this.getFinalScore()).skip(positions - 1).findFirst().get();
-    }
-
-    private int computePosition() {
-//      Leaderboard lb = LeaderboardImpl.getLeaderboard();
-//      List<Player> sortedPlayersList = lb.getSortedPlayersList();
-//      return sortedPlayersList.indexOf(this) + 1;
-      final long positions = this.getAllPrevPlayers();
-      System.out.println(positions);
-      if (positions == 0) {
-          return 1;
-      } else {
-          final Player p = this.getPrevPlayer();
-          if (p.getFinalScore() == this.finalScore) {
-              return (int) positions;
-          } else {
-              return (int) positions + 1;
-          }
-      } 
-//      int count = 1;
-//      Iterator<Player> iterator = sortedPlayersList.iterator();
-//      while (!iterator.next().equals(this)) {
-//          count++;
-//      }
-//      return count; 
+    public PlayerImpl(final String nickname, final GameTimerImpl gameTimer, final int finalScore) {
+        final String nn = Objects.requireNonNull(nickname, "Every player needs a nickname");
+        final GameTimerImpl gt = Objects.requireNonNull(gameTimer, "It's absolutely impossible that the timer is null");
+        final int score = Objects.requireNonNull(finalScore, "The minimum score is zero and that means it can't be null");
+        this.nickname = nn;
+        this.gameTimer = gt;
+        this.finalScore = score;
     }
 
 //    /**
@@ -103,7 +67,7 @@ public class PlayerImpl implements Player {
      * {@inheritDoc}
      */
     @Override
-    public Timer getGameTimer() {
+    public GameTimerImpl getGameTimer() {
         return this.gameTimer;
     }
 
@@ -120,7 +84,7 @@ public class PlayerImpl implements Player {
      */
     @Override
     public int getPosition() {
-        return this.computePosition();
+        return LeaderboardImpl.getLeaderboard().getSortedPlayersList().indexOf(this) + 1;
     }
 
     @Override
@@ -148,6 +112,6 @@ public class PlayerImpl implements Player {
             return false;
         }
         final PlayerImpl other = (PlayerImpl) obj;
-        return this.finalScore != other.finalScore;
+        return this.nickname.equals(other.nickname) && this.gameTimer.equals(other.gameTimer) && this.finalScore == other.finalScore;
     }
 }

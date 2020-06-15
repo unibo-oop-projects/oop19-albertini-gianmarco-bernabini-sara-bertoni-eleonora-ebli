@@ -15,11 +15,16 @@ public class KeyListenerControllerImpl implements KeyListenerController {
         Main.getPrimaryStage().getScene().setOnKeyPressed(new EventHandler<KeyEvent>() {
             public void handle(final KeyEvent event) { 
                 switch (event.getCode()) {
-                    case ESCAPE: world.getGameState().pauseState(); 
-                        break;
-                    case SPACE: world.changeActive();
-                        break;
-                    default: world.getUnicorn().hit(event.getCode().getChar().charAt(0), world); 
+                    case ESCAPE: 
+                        world.getGameState().pauseState();
+                    break;
+                    case SPACE: 
+                        world.changeActive();
+                    break;
+                    default: {
+                        world.getUnicorn().hit(event.getCode().getChar().charAt(0), world);
+                        //world.getSoundManager().playSound("soundpath");
+                    }
                         break;
                 }
             }

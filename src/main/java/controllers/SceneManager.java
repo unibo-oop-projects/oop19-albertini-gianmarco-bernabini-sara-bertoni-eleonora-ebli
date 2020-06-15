@@ -1,6 +1,7 @@
 package controllers;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import application.Main;
 import javafx.fxml.FXMLLoader;
@@ -31,7 +32,8 @@ public final class SceneManager {
      *      if the name of the fxml is wrong
      */
     public static void loadScene(final String s) throws IOException {
-        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/" + s + ".fxml"));
+        final String name = Objects.requireNonNull(s, "I can't load any scene if you don't give me the right name");
+        final Parent root = FXMLLoader.load(ClassLoader.getSystemResource("layouts/" + name + ".fxml"));
         final Scene scene = new Scene(root, SCENE_WIDTH, SCENE_HEIGHT);
         stage.setScene(scene);
         stage.show();
@@ -44,7 +46,8 @@ public final class SceneManager {
      *      the imageview to set as background
      */
     public static void setSceneBackground(final ImageView background) {
-        background.fitHeightProperty().bind(stage.heightProperty());
-        background.fitWidthProperty().bind(stage.widthProperty());
+        final ImageView bg = Objects.requireNonNull(background, "You didn't give me any background image");
+        bg.fitHeightProperty().bind(stage.heightProperty());
+        bg.fitWidthProperty().bind(stage.widthProperty());
     }
 }

@@ -1,6 +1,7 @@
 package model;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
@@ -71,14 +72,14 @@ public class WorldImpl implements World {
      * 
      * @return activeWord the unique word active in this moment
      */
-    public Word currentActiveWord() {
+    public Optional<Word> currentActiveWord() {
         for (var i : this.wordSet) {
             if (i.isActive()) {
                 activeWord = i;
+                return Optional.of(activeWord);
             }
         }
-        return activeWord;
-        // se da bug sistema
+        return Optional.empty();
     }
 
     /**
@@ -185,22 +186,13 @@ public class WorldImpl implements World {
             // per ora ho messo 0, ma poi nella y ci va quella massima!
             // se non c'è una parola attiva? lo doveri mettere nel default
             this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 0));
+
+            // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
                 i.setPosition(new Pair<>(i.getPosition().getKey() + 1, i.getPosition().getValue()));
             }
-            // come dire alle parole di scendere!?
 
         }
-    }
-
-    /**
-     * 
-     */
-    public void render() {
-        unicorn.getLocation();
-        String time = timer.toString();
-        String score1 = score.toString();
-
     }
 
 }

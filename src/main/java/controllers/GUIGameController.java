@@ -2,11 +2,10 @@ package controllers;
 
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import application.Main;
+import core.GameEngine;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.geometry.Bounds;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -14,8 +13,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import model.GameTimerImpl;
 import model.ScoreImpl;
-import model.World;
-import model.WorldImpl;
 import view.GameBoard;
 
 /**
@@ -25,7 +22,7 @@ import view.GameBoard;
 public final class GUIGameController implements Initializable {
 
     private final KeyListenerController keyList = new KeyListenerControllerImpl();
-    private final World world = new WorldImpl();
+    private final GameEngine engine = new GameEngine();
 
     @FXML
     private ImageView img;
@@ -65,9 +62,10 @@ public final class GUIGameController implements Initializable {
     @FXML
     public void readyBtnOnClickHandler() {
         vrtBox.setDisable(true);
-        GameBoard gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
+        final GameBoard gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
 //        Bounds b = vrtBox.getBoundsInLocal();
         borderPane.setCenter(gameboard);
+        this.engine.mainLoop();
 //        final ScoreImpl score = ScoreImpl.getScore();
 //        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
 //        final Thread timerThread = new Thread(timer);
@@ -129,6 +127,6 @@ public final class GUIGameController implements Initializable {
         timerLbl.setText(timer.toString());
         scoreLbl.setText(score.toString());
         Main.getPrimaryStage().setResizable(false);
-        this.keyList.initialize(this.world); 
+        this.keyList.initialize(this.engine.getWorld()); 
     }
 }
