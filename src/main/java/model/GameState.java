@@ -15,6 +15,8 @@ public interface GameState {
 
     void startThread();
     void stopThread();
-    void waitThread();
+   // void waitThread();
+    
+    Thread getTimerThread();
 
 }
