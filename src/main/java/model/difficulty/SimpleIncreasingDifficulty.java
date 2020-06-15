@@ -7,7 +7,7 @@ package model.difficulty;
  */
 public class SimpleIncreasingDifficulty extends AbstractDifficultyImpl {
 
-    private static final int SPEED_INCREASE = 1;
+    private static final double SPEED_INCREASE = 0.01;
     private boolean shortTurn = true;
     private final int limit;
 
