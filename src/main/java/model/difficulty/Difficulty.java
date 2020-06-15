@@ -17,14 +17,14 @@ public interface Difficulty {
      * 
      * @return minimum speed
      */
-    int getMinSpeed();
+    double getMinSpeed();
 
     /**
      * Method to get the maximum speed the words of the wave can assume.
      * 
      * @return maximum speed
      */
-    int getMaxSpeed();
+    double getMaxSpeed();
 
     /**
      * Method to get the number of short words composing the wave.
