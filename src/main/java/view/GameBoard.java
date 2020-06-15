@@ -69,14 +69,19 @@ public class GameBoard extends Pane {
         this.getChildren().add(playerGraphics(c.getLocation().getKey(), c.getLocation().getValue()));
     }
 
-    // public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>> words) {
-    // this.getChildren().clear();
-    // for (Pair<String, Pair<Integer, Integer>> w : words) {
-    // this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(),
-    // w.getValue().getKey()));
-    //
-    // }
-    // }
+//    public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>> nonActiveWords,
+//            final Optional<Pair<String, Pair<Integer, Integer>>> active, final Pair<Integer, Integer> c) {
+//        this.getChildren().clear();
+//        for (Pair<String, Pair<Integer, Integer>> w : nonActiveWords) {
+//            this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(), w.getValue().getKey(), false));
+//        }
+//        if (active.isPresent()) {
+//            final Pair<String, Pair<Integer, Integer>> activeWord = active.get();
+//            this.getChildren()
+//                    .add(wordGraphics(activeWord.getKey(), activeWord.getValue().getKey(), activeWord.getValue().getKey(), true));
+//        }
+//        this.getChildren().add(playerGraphics(c.getKey(), c.getValue()));
+//    }
 
     /*
      * Method to get the chosen graphic representation for the words
