@@ -1,0 +1,87 @@
+package controllers;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import application.Main;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
+
+/**
+ * The Controller related to the settings.fxml GUI.
+ *
+ */
+public class GUISettingsController implements Initializable {
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double BIG = 0.8;
+    private static final double MEDIUM = 0.6;
+    private static final double SMALL = 0.4;
+    private ObservableList<String> screenSizeList = FXCollections
+            .observableArrayList("FULL SCREEN", "80%", "60%", "40%");
+
+    @FXML
+    private ImageView img;
+
+    @FXML
+    private Button exitBtn;
+
+    @FXML
+    private ComboBox<String> screenSizeBox;
+
+    @Override
+    public final void initialize(final URL location, final ResourceBundle resources) {
+        SceneManager.setSceneBackground(img);
+
+        screenSizeBox.setValue("80%");
+        screenSizeBox.setItems(screenSizeList);
+    }
+
+    /**
+     * 
+     * @return secreenSizeBox.value
+     *      Screen size set at the moment
+     */
+    public final String getScreenSizeDimensions() {
+        return screenSizeBox.getValue();
+    }
+
+    @FXML
+    public final void screenSizeSelection() {
+        String screenSizeChoice;
+        Stage stage = Main.getPrimaryStage();
+        screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
+        switch (screenSizeChoice) {
+            case "FULL SCREEN": 
+                stage.setFullScreen(true);
+                break;
+            case "80%": 
+                stage.setMinWidth(SCREEN_SIZE.getWidth() * BIG);
+                stage.setMinHeight(SCREEN_SIZE.getHeight() * BIG);
+                break;
+            case "60%": 
+                stage.setMinWidth(SCREEN_SIZE.getWidth() * MEDIUM);
+                stage.setMinHeight(SCREEN_SIZE.getHeight() * MEDIUM);
+                break;
+            case "40%": 
+                stage.setMinWidth(SCREEN_SIZE.getWidth() * SMALL);
+                stage.setMinHeight(SCREEN_SIZE.getHeight() * SMALL);
+                break;
+            default:
+                break;
+        }
+    }
+
+    @FXML
+    public final void exitBtnOnClickHandler() throws IOException {
+        SceneManager.loadScene("menu");
+    }
+}

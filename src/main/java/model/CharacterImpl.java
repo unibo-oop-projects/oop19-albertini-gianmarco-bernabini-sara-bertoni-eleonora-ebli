@@ -7,7 +7,7 @@ import javafx.util.Pair;
 import word.Word;
 
 public class CharacterImpl implements Character {
-    private Pair<Integer, Integer> location;
+    private Pair<Double, Double> location;
     private boolean aiming;
 
     /**
@@ -15,7 +15,7 @@ public class CharacterImpl implements Character {
      * @param pos
      *      Starting character position
      */
-    public CharacterImpl(final Pair<Integer, Integer> pos) {
+    public CharacterImpl(final Pair<Double, Double> pos) {
         this.location = pos;
         this.aiming = false;
     }
@@ -25,7 +25,7 @@ public class CharacterImpl implements Character {
      * @return location
      *      Location of the character at this moment
      */
-    public final Pair<Integer, Integer> getLocation() {
+    public final Pair<Double, Double> getLocation() {
         return this.location;
     }
 
@@ -34,7 +34,7 @@ public class CharacterImpl implements Character {
      * @param newPos
      *      New position of the character
      */
-    public final void setLocation(final Pair<Integer, Integer> newPos) {
+    public final void setLocation(final Pair<Double, Double> newPos) {
         this.location = newPos;
     }
 
