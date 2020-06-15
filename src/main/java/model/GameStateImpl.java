@@ -2,14 +2,13 @@ package model;
 
 import java.util.Set;
 
-import common.Timer;
 import word.Word;
 
 public class GameStateImpl implements GameState {
     // se usi thread vedi su funzia il garbage oppure uccidili tu con interrupt
     private Set<Word> wordSet;
     private Score score;
-    private Timer timer;
+    private GameTimer timer;
     private Character unicorn;
     private final Thread timerThread;
     private boolean pause = false;
@@ -33,8 +32,17 @@ public class GameStateImpl implements GameState {
 
     /**
      * 
+     * @return timerThread
+     */
+    public Thread getTimerThread() {
+        return timerThread;
+    }
+
+    /**
+     * 
      */
     public void startThread() {
+        System.out.println("start thread");
         timerThread.start();
     }
 
@@ -44,17 +52,17 @@ public class GameStateImpl implements GameState {
     public void stopThread() {
         timerThread.interrupt();
     }
-
-    /**
-     * 
-     */
-    public void waitThread() {
-        try {
-            timerThread.sleep(1);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
+    //
+    // /**
+    // *
+    // */
+    // public void waitThread() throws InterruptedException{
+    // try {
+    // timerThread.sleep(1);
+    // } catch (InterruptedException e) {
+    // e.printStackTrace();
+    // }
+    // }
 
     /**
      * 
@@ -63,14 +71,10 @@ public class GameStateImpl implements GameState {
      *         unicorn position.
      */
     public boolean isGameOver(final Set<Word> wordSet) {
-        int count = 0;
         for (var i : this.wordSet) {
             if (i.getPosition().getValue().equals(unicorn.getLocation().getValue())) {
-                count++;
+                return true;
             }
-        }
-        if (count > 0) {
-            return true;
         }
         return false;
     }
@@ -93,7 +97,7 @@ public class GameStateImpl implements GameState {
         // timerThread.interrupt(); no perchè uccido il gioco?!
         wordSet.clear();
         // diff.reset(); se resta senza toglilo
-     //unicorn.setLocation(new Pair<>(0, 0));
+        // unicorn.setLocation(new Pair<>(0, 0));
 
     }
 
