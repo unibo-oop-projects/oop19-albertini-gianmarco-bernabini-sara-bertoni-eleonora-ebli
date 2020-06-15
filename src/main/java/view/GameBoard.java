@@ -8,10 +8,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.BackgroundImage;
-import javafx.scene.layout.BackgroundPosition;
-import javafx.scene.layout.BackgroundRepeat;
-import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
@@ -20,10 +16,11 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
-import javafx.util.Pair;
 import word.Word;
+import model.Character;
 
 /**
  * 
@@ -35,20 +32,20 @@ public class GameBoard extends Pane {
     private static final String URL_IMAGE = "images/wordImage.png";
     private static final String URL_BACKGROUND = "images/gameBackground.jpg";
     private static final String FONT_NAME = "Times New Roman";
-    private static final double FONT_SIZE = 30;
+    private static final double FONT_SIZE = 30; // TODO
 
     private final Image cloud;
 
     private final Background background;
 
     public GameBoard(final double width, final double height) {
-        //this.resize(width, height);
-        
+        // this.resize(width, height);
+
         this.cloud = new Image(URL_IMAGE);
-        
-        //per debug
+
+        // per debug
         this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK)));
-        
+
         this.background = createBackground();
         this.setBackground(this.background);
 
@@ -62,12 +59,14 @@ public class GameBoard extends Pane {
      * 
      */
     /* TODO va bene accettare direttamente le words? */
-    public void refresh(final Set<Word> words) {
+    public void refresh(final Set<Word> words, final Character c) {
         this.getChildren().clear();
         for (Word w : words) {
-            this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey(), w.getPosition().getValue()));
+            this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey(), w.getPosition().getValue(), w.isActive()));
 
         }
+
+        this.getChildren().add(playerGraphics(c.getLocation().getKey(), c.getLocation().getValue()));
     }
 
     // public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>> words) {
@@ -82,13 +81,13 @@ public class GameBoard extends Pane {
     /*
      * Method to get the chosen graphic representation for the words
      */
-    private StackPane wordGraphics(final String word, final double x, final double y) {
+    private StackPane wordGraphics(final String word, final double x, final double y, final boolean selected) {
         final StackPane panel = new StackPane();
         final Text text = new Text(word);
         final ImageView image = new ImageView(this.cloud);
         // impostazioni testo
         text.setFont(new Font(FONT_NAME, FONT_SIZE));
-        text.setFill(Color.WHITESMOKE);
+        text.setFill(selected ? Color.AQUAMARINE : Color.WHITESMOKE);
         text.setStroke(Color.BLACK);
         // impostazioni immagini
         image.setPreserveRatio(true); /*
@@ -103,6 +102,11 @@ public class GameBoard extends Pane {
         panel.getChildren().addAll(image, text);
 
         return panel;
+    }
+
+    private Circle playerGraphics(final int x, final int y) {
+        return new Circle(x, y, this.getHeight() * 0.1);
+
     }
 
     private Background createBackground() {
