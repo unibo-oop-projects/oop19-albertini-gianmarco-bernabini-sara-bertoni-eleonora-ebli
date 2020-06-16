@@ -2,6 +2,9 @@ package model;
 
 import java.util.Optional;
 import java.util.Set;
+
+import javafx.scene.control.Label;
+import view.GameBoard;
 import word.Word;
 
 public interface World {
@@ -11,7 +14,7 @@ public interface World {
     Optional<Word> currentActiveWord();
     //Word currentActiveWord();
     void addWords();
-    GameTimer getTimer();
+    GameTimerImpl getTimer();
     Score getScore();
     GameState getGameState();
     void setGameState(GameState gameState);
@@ -19,6 +22,6 @@ public interface World {
     void changeActive();
     void damageActiveWord();
     void resetSet();
-    void update();
+    void update(Label score, Label timer, GameBoard gameBoard);
 
 }

@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import javafx.scene.control.Label;
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
@@ -11,6 +12,7 @@ import model.generator.StringManager;
 import model.generator.StringManagerImpl;
 import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
+import view.GameBoard;
 import word.Word;
 
 public class WorldImpl implements World {
@@ -22,20 +24,22 @@ public class WorldImpl implements World {
     private Difficulty diff;
     private WordGenerator wordGenerator;
     private Score score;
-    private GameTimer timer;
-    // private SoundManager sound;
+    private GameTimerImpl timer;
+    private SoundManager sound;
+    private SoundManager music;
 
     public WorldImpl() {
-
-        // pos unicorn
-        this.unicorn = new CharacterImpl(new Pair<>(0.0, 0.0));
+        Pair<Double, Double> pos = new Pair<>(550.0,455.0);
+        this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
-        // sound = new SoundManager();
+        // sound.playSound(soundLocation);
+        // music.playLoopedMusic(soundLocation);
+
     }
 
     /**
@@ -58,7 +62,7 @@ public class WorldImpl implements World {
      * 
      * @return the current time
      */
-    public GameTimer getTimer() {
+    public GameTimerImpl getTimer() {
         return timer;
     }
 
@@ -70,8 +74,6 @@ public class WorldImpl implements World {
     public Score getScore() {
         return score;
     }
-
-    // FAI GETTER DI SOUND!
 
     /**
      *
@@ -104,7 +106,7 @@ public class WorldImpl implements World {
      * setWord.
      */
     public void addWords() {
-        // dimensioni
+ // dimensioni
         wordGenerator.spawnWords(0, 1000, 0);
     }
 
@@ -188,25 +190,34 @@ public class WorldImpl implements World {
     }
 
     /**
-     * 
+     * @param score
+     * @param timer
+     * @param gameBoard
      */
-    public void update() {
+    public void update(final Label score, final Label timer, final GameBoard gameBoard) {
         // se gaia toglie singleton metti anche score e timer
 
         if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
                         // nuovo set, disabilito il personaggio.
             unicorn.changeAiming(false);
-            getTimer().setWordSetPause();
+            getTimer().setWordSetPause(true);
+            getScore().setWordSetPause(true);
             diff.increase();
             wordGenerator.spawnWords(0, 1000, 0);
         } else { //
             // per ora ho messo 0, ma poi nella y ci va quella massima!
-            // se non c'è una parola attiva? lo doveri mettere nel default
-            this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 0.0));
+            if (!this.currentActiveWord().isEmpty()) {
+                this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 455.0));
+            } else {
+                // nella poszione di defualt, nel mezzo
+                Pair<Double, Double> pos = new Pair<>(0.0, 0.0);
+                this.unicorn.setLocation(pos);
+            }
+            gameBoard.refresh(wordSet, unicorn);
 
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + 1));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
 
         }
