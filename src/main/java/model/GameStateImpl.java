@@ -66,12 +66,11 @@ public class GameStateImpl implements GameState {
 
     /**
      * 
-     * @param wordSet
      * @return true if the word get the maximum position, that's equal to the
      *         unicorn position.
      */
-    public boolean isGameOver(final Set<Word> wordSet) {
-        for (var i : this.wordSet) {
+    public boolean isGameOver() {
+        for (var i : wordSet) {
             if (i.getPosition().getValue().equals(unicorn.getLocation().getValue())) {
                 return true;
             }
