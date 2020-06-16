@@ -1,6 +1,11 @@
 package model;
 
-public interface Score extends WordSetPause {
+/**
+ * 
+ *
+ *
+ */
+public interface Score extends WordSetPause, Runnable {
 
     /**
      * Returns the current score.

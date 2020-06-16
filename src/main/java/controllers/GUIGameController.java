@@ -65,7 +65,7 @@ public final class GUIGameController implements Initializable {
         final GameBoard gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
 //        Bounds b = vrtBox.getBoundsInLocal();
         borderPane.setCenter(gameboard);
-        this.engine.mainLoop(timerLbl, scoreLbl, gameboard);
+        this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
 //        final ScoreImpl score = ScoreImpl.getScore();
 //        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
 //        final Thread timerThread = new Thread(timer);
@@ -113,10 +113,6 @@ public final class GUIGameController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
-        final ScoreImpl score = ScoreImpl.getScore();
-        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
-        timerLbl.setText(timer.toString());
-        scoreLbl.setText(score.toString());
         Main.getPrimaryStage().setResizable(false);
         this.keyList.initialize(this.engine.getWorld()); 
     }

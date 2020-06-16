@@ -1,6 +1,11 @@
 package model;
 
-public interface GameTimer extends Comparable<GameTimer>, WordSetPause {
+/**
+ * 
+ * 
+ *
+ */
+public interface GameTimer extends Comparable<GameTimer>, WordSetPause, Runnable {
 
     int getHours();
     int getMinutes();

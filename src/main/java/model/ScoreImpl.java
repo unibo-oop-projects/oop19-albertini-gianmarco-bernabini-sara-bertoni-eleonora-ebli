@@ -7,7 +7,7 @@ import java.util.Objects;
  * Models the score that can change through the game.
  *
  */
-public final class ScoreImpl implements Score, Runnable {
+public final class ScoreImpl implements Score {
 
     private static final int LETTER_VALUE = 2;
     private static final int DECREASING_VALUE = 1;

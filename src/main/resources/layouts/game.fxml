@@ -33,8 +33,8 @@
                         <Insets left="50.0" />
                      </GridPane.margin>
                   </Button>
-                  <Label fx:id="timerLbl" text="Label" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                  <Label fx:id="scoreLbl" text="Label" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+                  <Label fx:id="timerLbl" text="00 : 00 : 00 : 00" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                  <Label fx:id="scoreLbl" text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets right="50.0" />
                      </GridPane.margin>

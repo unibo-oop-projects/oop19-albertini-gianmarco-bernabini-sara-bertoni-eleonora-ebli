@@ -8,7 +8,7 @@ import com.google.gson.annotations.Expose;
  * which decreases the score of one point every second.
  *
  */
-public final class GameTimerImpl implements GameTimer, Runnable {
+public final class GameTimerImpl implements GameTimer {
 
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
