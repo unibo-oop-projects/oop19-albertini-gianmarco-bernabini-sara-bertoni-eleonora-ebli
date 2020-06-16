@@ -17,8 +17,8 @@ public interface Word {
     void setTyped(int typed);
     Pair<Double, Double> getPosition();
     void setPosition(Pair<Double, Double> pos);
-    int getSpeed();
-    void setSpeed(int speed);
+    double getSpeed();
+    void setSpeed(double speed);
     double wordGetY();
     char getCharAt(int index);
 }

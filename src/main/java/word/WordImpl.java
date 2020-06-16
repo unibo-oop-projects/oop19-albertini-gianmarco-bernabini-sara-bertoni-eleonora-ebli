@@ -10,10 +10,10 @@ public class WordImpl implements Word {
     private boolean isActive;
     private int length;
     private int typed;
-    private int speed;
+    private double speed;
     private Pair<Double, Double> position;
 
-    public WordImpl(final String word, final int speed, final Pair<Double, Double> position) {
+    public WordImpl(final String word, final double speed, final Pair<Double, Double> position) {
         this.firstLetter = word.charAt(0);
         this.word = word;
         this.isActive = false; // se di default è false toglilo
@@ -111,14 +111,14 @@ public class WordImpl implements Word {
     /**
      * @return the word's speed
      */
-    public int getSpeed() {
+    public double getSpeed() {
         return speed;
     }
 
     /**
      * @param speed
      */
-    public void setSpeed(final int speed) {
+    public void setSpeed(final double speed) {
         this.speed = speed;
     }
 
