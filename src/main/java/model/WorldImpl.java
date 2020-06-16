@@ -190,37 +190,31 @@ public class WorldImpl implements World {
     }
 
     /**
-     * @param score
-     * @param timer
-     * @param gameBoard
+      *
      */
-    public void update(final Label score, final Label timer, final GameBoard gameBoard) {
-        // se gaia toglie singleton metti anche score e timer
-
-        if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
+    public void update() {
+       if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
                         // nuovo set, disabilito il personaggio.
-            unicorn.changeAiming(false);
-            getTimer().setWordSetPause(true);
-            getScore().setWordSetPause(true);
-            diff.increase();
-            wordGenerator.spawnWords(0, 1000, 0);
-        } else { //
-            // per ora ho messo 0, ma poi nella y ci va quella massima!
-            if (!this.currentActiveWord().isEmpty()) {
-                this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 455.0));
-            } else {
-                // nella poszione di defualt, nel mezzo
-                Pair<Double, Double> pos = new Pair<>(0.0, 0.0);
-                this.unicorn.setLocation(pos);
-            }
-            gameBoard.refresh(wordSet, unicorn);
-
+           unicorn.changeAiming(false);
+           getTimer().setWordSetPause(true);
+           getScore().setWordSetPause(true);
+           diff.increase();
+            wordGenerator.spawnWords(0.0, 1000.0, 0.0);
+       }
+           else { 
+//            if (!this.currentActiveWord().isEmpty()) {
+//                this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 455.0));
+//            } else {
+//                // nella poszione di defualt, nel mezzo
+//                Pair<Double, Double> pos = new Pair<>(550.0, 455.0);
+//                this.unicorn.setLocation(pos);
+//            }
+//
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
                 i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
-
-        }
+          }
     }
 
 }

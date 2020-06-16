@@ -22,6 +22,6 @@ public interface World {
     void changeActive();
     void damageActiveWord();
     void resetSet();
-    void update(Label score, Label timer, GameBoard gameBoard);
+    void update();
 
 }
