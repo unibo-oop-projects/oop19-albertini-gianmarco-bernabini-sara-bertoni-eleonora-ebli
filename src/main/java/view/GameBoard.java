@@ -109,7 +109,7 @@ public class GameBoard extends Pane {
         return panel;
     }
 
-    private Circle playerGraphics(final int x, final int y) {
+    private Circle playerGraphics(final double x, final double y) {
         return new Circle(x, y, this.getHeight() * 0.1);
 
     }
