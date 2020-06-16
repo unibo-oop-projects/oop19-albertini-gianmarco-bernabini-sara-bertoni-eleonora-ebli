@@ -1,8 +1,10 @@
 package core;
 
 import javafx.animation.AnimationTimer;
+import javafx.scene.control.Label;
 import model.World;
 import model.WorldImpl;
+import view.GameBoard;
 
 public class GameEngine {
 
@@ -10,7 +12,7 @@ public class GameEngine {
     private static final double VAL = 1000000000.0;
 
     private World world;
-    private  AnimationTimer animTimer;
+    private AnimationTimer animTimer;
 
     public GameEngine() {
         this.world = new WorldImpl();
@@ -35,8 +37,11 @@ public class GameEngine {
 
     /**
      * 
+     * @param score
+     * @param timer
+     * @param gameBoard
      */
-    public void mainLoop() {
+    public void mainLoop(final Label score, final Label timer, final GameBoard gameBoard) {
 
         boolean render = false;
         world.getGameState().startThread();
@@ -49,8 +54,17 @@ public class GameEngine {
         int frames = 0;
         int fps = 0;
 
-        render();
-        while (!world.getGameState().isGameOver(world.getWordSet())) { // fin tanto che non sono in gameOver
+        render(score, timer, gameBoard);
+        while (!world.getGameState().isGameOver()) { // fin tanto che non sono in gameOver
+            System.out.println("entra nel grande while");
+            animTimer = new AnimationTimer() {
+
+                @Override
+                public void handle(final long now) {
+
+                }
+            };
+            animTimer.start();
             render = false;
 
             firstTime = System.nanoTime() / VAL;
@@ -58,16 +72,22 @@ public class GameEngine {
             lastTime = firstTime;
 
             unprocessedTime += passTime;
+            System.out.println(unprocessedTime);
             frameTime += passTime;
 
             while (unprocessedTime >= MS_PER_UPDATE) {
+                System.out.println("entra nel 2 while");
                 unprocessedTime -= MS_PER_UPDATE;
                 render = true;
                 // se non ho perso e se non sono in pausa!
-                if (!world.getGameState().isGameOver(world.getWordSet()) && !world.getGameState().isPauseState()) {
-                    world.update();
+                if (!world.getGameState().isGameOver() && !world.getGameState().isPauseState()) {
+                    world.update(score, timer, gameBoard);
                     System.out.println("fa update");
-                }
+                } else {
+//                    try {
+//                        SceneManager.loadScene("pause2");
+//                    } catch (IOException e) {
+//                }
                 if (frameTime >= 1.0) {
                     frameTime = 0;
                     fps = frames;
@@ -75,10 +95,11 @@ public class GameEngine {
                     System.out.println(fps + "fps ");
                 }
             }
-            if (render) {
+            
+           if (render) {
                 frames++;
-                this.render();
-                if (world.getGameState().isGameOver(world.getWordSet())) {
+                this.render(score, timer, gameBoard);
+                if (world.getGameState().isGameOver()) {
                     animTimer.stop();
                 }
             }
@@ -91,34 +112,30 @@ public class GameEngine {
             // }
 
         }
+//        try {
+//            SceneManager.loadScene("gameOver1");
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+       }
 
     }
-
 
     /**
      * 
      */
-    private void render() {
+    private void render(final Label score, final Label timer, final GameBoard gameBoard) {
         // ridisegna tutto...
-        animTimer = new AnimationTimer() {
-
-            @Override
-            public void handle(final long now) {
-                // settare etichetta score, timer, posizione parole(refresh)
-                world.getUnicorn().getLocation();
-
-                // String time = world.getTimer().toString();
-                // String score1 = world.getScore().toString();
-
-                // timerLbl.setText(timer.toString());
-                // scoreLbl.setText(score.toString());
-            }
-        };
-        animTimer.start();
+        world.getUnicorn().getLocation();
+        score.setText(world.getScore().toString());
+        timer.setText(world.getTimer().toString());
+        gameBoard.refresh(world.getWordSet(), world.getUnicorn());
+        //animTimer.start();
         System.out.println("fa render");
     }
 
 }
+
 
 // final ScoreImpl score = ScoreImpl.getScore();
 // final GameTimerImpl timer = GameTimerImpl.getGameTimer();
