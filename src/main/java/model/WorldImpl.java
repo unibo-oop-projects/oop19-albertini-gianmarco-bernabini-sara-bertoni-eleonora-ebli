@@ -23,16 +23,19 @@ public class WorldImpl implements World {
     private WordGenerator wordGenerator;
     private Score score;
     private GameTimer timer;
+    // private SoundManager sound;
 
     public WorldImpl() {
+
         // pos unicorn
-        this.unicorn = new CharacterImpl(new Pair<>(0, 0));
+        this.unicorn = new CharacterImpl(new Pair<>(0.0, 0.0));
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        StringManager stringManager = new StringManagerImpl("file/parole.txt");
+        StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
+        // sound = new SoundManager();
     }
 
     /**
@@ -68,8 +71,10 @@ public class WorldImpl implements World {
         return score;
     }
 
+    // FAI GETTER DI SOUND!
+
     /**
-     * 
+     *
      * @return activeWord the unique word active in this moment
      */
     public Optional<Word> currentActiveWord() {
@@ -81,6 +86,18 @@ public class WorldImpl implements World {
         }
         return Optional.empty();
     }
+    // /**
+    // *
+    // * @return activeWord the unique word active in this moment
+    // */
+    // public Word currentActiveWord() {
+    // for (var i : this.wordSet) {
+    // if (i.isActive()) {
+    // activeWord = i;
+    // }
+    // }
+    // return activeWord;
+    // }
 
     /**
      * with the spawnWords method add all the words generated for this set in the
@@ -185,11 +202,11 @@ public class WorldImpl implements World {
         } else { //
             // per ora ho messo 0, ma poi nella y ci va quella massima!
             // se non c'è una parola attiva? lo doveri mettere nel default
-            this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 0));
+            this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 0.0));
 
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey() + 1, i.getPosition().getValue()));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + 1));
             }
 
         }

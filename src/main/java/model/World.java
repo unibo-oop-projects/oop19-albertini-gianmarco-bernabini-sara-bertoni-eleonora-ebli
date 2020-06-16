@@ -9,6 +9,7 @@ public interface World {
     boolean isOver();
     Set<Word> getWordSet();
     Optional<Word> currentActiveWord();
+    //Word currentActiveWord();
     void addWords();
     GameTimer getTimer();
     Score getScore();

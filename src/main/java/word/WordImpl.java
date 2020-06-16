@@ -11,9 +11,9 @@ public class WordImpl implements Word {
     private int length;
     private int typed;
     private int speed;
-    private Pair<Integer, Integer> position;
+    private Pair<Double, Double> position;
 
-    public WordImpl(final String word, final int speed, final Pair<Integer, Integer> position) {
+    public WordImpl(final String word, final int speed, final Pair<Double, Double> position) {
         this.firstLetter = word.charAt(0);
         this.word = word;
         this.isActive = false; // se di default è false toglilo
@@ -97,14 +97,14 @@ public class WordImpl implements Word {
     /**
      * @return the word's position.
      */
-    public Pair<Integer, Integer> getPosition() {
+    public Pair<Double, Double> getPosition() {
         return this.position;
     }
 
     /**
      * @param position
      */
-    public void setPosition(final Pair<Integer, Integer> position) {
+    public void setPosition(final Pair<Double, Double> position) {
         this.position = position;
     }
 
@@ -125,7 +125,7 @@ public class WordImpl implements Word {
     /**
      * @return the second coordinate of this word
      */
-    public int wordGetY() {
+    public double wordGetY() {
         return this.getPosition().getValue();
     }
 
