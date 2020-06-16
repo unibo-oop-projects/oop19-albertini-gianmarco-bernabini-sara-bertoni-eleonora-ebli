@@ -65,57 +65,48 @@ public final class GUIGameController implements Initializable {
         final GameBoard gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
 //        Bounds b = vrtBox.getBoundsInLocal();
         borderPane.setCenter(gameboard);
-        this.engine.mainLoop();
+        this.engine.mainLoop(timerLbl, scoreLbl, gameboard);
 //        final ScoreImpl score = ScoreImpl.getScore();
 //        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
 //        final Thread timerThread = new Thread(timer);
 //        timerThread.start();
+//        final Thread scoreThread = new Thread(score);
+//        scoreThread.start();
 //        new Thread(() -> {
-//            while (timer.isRunning()) {
-//                if (!timer.isPaused()) {
-//                    Platform.runLater(() -> {
-//                        timerLbl.setText(timer.toString());
-//                        scoreLbl.setText(score.toString());
-//                    });
-//                    try {
-//                        Thread.sleep(100);
-//                    } catch (InterruptedException e) {
-//                        e.printStackTrace();
-//                    } 
+//            while (!timerThread.isInterrupted()) {
+//                Platform.runLater(() -> {
+//                    timerLbl.setText(timer.toString());
+//                    scoreLbl.setText(score.toString());
+//                });
+//                try {
+//                    Thread.sleep(100);
+//                } catch (InterruptedException e) {
+//                    e.printStackTrace();
 //                } 
 //            }
 //        }).start();
-//        TESTS THE TIMER
+////      TESTS THE TIMER
 //        new Thread(() -> {
 //            try {
 //                Thread.sleep(5000);
 //            } catch (InterruptedException e) {
-//                // TODO Auto-generated catch block
 //                e.printStackTrace();
 //            }
 //            timer.setWordSetPause(true);
+//            score.setPoints(100);
 //            try {
 //                Thread.sleep(5000);
 //            } catch (InterruptedException e) {
-//                // TODO Auto-generated catch block
 //                e.printStackTrace();
 //            }
-//            timer.pause();
+//            timer.setWordSetPause(true);
+//            score.setWordSetPause(true);;
 //            try {
-//                Thread.sleep(5000);
+//                Thread.sleep(10000);
 //            } catch (InterruptedException e) {
-//                // TODO Auto-generated catch block
 //                e.printStackTrace();
 //            }
-//            timer.restart();
-//            try {
-//                Thread.sleep(5000);
-//            } catch (InterruptedException e) {
-//                // TODO Auto-generated catch block
-//                e.printStackTrace();
-//            }
-//            timer.stop();
-//           Thread.currentThread().interrupt();
+//            score.setPoints(50);
 //        }).start();
     }
 
