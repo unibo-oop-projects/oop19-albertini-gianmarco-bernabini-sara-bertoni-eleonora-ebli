@@ -7,12 +7,14 @@ import java.util.Objects;
  * Models the score that can change through the game.
  *
  */
-public final class ScoreImpl implements Score {
+public final class ScoreImpl implements Score, Runnable {
 
     private static final int LETTER_VALUE = 2;
-    private static final int DECREASING_VALUE = -1;
+    private static final int DECREASING_VALUE = 1;
+    private static final int ONE_SECOND_PAUSE = 1000;
     private int globalScore;
     private int combo;
+    private boolean isPaused;
 
     private ScoreImpl() {
         this.combo = 1;
@@ -45,14 +47,32 @@ public final class ScoreImpl implements Score {
         this.globalScore += this.computePoints(totLetters);
     }
 
+//    /**
+//     * {@inheritDoc}
+//     */
+//    @Override
+    private void decreaseScore() {
+        if (this.globalScore > 0) {
+            this.globalScore -= DECREASING_VALUE;
+        }
+    }
+
+    @Override
+    public void run() {
+        while (true) {
+            this.decreaseScore();
+            this.checkWordSetPause(this.isPaused);
+            this.setWordSetPause(false);
+            this.sleepForX(ONE_SECOND_PAUSE);
+        }
+    }
+
     /**
      * {@inheritDoc}
      */
     @Override
-    public void decreaseScore() {
-        if (this.globalScore > 0) {
-            this.setPoints(DECREASING_VALUE);
-        }
+    public void setWordSetPause(final boolean pauseStatus) {
+        this.isPaused = pauseStatus;
     }
 
     /**
@@ -82,7 +102,7 @@ public final class ScoreImpl implements Score {
 
     @Override
     public String toString() {
-        return Integer.toString(globalScore);
+        return Integer.toString(this.globalScore);
     }
 
     private static class LazyHolderScore {

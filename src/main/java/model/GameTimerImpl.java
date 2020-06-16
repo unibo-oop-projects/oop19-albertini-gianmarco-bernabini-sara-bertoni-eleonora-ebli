@@ -10,14 +10,13 @@ import com.google.gson.annotations.Expose;
  */
 public final class GameTimerImpl implements GameTimer, Runnable {
 
-    private static final int IN_BETWEEN_PAUSE = 3000;
     private static final int ONE_TENTH_PAUSE = 100;
     private static final int MAX_HOURS = 23;
     private static final int MAX_MINUTES = 59;
     private static final int MAX_SECONDS = 59;
     private static final int MAX_TENTHS = 9;
     private static final String STANDARD_FORMAT = "%02d";
-    private volatile boolean wordSetPause;
+    private volatile boolean isPaused;
     @Expose
     private int hours;
     @Expose
@@ -26,15 +25,12 @@ public final class GameTimerImpl implements GameTimer, Runnable {
     private int seconds;
     @Expose
     private int tenths;
-//    private volatile Score globalScore;
-//    private volatile int count;
 
     private GameTimerImpl() {
         this.hours = 0;
         this.minutes = 0;
         this.seconds = 0;
         this.tenths = 0;
-//        this.globalScore = ScoreImpl.getScore();
     }
 
     /**
@@ -77,8 +73,8 @@ public final class GameTimerImpl implements GameTimer, Runnable {
      * {@inheritDoc}
      */
     @Override
-    public void setWordSetPause() {
-        this.wordSetPause = true;
+    public void setWordSetPause(final boolean pauseStatus) {
+        this.isPaused = pauseStatus;
     }
 
     /**
@@ -195,39 +191,10 @@ public final class GameTimerImpl implements GameTimer, Runnable {
         return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
     }
 
-    private void sleepForX(final int time) throws InterruptedException {
-        Thread.sleep(time);
-    }
-
-    private void checkWordSetPause() {
-        if (this.wordSetPause) {
-            try {
-                this.sleepForX(IN_BETWEEN_PAUSE);
-                this.wordSetPause = false;
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
     private synchronized void update() {
-        try {
-            this.sleepForX(ONE_TENTH_PAUSE);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        this.sleepForX(ONE_TENTH_PAUSE);
         this.checkTenths();
-//        this.checkScore();
-//        System.out.print(this.toString() + "\n");
-        this.checkWordSetPause();
+        this.checkWordSetPause(this.isPaused);
+        this.setWordSetPause(false);
     }
-
-//    private void checkScore() {
-//        if (this.count == 10) {
-//            globalScore.decreaseScore();
-//            this.count = 0;
-//        } else {
-//            this.count++;
-//        }
-//    }
 }

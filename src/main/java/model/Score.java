@@ -1,6 +1,6 @@
 package model;
 
-public interface Score {
+public interface Score extends WordSetPause {
 
     /**
      * Returns the current score.
@@ -17,10 +17,10 @@ public interface Score {
      */
     void setPoints(int letters);
 
-    /**
-     * Decreases the score of a specified value.
-     */
-    void decreaseScore();
+//    /**
+//     * Decreases the score of a specified value.
+//     */
+//    void decreaseScore();
 
     /**
      * Increments the combo.

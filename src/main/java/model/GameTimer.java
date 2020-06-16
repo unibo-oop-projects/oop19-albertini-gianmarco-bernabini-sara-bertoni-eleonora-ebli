@@ -1,6 +1,6 @@
 package model;
 
-public interface GameTimer extends Comparable<GameTimer> {
+public interface GameTimer extends Comparable<GameTimer>, WordSetPause {
 
     int getHours();
     int getMinutes();
@@ -10,8 +10,4 @@ public interface GameTimer extends Comparable<GameTimer> {
      * Resets the timer.
      */
     void reset();
-    /**
-     * Sets whether the game is on in-between pause between two sets.
-     */
-    void setWordSetPause();
 }
