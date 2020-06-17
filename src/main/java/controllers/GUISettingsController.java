@@ -5,13 +5,13 @@ import java.awt.Toolkit;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import application.Main;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
@@ -25,8 +25,10 @@ public class GUISettingsController implements Initializable {
     private static final double BIG = 0.8;
     private static final double MEDIUM = 0.6;
     private static final double SMALL = 0.4;
-    private ObservableList<String> screenSizeList = FXCollections
-            .observableArrayList("FULL SCREEN", "80%", "60%", "40%");
+
+    private ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "80%", "60%", "40%");
+    private boolean musicSettings;
+    private boolean soundSettings;
 
     @FXML
     private ImageView img;
@@ -36,6 +38,12 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     private ComboBox<String> screenSizeBox;
+
+    @FXML
+    private CheckBox musicBox;
+
+    @FXML
+    private CheckBox soundBox;
 
     @Override
     public final void initialize(final URL location, final ResourceBundle resources) {
@@ -52,6 +60,34 @@ public class GUISettingsController implements Initializable {
      */
     public final String getScreenSizeDimensions() {
         return screenSizeBox.getValue();
+    }
+
+    /**
+     * 
+     * @return musicSettings
+     *      Current settings for music
+     */
+    public final boolean isMusicSettings() {
+        return this.musicSettings;
+    }
+
+    /**
+     * 
+     * @return soundSettings
+     *      Current settings for sounds
+     */
+    public final boolean isSoundSettings() {
+        return this.soundSettings;
+    }
+
+    @FXML
+    public final void setMusicSettings() {
+        this.musicSettings = this.musicBox.isSelected();
+    }
+
+    @FXML
+    public final void setSoundSettings() {
+        this.soundSettings = this.soundBox.isSelected();
     }
 
     @FXML

@@ -1,12 +1,17 @@
 package controllers;
 
+import javafx.scene.Scene;
 import model.World;
 
 public interface KeyListenerController {
     /**
      * 
      * @param world
-     *      Where to activate the KeyListener
+     *      Used to notify the inputs
+     *
+     * @param scene
+     *      Where to activate the keyListener
+     *
      */
-    void initialize(World world);
+    void initialize(World world, Scene scene);
 }
