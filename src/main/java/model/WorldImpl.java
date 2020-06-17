@@ -29,7 +29,7 @@ public class WorldImpl implements World {
     private SoundManager music;
 
     public WorldImpl() {
-        Pair<Double, Double> pos = new Pair<>(550.0,455.0);
+        Pair<Double, Double> pos = new Pair<>(550.0,430.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
@@ -37,8 +37,6 @@ public class WorldImpl implements World {
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
-        // sound.playSound(soundLocation);
-        // music.playLoopedMusic(soundLocation);
 
     }
 
@@ -73,6 +71,40 @@ public class WorldImpl implements World {
 
     public Score getScore() {
         return score;
+    }
+    
+    
+    
+    /**
+     * 
+     * @return the current music
+     */
+    public SoundManager getSound() {
+        return sound;
+    }
+    
+    /**
+     * 
+     * @param sound
+     */
+    public void setSound(final SoundManager sound) {
+        this.sound = sound;
+    }
+    
+    /**
+     * 
+     * @return the curernt music
+     */
+    public SoundManager getMusic() {
+        return music;
+    }
+    
+    /**
+     * 
+     * @param music
+     */
+    public void setMusic(final SoundManager music) {
+        this.music = music;
     }
 
     /**
@@ -212,7 +244,7 @@ public class WorldImpl implements World {
 //
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()*20));
             }
           }
     }
