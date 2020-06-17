@@ -13,7 +13,8 @@ public class GameEngine {
 
     private World world;
     private AnimationTimer animTimerRender;
-    private Thread th;
+    private Thread timerThread;
+    private Thread scoreThread;
 
     public GameEngine() {
         this.world = new WorldImpl();
@@ -43,6 +44,11 @@ public class GameEngine {
      * @param gameBoard
      */
     public void mainLoop(final Label score, final Label timer, final GameBoard gameBoard) {
+        
+       timerThread= new Thread(world.getTimer());
+       timerThread.start();
+       scoreThread = new Thread(world.getScore());
+       scoreThread.start();
        
         animTimerRender = new AnimationTimer() {
             @Override
