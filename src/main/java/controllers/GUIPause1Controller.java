@@ -82,7 +82,9 @@ public class GUIPause1Controller implements Initializable {
     public void continueBtnOnClickHandler() throws IOException {
         //richiama la gui di gioco di ele
         //System.out.println("il gioco riprende");
-        gs.continueState();
+        //gs.continueState();
+        gs.setWakeUp(true);
+        
     }
 
     /**
@@ -172,7 +174,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
-        gs.pauseState();
+       // gs.pauseState();
         tutorialText.setVisible(false);
         closeBtn.setVisible(false);
         retryPane.setVisible(false);
