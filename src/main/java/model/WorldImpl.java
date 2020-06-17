@@ -25,11 +25,9 @@ public class WorldImpl implements World {
     private WordGenerator wordGenerator;
     private Score score;
     private GameTimerImpl timer;
-    private SoundManager sound;
-    private SoundManager music;
 
     public WorldImpl() {
-        Pair<Double, Double> pos = new Pair<>(550.0,430.0);
+        Pair<Double, Double> pos = new Pair<>(550.0, 430.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
@@ -72,40 +70,6 @@ public class WorldImpl implements World {
     public Score getScore() {
         return score;
     }
-    
-    
-    
-    /**
-     * 
-     * @return the current music
-     */
-    public SoundManager getSound() {
-        return sound;
-    }
-    
-    /**
-     * 
-     * @param sound
-     */
-    public void setSound(final SoundManager sound) {
-        this.sound = sound;
-    }
-    
-    /**
-     * 
-     * @return the curernt music
-     */
-    public SoundManager getMusic() {
-        return music;
-    }
-    
-    /**
-     * 
-     * @param music
-     */
-    public void setMusic(final SoundManager music) {
-        this.music = music;
-    }
 
     /**
      *
@@ -138,7 +102,7 @@ public class WorldImpl implements World {
      * setWord.
      */
     public void addWords() {
- // dimensioni
+        // dimensioni
         wordGenerator.spawnWords(0, 1000, 0);
     }
 
@@ -200,7 +164,7 @@ public class WorldImpl implements World {
     public void damageActiveWord() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
         if (this.activeWord.isActive()) {
-            this.activeWord.setTyped(this.activeWord.getTyped() + 1);
+            this.activeWord.setTyped(this.activeWord.getTyped()); //this.activeWord.setTyped(this.activeWord.getTyped()+1);
             this.activeWord.setFirstLetter(activeWord.getCharAt(this.activeWord.getTyped()));
             if (this.activeWord.getLength() == this.activeWord.getTyped()) {
                 globalScore.incCombo();
@@ -225,28 +189,28 @@ public class WorldImpl implements World {
       *
      */
     public void update() {
-       if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
+        if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
                         // nuovo set, disabilito il personaggio.
-           unicorn.changeAiming(false);
-           getTimer().setWordSetPause(true);
-           getScore().setWordSetPause(true);
-           diff.increase();
+            unicorn.changeAiming(false);
+            getTimer().setWordSetPause(true);
+            getScore().setWordSetPause(true);
+            diff.increase();
             wordGenerator.spawnWords(0.0, 1000.0, 0.0);
-       }
-           else { 
-//            if (!this.currentActiveWord().isEmpty()) {
-//                this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(), 455.0));
-//            } else {
-//                // nella poszione di defualt, nel mezzo
-//                Pair<Double, Double> pos = new Pair<>(550.0, 455.0);
-//                this.unicorn.setLocation(pos);
-//            }
-//
+        } else {
+            // if (!this.currentActiveWord().isEmpty()) {
+            // this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(),
+            // 455.0));
+            // } else {
+            // // nella poszione di defualt, nel mezzo
+            // Pair<Double, Double> pos = new Pair<>(550.0, 455.0);
+            // this.unicorn.setLocation(pos);
+            // }
+            //
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()*20));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed() ));
             }
-          }
+        }
     }
 
 }
