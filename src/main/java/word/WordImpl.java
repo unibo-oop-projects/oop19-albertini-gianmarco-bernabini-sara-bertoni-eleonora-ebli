@@ -128,7 +128,7 @@ public class WordImpl implements Word {
     public double wordGetY() {
         return this.getPosition().getValue();
     }
-    
+
     /**
      * 
      * @return the first coordinate of this word

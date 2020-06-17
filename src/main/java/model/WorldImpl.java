@@ -18,7 +18,7 @@ import word.Word;
 public class WorldImpl implements World {
 
     private final Set<Word> wordSet = new HashSet<>();
-    private Word activeWord;
+   // private Word activeWord1;
     private Character unicorn;
     private GameState gameState;
     private Difficulty diff;
@@ -78,8 +78,8 @@ public class WorldImpl implements World {
     public Optional<Word> currentActiveWord() {
         for (var i : this.wordSet) {
             if (i.isActive()) {
-                activeWord = i;
-                return Optional.of(activeWord);
+                //activeWord = i;
+                return Optional.of(i);
             }
         }
         return Optional.empty();
@@ -137,20 +137,24 @@ public class WorldImpl implements World {
      * to save the state of the word. this method also change the state of the
      * character
      */
+    @Override
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
-        if (this.activeWord.getLength() == this.activeWord.getTyped()) {
-            globalScore.incCombo();
-            globalScore.setPoints(this.activeWord.getTyped());
-            wordSet.remove(this.activeWord);
-        }
-        if (this.activeWord.getLength() > this.activeWord.getTyped()) {
+        Word activeWord = currentActiveWord().get();
+//        if (activeWord.getLength() == activeWord.getTyped()) {
+//            globalScore.incCombo();
+//            globalScore.setPoints(activeWord.getTyped());
+//            wordSet.remove(activeWord);
+//        }
+        
+ //se spazia quando non c'è non fa nulla, lavora solo se optional non è vuoto
+        if (activeWord.getLength() > activeWord.getTyped()) {
             globalScore.resetCombo();
-            this.activeWord.setLength(this.activeWord.getLength() - this.activeWord.getTyped());
-            activeWord.setWord(activeWord.getWord().substring(this.activeWord.getTyped()));
-            this.activeWord.setTyped(0);
-            this.activeWord.setActive(false);
-            globalScore.setPoints(this.activeWord.getTyped());
+            activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
+            activeWord.setWord(activeWord.getWord().substring(activeWord.getTyped()));
+            activeWord.setTyped(0);
+            activeWord.setActive(false);
+            globalScore.setPoints(activeWord.getTyped());
         }
         unicorn.changeAiming(false);
     }
@@ -161,15 +165,22 @@ public class WorldImpl implements World {
      * if you're typing the right letter of the active word this method set which is
      * the next letter to control. else, it throw an IllegalArgumentException
      */
+    @Override
     public void damageActiveWord() {
+        //System.out.println(this.currentActiveWord().get().getFirstLetter()+" AAA ");
         final ScoreImpl globalScore = ScoreImpl.getScore();
-        if (this.activeWord.isActive()) {
-            this.activeWord.setTyped(this.activeWord.getTyped()); //this.activeWord.setTyped(this.activeWord.getTyped()+1);
-            this.activeWord.setFirstLetter(activeWord.getCharAt(this.activeWord.getTyped()));
-            if (this.activeWord.getLength() == this.activeWord.getTyped()) {
+ //lavora solo se optional non è vuoto
+        final Word activeWord = currentActiveWord().get();
+        if (activeWord.isActive()) {
+            activeWord.setTyped(activeWord.getTyped() + 1);
+
+            if (activeWord.getLength() == activeWord.getTyped()) {
                 globalScore.incCombo();
-                globalScore.setPoints(this.activeWord.getTyped());
-                wordSet.remove(this.activeWord);
+                globalScore.setPoints(activeWord.getTyped());
+                wordSet.remove(activeWord);
+                unicorn.changeAiming(false);
+            } else {
+                 activeWord.setFirstLetter(activeWord.getCharAt(activeWord.getTyped()));
             }
 
         } else {
@@ -181,6 +192,7 @@ public class WorldImpl implements World {
     /**
      * it clear this set.
      */
+    @Override
     public void resetSet() {
         wordSet.clear();
     }
@@ -208,7 +220,7 @@ public class WorldImpl implements World {
             //
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed() ));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed() * 7));
             }
         }
     }
