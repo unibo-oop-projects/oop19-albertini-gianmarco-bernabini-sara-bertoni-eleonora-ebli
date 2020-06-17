@@ -20,5 +20,6 @@ public interface Word {
     double getSpeed();
     void setSpeed(double speed);
     double wordGetY();
+    double wordGetX();
     char getCharAt(int index);
 }
