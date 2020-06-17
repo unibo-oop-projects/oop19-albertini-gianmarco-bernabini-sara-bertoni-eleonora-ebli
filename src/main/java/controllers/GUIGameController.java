@@ -114,6 +114,6 @@ public final class GUIGameController implements Initializable {
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
         Main.getPrimaryStage().setResizable(false);
-        this.keyList.initialize(this.engine.getWorld()); 
+        this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene()); 
     }
 }
