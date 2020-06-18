@@ -27,7 +27,7 @@ public class WorldImpl implements World {
     private GameTimerImpl timer;
 
     public WorldImpl() {
-        Pair<Double, Double> pos = new Pair<>(550.0, 430.0);
+        Pair<Double, Double> pos = new Pair<>(13.0, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
@@ -103,7 +103,7 @@ public class WorldImpl implements World {
      */
     public void addWords() {
         // dimensioni
-        wordGenerator.spawnWords(0, 1000, 0);
+        wordGenerator.spawnWords(0, 26, 0);
     }
 
     /**
@@ -207,7 +207,7 @@ public class WorldImpl implements World {
             getTimer().setWordSetPause(true);
             getScore().setWordSetPause(true);
             diff.increase();
-            wordGenerator.spawnWords(0.0, 1000.0, 0.0);
+            wordGenerator.spawnWords(0.0, 26.0, 0.0);
         } else {
             // if (!this.currentActiveWord().isEmpty()) {
             // this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(),
@@ -220,7 +220,7 @@ public class WorldImpl implements World {
             //
             // come dire alle parole di scendere!?
             for (var i : this.wordSet) {
-                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed() * 7));
+                i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
         }
     }

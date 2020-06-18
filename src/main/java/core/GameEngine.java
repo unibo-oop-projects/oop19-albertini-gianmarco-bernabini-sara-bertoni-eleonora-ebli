@@ -1,7 +1,15 @@
 package core;
 
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
+
+import controllers.GUIGameOver1Controller;
+import controllers.GUIPause1Controller;
 import controllers.GUISettingsController;
+import controllers.SceneManager;
 import javafx.animation.AnimationTimer;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import model.SoundManager;
 import model.World;
@@ -19,10 +27,15 @@ public class GameEngine {
     private Thread scoreThread;
     private SoundManager sound;
     private SoundManager music;
-    private GUISettingsController guiSettings = new GUISettingsController();
+    private GUISettingsController guiSettings;
+    private GUIGameOver1Controller guiOver;
+    private GUIPause1Controller guiPause;
 
     public GameEngine() {
         this.world = new WorldImpl();
+        guiSettings = new GUISettingsController();
+        guiOver = new GUIGameOver1Controller(world);
+        guiPause = new GUIPause1Controller(world);
     }
 
     /**
@@ -69,26 +82,37 @@ public class GameEngine {
 
                 render(score, timer, gameBoard);
                 world.update();
-                //System.out.println("fa update");
 
                 try {
                     Thread.sleep(30);
                 } catch (InterruptedException e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
-                for(var i : world.getWordSet()) {
-                    System.out.println(i.getWord());
-                }
+//                for(var i : world.getWordSet()) {
+//                    System.out.println(i.getWord());
+//                }
                 
 
                 if (world.getGameState().isGameOver()) {
                     world.getGameState().gameOverState();
                     animTimerRender.stop();
-                    //guiOver.initialize(null, null);
+//                    try {
+//                        FXMLLoader.load(getClass().getResource("src/main/resurces/layouts/gameOver2"));
+//                    } catch (IOException e) {
+//                        // TODO Auto-generated catch block
+//                        e.printStackTrace();
+//                    }
+                    
+//                    try {
+//                        guiOver.initialize(new URL("src/main/resurces/layouts/gameOver2"), null);
+//                    } catch (MalformedURLException e) {
+//                        // TODO Auto-generated catch block
+//                        e.printStackTrace();
+//                    }
+
 
 //                    try {
-//                        SceneManager.loadScene("gameOver1");
+//                        SceneManager.loadScene("gameOver2");
 //                    } catch (IOException e) {
 //                        // TODO Auto-generated catch block
 //                        e.printStackTrace();
@@ -105,10 +129,10 @@ public class GameEngine {
 //                        }
 //
 //                }
-
-                if (world.getGameState().isWake()) {
-                    animTimerRender.notify();
-                }
+//
+//                if (world.getGameState().isWake()) {
+//                    animTimerRender.notify();
+//                }
             }
         };
         animTimerRender.start();
@@ -122,7 +146,7 @@ public class GameEngine {
         world.getUnicorn().getLocation();
         score.setText(world.getScore().toString());
         timer.setText(world.getTimer().toString());
-        gameBoard.refresh(world.getWordSet(), world.getUnicorn());
+        gameBoard.refresh(world.getWordSet(), world.getUnicorn(),26.0, 100.0);
     }
 
 }
