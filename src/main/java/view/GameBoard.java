@@ -16,7 +16,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
-import javafx.scene.shape.Circle;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import word.Word;
@@ -31,27 +30,27 @@ public class GameBoard extends Pane {
 
     private static final String URL_IMAGE = "images/wordImage.png";
     private static final String URL_BACKGROUND = "images/gameBackground.jpg";
+    private static final String URL_PLAYER = "images/gamePlayer.png";
     private static final String FONT_NAME = "Times New Roman";
 
     private static final double FONT_PERCENTAGE = 0.025;
-    private final double fontSize; // TODO
+    private static final double PERCENTAGE = 0.2;
+
+    private final double fontSize; 
     private final double playerSize;
 
     private final Image cloud;
-
-    private final Background background;
+    private final Image imageUnicorn;
 
     public GameBoard(final double width, final double height) {
 
         this.resize(width, height);
-        System.out.println(this.getWidth() + "CIAO");
-        System.out.println(this.getHeight() + "CIAO");
         this.cloud = new Image(URL_IMAGE);
-        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK))); // debug
-        this.background = createBackground();
-        this.setBackground(this.background);
+        this.imageUnicorn = new Image(URL_PLAYER);
         this.fontSize = this.getWidth() * FONT_PERCENTAGE;
-        this.playerSize = this.getHeight() * 0.1;
+        this.playerSize = this.getHeight() * PERCENTAGE;
+        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK))); // debug
+        this.setBackground(createBackground());
 
     }
 
@@ -69,8 +68,7 @@ public class GameBoard extends Pane {
         final double xScale = (this.getWidth() * 0.9) / worldX;
 
         this.getChildren().clear();
-        for (Word w : words) {
-            System.out.println(w.getSpeed());
+        for (final Word w : words) {
             this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey() * xScale,
                     w.getPosition().getValue() * yScale, w.isActive()));
 
@@ -111,10 +109,6 @@ public class GameBoard extends Pane {
         text.setStroke(Color.BLACK);
         // impostazioni immagini
         image.setPreserveRatio(true);
-        /*
-         * Causa bug grafico (A parità di velocità parole più grandi sono rese non
-         * visibili prima)
-         */
         image.setFitWidth(text.getBoundsInLocal().getWidth() + 2 * fontSize);
         // impostazioni pannello
         panel.setAlignment(Pos.CENTER);
@@ -125,15 +119,14 @@ public class GameBoard extends Pane {
         return panel;
     }
 
-    private Circle playerGraphics(final double x, final double y) {
-        Circle circle = new Circle();
-        circle.setRadius(playerSize / 2);
-        circle.setCenterX(x);
-        circle.setCenterY(y + playerSize/2);
-        System.out.println(circle);
+    private ImageView playerGraphics(final double x, final double y) {
+        ImageView prova = new ImageView(imageUnicorn);
+        prova.setPreserveRatio(true);
+        prova.setFitHeight(playerSize);
+        prova.setLayoutX(x);
+        prova.setLayoutY(y);
 
-        return circle;
-
+        return prova;
     }
 
     private Background createBackground() {
