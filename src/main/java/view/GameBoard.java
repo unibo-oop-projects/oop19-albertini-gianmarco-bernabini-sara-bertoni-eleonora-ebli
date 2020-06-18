@@ -32,22 +32,26 @@ public class GameBoard extends Pane {
     private static final String URL_IMAGE = "images/wordImage.png";
     private static final String URL_BACKGROUND = "images/gameBackground.jpg";
     private static final String FONT_NAME = "Times New Roman";
-    private static final double FONT_SIZE = 30; // TODO
+
+    private static final double FONT_PERCENTAGE = 0.025;
+    private final double fontSize; // TODO
+    private final double playerSize;
 
     private final Image cloud;
 
     private final Background background;
 
     public GameBoard(final double width, final double height) {
-        // this.resize(width, height);
 
+        this.resize(width, height);
+        System.out.println(this.getWidth() + "CIAO");
+        System.out.println(this.getHeight() + "CIAO");
         this.cloud = new Image(URL_IMAGE);
-
-        // per debug
-        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK)));
-
+        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK))); // debug
         this.background = createBackground();
         this.setBackground(this.background);
+        this.fontSize = this.getWidth() * FONT_PERCENTAGE;
+        this.playerSize = this.getHeight() * 0.1;
 
     }
 
@@ -59,47 +63,59 @@ public class GameBoard extends Pane {
      * 
      */
     /* TODO va bene accettare direttamente le words? */
-    public void refresh(final Set<Word> words, final Character c) {
+    public void refresh(final Set<Word> words, final Character c, final double worldX, final double worldY) {
+        // Se non è possibile passare nel costruttore
+        final double yScale = (this.getHeight() - this.playerSize) / worldY;
+        final double xScale = (this.getWidth() * 0.9) / worldX;
+
         this.getChildren().clear();
         for (Word w : words) {
-            this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey(), w.getPosition().getValue(), w.isActive()));
+            System.out.println(w.getSpeed());
+            this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey() * xScale,
+                    w.getPosition().getValue() * yScale, w.isActive()));
 
         }
 
-        this.getChildren().add(playerGraphics(c.getLocation().getKey(), c.getLocation().getValue()));
+        this.getChildren().add(playerGraphics(c.getLocation().getKey() * xScale, c.getLocation().getValue() * yScale));
     }
 
-//    public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>> nonActiveWords,
-//            final Optional<Pair<String, Pair<Integer, Integer>>> active, final Pair<Integer, Integer> c) {
-//        this.getChildren().clear();
-//        for (Pair<String, Pair<Integer, Integer>> w : nonActiveWords) {
-//            this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(), w.getValue().getKey(), false));
-//        }
-//        if (active.isPresent()) {
-//            final Pair<String, Pair<Integer, Integer>> activeWord = active.get();
-//            this.getChildren()
-//                    .add(wordGraphics(activeWord.getKey(), activeWord.getValue().getKey(), activeWord.getValue().getKey(), true));
-//        }
-//        this.getChildren().add(playerGraphics(c.getKey(), c.getValue()));
-//    }
+    // public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>>
+    // nonActiveWords,
+    // final Optional<Pair<String, Pair<Integer, Integer>>> active, final
+    // Pair<Integer, Integer> c) {
+    // this.getChildren().clear();
+    // for (Pair<String, Pair<Integer, Integer>> w : nonActiveWords) {
+    // this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(),
+    // w.getValue().getKey(), false));
+    // }
+    // if (active.isPresent()) {
+    // final Pair<String, Pair<Integer, Integer>> activeWord = active.get();
+    // this.getChildren()
+    // .add(wordGraphics(activeWord.getKey(), activeWord.getValue().getKey(),
+    // activeWord.getValue().getKey(), true));
+    // }
+    // this.getChildren().add(playerGraphics(c.getKey(), c.getValue()));
+    // }
 
     /*
      * Method to get the chosen graphic representation for the words
      */
     private StackPane wordGraphics(final String word, final double x, final double y, final boolean selected) {
+
         final StackPane panel = new StackPane();
         final Text text = new Text(word);
         final ImageView image = new ImageView(this.cloud);
         // impostazioni testo
-        text.setFont(new Font(FONT_NAME, FONT_SIZE));
+        text.setFont(new Font(FONT_NAME, fontSize));
         text.setFill(selected ? Color.AQUAMARINE : Color.WHITESMOKE);
         text.setStroke(Color.BLACK);
         // impostazioni immagini
-        image.setPreserveRatio(true); /*
-                                       * Causa bug grafico (A parità di velocità parole più grandi sono rese non
-                                       * visibili prima)
-                                       */
-        image.setFitWidth(text.getBoundsInLocal().getWidth() + 2 * FONT_SIZE);
+        image.setPreserveRatio(true);
+        /*
+         * Causa bug grafico (A parità di velocità parole più grandi sono rese non
+         * visibili prima)
+         */
+        image.setFitWidth(text.getBoundsInLocal().getWidth() + 2 * fontSize);
         // impostazioni pannello
         panel.setAlignment(Pos.CENTER);
         panel.setLayoutX(x);
@@ -110,7 +126,13 @@ public class GameBoard extends Pane {
     }
 
     private Circle playerGraphics(final double x, final double y) {
-        return new Circle(x, y, this.getHeight() * 0.1);
+        Circle circle = new Circle();
+        circle.setRadius(playerSize / 2);
+        circle.setCenterX(x);
+        circle.setCenterY(y + playerSize/2);
+        System.out.println(circle);
+
+        return circle;
 
     }
 
