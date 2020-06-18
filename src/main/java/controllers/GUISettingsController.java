@@ -26,7 +26,7 @@ public class GUISettingsController implements Initializable {
     private static final double MEDIUM = 0.6;
     private static final double SMALL = 0.4;
 
-    private ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "80%", "60%", "40%");
+    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "80%", "60%", "40%");
     private boolean musicSettings;
     private boolean soundSettings;
 
@@ -93,7 +93,7 @@ public class GUISettingsController implements Initializable {
     @FXML
     public final void screenSizeSelection() {
         String screenSizeChoice;
-        Stage stage = Main.getPrimaryStage();
+        final Stage stage = Main.getPrimaryStage();
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
             case "FULL SCREEN": 

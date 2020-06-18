@@ -11,12 +11,13 @@ public class SoundManagerImpl implements SoundManager {
      * @param soundLocation
      *      Location of the source audio file
      */
+    @Override
     public void playSound(final String soundLocation) {
         try {
-            File soundPath = new File(soundLocation);
+            final File soundPath = new File(soundLocation);
             if (soundPath.exists()) {
-                AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
-                Clip clip = AudioSystem.getClip();
+                final AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
+                final Clip clip = AudioSystem.getClip();
                 clip.open(audioInput);
                 clip.start();
             } else {
@@ -32,12 +33,13 @@ public class SoundManagerImpl implements SoundManager {
      * @param soundLocation
      *      Location of the source audio file
      */
+    @Override
     public void playLoopedMusic(final String soundLocation) {
         try {
-            File soundPath = new File(soundLocation);
+            final File soundPath = new File(soundLocation);
             if (soundPath.exists()) {
-                AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
-                Clip clip = AudioSystem.getClip();
+                final AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
+                final Clip clip = AudioSystem.getClip();
                 clip.open(audioInput);
                 clip.start();
                 clip.loop(Clip.LOOP_CONTINUOUSLY);

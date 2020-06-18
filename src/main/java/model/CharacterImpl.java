@@ -7,6 +7,8 @@ import javafx.util.Pair;
 import word.Word;
 
 public class CharacterImpl implements Character {
+    @SuppressWarnings("unused")
+    private static final long serialVersionUID = 1L;
     private Pair<Double, Double> location;
     private boolean aiming;
 
@@ -25,6 +27,7 @@ public class CharacterImpl implements Character {
      * @return location
      *      Location of the character at this moment
      */
+    @Override
     public final Pair<Double, Double> getLocation() {
         return this.location;
     }
@@ -34,6 +37,7 @@ public class CharacterImpl implements Character {
      * @param newPos
      *      New position of the character
      */
+    @Override
     public final void setLocation(final Pair<Double, Double> newPos) {
         this.location = newPos;
     }
@@ -43,6 +47,7 @@ public class CharacterImpl implements Character {
      * @return aiming
      *      Returns the aiming state
      */
+    @Override
     public final boolean isAiming() {
         return this.aiming;
     }
@@ -52,6 +57,7 @@ public class CharacterImpl implements Character {
      * @param aiming
      *      Setter for the aiming state
      */
+    @Override
     public final void changeAiming(final boolean aiming) {
         this.aiming = aiming;
     }
@@ -64,6 +70,7 @@ public class CharacterImpl implements Character {
      * @param world
      *      Set of words present on the screen at the time
      */
+    @Override
     public final void hit(final char letter, final World world) {
         if (this.isAiming()) {
             if (this.isCorrect(letter, world.currentActiveWord())) {
@@ -73,8 +80,8 @@ public class CharacterImpl implements Character {
             }
         } else {
             if (this.checkPresence(letter, world.getWordSet())) {
-                Optional<Word> correctWord = getCorrectWord(letter, world.getWordSet());
-                this.setLocation(correctWord.get().getPosition());
+                final Optional<Word> correctWord = getCorrectWord(letter, world.getWordSet());
+                this.setLocation(new Pair<Double, Double>(correctWord.get().getPosition().getKey(), this.getLocation().getValue()));
                 correctWord.get().setActive(true);
                 this.changeAiming(true);
                 this.hit(letter, world);

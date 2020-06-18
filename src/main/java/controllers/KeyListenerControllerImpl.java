@@ -15,15 +15,17 @@ public class KeyListenerControllerImpl implements KeyListenerController {
      *      Where to activate the keyListener
      *
      */
+    @Override
     public final void initialize(final World world, final Scene scene) {
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
+            @Override
             public void handle(final KeyEvent event) { 
-                switch (event.getCode()) {
-                    case ESCAPE:
+                switch (event.getText()) {
+                    case "ESCAPE":
                         System.out.println("Mostra menu");
                         world.getGameState().setPause(true);
                         break;
-                    case SPACE:
+                    case "SPACE":
                         System.out.println("Cambio parola");
                         world.changeActive();
                         break;
