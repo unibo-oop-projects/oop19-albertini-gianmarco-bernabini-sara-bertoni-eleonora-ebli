@@ -57,10 +57,11 @@ public class GUIGameOver1Controller implements Initializable {
 
     private World world;
 
-    private final GameState gs = new GameStateImpl(world.getWordSet(), world.getUnicorn());
+    private final GameState gs;
 
     public GUIGameOver1Controller(final World world) {
         this.world = world;
+        gs = new GameStateImpl(world.getWordSet(), world.getUnicorn());
     }
 
     // private String nickname = "player#";
