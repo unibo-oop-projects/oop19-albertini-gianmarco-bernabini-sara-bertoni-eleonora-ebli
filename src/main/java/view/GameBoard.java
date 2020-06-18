@@ -40,15 +40,17 @@ public class GameBoard extends Pane {
     private final double playerSize;
 
     private final Image cloud;
-    private final Image imageUnicorn;
+    private final ImageView unicorn;
 
     public GameBoard(final double width, final double height) {
 
         this.resize(width, height);
-        this.cloud = new Image(URL_IMAGE);
-        this.imageUnicorn = new Image(URL_PLAYER);
         this.fontSize = this.getWidth() * FONT_PERCENTAGE;
         this.playerSize = this.getHeight() * PERCENTAGE;
+        this.cloud = new Image(URL_IMAGE);
+        this.unicorn = new ImageView(new Image(URL_PLAYER));
+        this.unicorn.setPreserveRatio(true);
+        this.unicorn.setFitHeight(playerSize);
         this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK))); // debug
         this.setBackground(createBackground());
 
@@ -120,13 +122,11 @@ public class GameBoard extends Pane {
     }
 
     private ImageView playerGraphics(final double x, final double y) {
-        ImageView prova = new ImageView(imageUnicorn);
-        prova.setPreserveRatio(true);
-        prova.setFitHeight(playerSize);
-        prova.setLayoutX(x);
-        prova.setLayoutY(y);
 
-        return prova;
+        this.unicorn.setLayoutX(x);
+        this.unicorn.setLayoutY(y);
+
+        return this.unicorn;
     }
 
     private Background createBackground() {
