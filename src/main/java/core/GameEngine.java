@@ -25,7 +25,6 @@ public class GameEngine {
     private AnimationTimer animTimerRender;
     private Thread timerThread;
     private Thread scoreThread;
-    private SoundManager sound;
     private SoundManager music;
 
     public GameEngine() {
@@ -65,9 +64,6 @@ public class GameEngine {
         // if (guiSettings.isMusicSettings()) {
         // music.playLoopedMusic("src/main/resources/music/provaAudio.wav");
         // }
-        // if (guiSettings.isSoundSettings()) {
-        // sound.playSound(null);
-        // }
 
         animTimerRender = new AnimationTimer() {
             @Override
@@ -99,16 +95,18 @@ public class GameEngine {
                     }
 
                 }
-//                if (world.getGameState().isPauseState()) {
-//                    animTimerRender.stop();
-//
-//                    try {
-//                        SceneManager.loadScene("pause2");
-//                    } catch (IOException e) {
-//                        e.printStackTrace();
-//                    }
-//
-//                }
+                if (world.getGameState().isPauseState()) {
+                    animTimerRender.stop();
+                    timerThread.interrupt();
+                    scoreThread.interrupt();
+
+                    try {
+                        SceneManager.loadScene("pause2");
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
+                }
 
                 // if (world.getGameState().isWake()) {
                 // animTimerRender.start();
@@ -133,7 +131,7 @@ public class GameEngine {
         timer.setText(world.getTimer().toString());
         gameBoard.refresh(this.mappingSet(), world.getUnicorn().getLocation(), RANGE, 100.0);
     }
-
+    
     /**
      * 
      * @return a map containing : in the key the position of the word Pair<double, double> ,
