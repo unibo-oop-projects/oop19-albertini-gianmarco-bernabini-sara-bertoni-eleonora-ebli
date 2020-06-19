@@ -22,11 +22,11 @@ import javafx.stage.Stage;
  */
 public class GUISettingsController implements Initializable {
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double BIG = 0.8;
-    private static final double MEDIUM = 0.6;
-    private static final double SMALL = 0.4;
+    private static final double BIG = 0.90;
+    private static final double MEDIUM = 0.75;
+    private static final double SMALL = 0.60;
 
-    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "80%", "60%", "40%");
+    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "90%", "75%", "60%");
     private boolean musicSettings;
     private boolean soundSettings;
 
@@ -49,7 +49,7 @@ public class GUISettingsController implements Initializable {
     public final void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
 
-        screenSizeBox.setValue("80%");
+        screenSizeBox.setValue("90%");
         screenSizeBox.setItems(screenSizeList);
     }
 
@@ -99,19 +99,23 @@ public class GUISettingsController implements Initializable {
             case "FULL SCREEN": 
                 stage.setFullScreen(true);
                 break;
-            case "80%": 
-                stage.setMinWidth(SCREEN_SIZE.getWidth() * BIG);
-                stage.setMinHeight(SCREEN_SIZE.getHeight() * BIG);
+            case "90%":
+                stage.setFullScreen(false);
+                stage.setWidth(SCREEN_SIZE.getWidth() * BIG);
+                stage.setHeight(SCREEN_SIZE.getHeight() * BIG);
                 break;
-            case "60%": 
-                stage.setMinWidth(SCREEN_SIZE.getWidth() * MEDIUM);
-                stage.setMinHeight(SCREEN_SIZE.getHeight() * MEDIUM);
+            case "75%":
+                stage.setFullScreen(false);
+                stage.setWidth(SCREEN_SIZE.getWidth() * MEDIUM);
+                stage.setHeight(SCREEN_SIZE.getHeight() * MEDIUM);
                 break;
-            case "40%": 
-                stage.setMinWidth(SCREEN_SIZE.getWidth() * SMALL);
-                stage.setMinHeight(SCREEN_SIZE.getHeight() * SMALL);
+            case "60%":
+                stage.setFullScreen(false);
+                stage.setWidth(SCREEN_SIZE.getWidth() * SMALL);
+                stage.setHeight(SCREEN_SIZE.getHeight() * SMALL);
                 break;
             default:
+                System.out.println("Error, screenSizeSettings not detected.");
                 break;
         }
     }

@@ -20,12 +20,12 @@ public class KeyListenerControllerImpl implements KeyListenerController {
         scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
             public void handle(final KeyEvent event) { 
-                switch (event.getText()) {
-                    case "ESCAPE":
+                switch (event.getCode()) {
+                    case ESCAPE:
                         System.out.println("Mostra menu");
                         world.getGameState().setPause(true);
                         break;
-                    case "SPACE":
+                    case BACK_SPACE:
                         System.out.println("Cambio parola");
                         world.changeActive();
                         break;
