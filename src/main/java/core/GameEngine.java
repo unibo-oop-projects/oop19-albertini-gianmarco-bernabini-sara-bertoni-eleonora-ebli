@@ -4,9 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import controllers.GUIGameOver1Controller;
-import controllers.GUIPause1Controller;
-import controllers.GUISettingsController;
 import controllers.SceneManager;
 import javafx.animation.AnimationTimer;
 import javafx.scene.control.Label;
