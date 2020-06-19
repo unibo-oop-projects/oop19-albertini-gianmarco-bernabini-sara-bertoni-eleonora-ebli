@@ -1,5 +1,7 @@
 package view;
 
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 import javafx.geometry.Insets;
@@ -18,6 +20,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.util.Pair;
 import word.Word;
 import model.Character;
 
@@ -36,7 +39,7 @@ public class GameBoard extends Pane {
     private static final double FONT_PERCENTAGE = 0.025;
     private static final double PERCENTAGE = 0.2;
 
-    private final double fontSize; 
+    private final double fontSize;
     private final double playerSize;
 
     private final Image cloud;
@@ -64,38 +67,38 @@ public class GameBoard extends Pane {
      * 
      */
     /* TODO va bene accettare direttamente le words? */
-    public void refresh(final Set<Word> words, final Character c, final double worldX, final double worldY) {
-        // Se non è possibile passare nel costruttore
+    // public void refresh(final Set<Word> words, final Character c, final double
+    // worldX, final double worldY) {
+    // // Se non è possibile passare nel costruttore
+    // final double yScale = (this.getHeight() - this.playerSize) / worldY;
+    // final double xScale = (this.getWidth() * 0.9) / worldX;
+    //
+    // this.getChildren().clear();
+    // for (final Word w : words) {
+    // this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey() *
+    // xScale,
+    // w.getPosition().getValue() * yScale, w.isActive()));
+    //
+    // }
+    //
+    // this.getChildren().add(playerGraphics(c.getLocation().getKey() * xScale,
+    // c.getLocation().getValue() * yScale));
+    // }
+    
+    public void refresh(final Map<Pair<Double, Double>, Pair<String, Boolean>> words, final Pair<Double, Double> character,
+            final double worldX, final double worldY) {
+        // se non è possibile passare nel costruttore
         final double yScale = (this.getHeight() - this.playerSize) / worldY;
         final double xScale = (this.getWidth() * 0.9) / worldX;
 
         this.getChildren().clear();
-        for (final Word w : words) {
-            this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey() * xScale,
-                    w.getPosition().getValue() * yScale, w.isActive()));
+        for (final Entry<Pair<Double, Double>, Pair<String, Boolean>> w : words.entrySet()) {
 
+            this.getChildren().add(wordGraphics(w.getValue().getKey(), w.getKey().getKey() * xScale,
+                    w.getKey().getValue() * yScale, w.getValue().getValue()));
         }
-
-        this.getChildren().add(playerGraphics(c.getLocation().getKey() * xScale, c.getLocation().getValue() * yScale));
+        this.getChildren().add(playerGraphics(character.getKey() * xScale, character.getValue() * yScale));
     }
-
-    // public void refresh1(final Set<Pair<String, Pair<Integer, Integer>>>
-    // nonActiveWords,
-    // final Optional<Pair<String, Pair<Integer, Integer>>> active, final
-    // Pair<Integer, Integer> c) {
-    // this.getChildren().clear();
-    // for (Pair<String, Pair<Integer, Integer>> w : nonActiveWords) {
-    // this.getChildren().add(wordGraphics(w.getKey(), w.getValue().getKey(),
-    // w.getValue().getKey(), false));
-    // }
-    // if (active.isPresent()) {
-    // final Pair<String, Pair<Integer, Integer>> activeWord = active.get();
-    // this.getChildren()
-    // .add(wordGraphics(activeWord.getKey(), activeWord.getValue().getKey(),
-    // activeWord.getValue().getKey(), true));
-    // }
-    // this.getChildren().add(playerGraphics(c.getKey(), c.getValue()));
-    // }
 
     /*
      * Method to get the chosen graphic representation for the words
