@@ -5,6 +5,9 @@ import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
+import model.components.GameTimerImpl;
+import model.components.Score;
+import model.components.ScoreImpl;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
 import model.generator.StringManager;
@@ -230,8 +233,7 @@ public class WorldImpl implements World {
      */
     @Override
     public void update() {
-        if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
-                        // nuovo set, disabilito il personaggio.
+        if (isOver()) { 
             unicorn.changeAiming(false);
             getTimer().setWordSetPause(true);
             getScore().setWordSetPause(true);

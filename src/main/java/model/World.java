@@ -2,6 +2,9 @@ package model;
 
 import java.util.Optional;
 import java.util.Set;
+
+import model.components.GameTimerImpl;
+import model.components.Score;
 import word.Word;
 
 public interface World {
