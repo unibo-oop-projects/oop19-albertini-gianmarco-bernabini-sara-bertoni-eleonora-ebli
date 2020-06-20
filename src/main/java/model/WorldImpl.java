@@ -18,15 +18,17 @@ public class WorldImpl implements World {
     private static final double RANGE = 26.0;
     private static final double POS = RANGE / 2;
 
-    private final Set<Word> wordSet = new HashSet<>();
-    private Character unicorn;
+    private Set<Word> wordSet = new HashSet<>();
+    private final Character unicorn;
     private GameState gameState;
-    private Difficulty diff;
-    private WordGenerator wordGenerator;
-    private Score score;
-    private GameTimerImpl timer;
-    private SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/provaAudio.wav");
-    private SoundManager wrongHitSound = new SoundManagerImpl("src/main/resources/music/provaAudio.wav");
+    private final Difficulty diff;
+    private final WordGenerator wordGenerator;
+    private final Score score;
+    private final GameTimerImpl timer;
+    private final SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
+    private final SoundManager wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
+    private final SoundManager correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
+
 
     public WorldImpl() {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
@@ -46,7 +48,14 @@ public class WorldImpl implements World {
      */
     @Override
     public Set<Word> getWordSet() {
-        return wordSet;
+        return this.wordSet;
+    }
+   /** 
+    * 
+    */
+   @Override 
+    public void setWordSet(final Set<Word> set) {
+        this.wordSet = set;
     }
 
     /**
@@ -65,7 +74,7 @@ public class WorldImpl implements World {
      */
     @Override
     public GameTimerImpl getTimer() {
-        return timer;
+        return this.timer;
     }
 
     /**
@@ -74,7 +83,7 @@ public class WorldImpl implements World {
      */
     @Override
     public Score getScore() {
-        return score;
+        return this.score;
     }
 
     /**
@@ -85,7 +94,6 @@ public class WorldImpl implements World {
     public Optional<Word> currentActiveWord() {
         for (var i : this.wordSet) {
             if (i.isActive()) {
-                //activeWord = i;
                 return Optional.of(i);
             }
         }
@@ -94,7 +102,7 @@ public class WorldImpl implements World {
 
     /**
      * 
-     * @return music 
+     * @return background music 
      */
     @Override
     public SoundManager getBackgroundMusic() {
@@ -103,20 +111,27 @@ public class WorldImpl implements World {
 
     /**
      * 
-     * @return sound
+     * @return a sound when you hit a wrong letter.
      */
     @Override
     public SoundManager getWrongHitSound() {
         return this.wrongHitSound;
     }
 
+    /**
+     * 
+     * @return a sound when you finish to write a full word
+     */
+    @Override
+    public SoundManager getCorrectHitSound() {
+        return this.correctWordHitSound;
+    }
 
     /**
      * with the spawnWords method add all the words generated for this set in the
      * setWord.
      */
     public void addWords() {
-        // dimensioni
         wordGenerator.spawnWords(0, RANGE, 0);
     }
 
@@ -126,7 +141,7 @@ public class WorldImpl implements World {
      */
     @Override
     public GameState getGameState() {
-        return gameState;
+        return this.gameState;
     }
 
     /**
@@ -145,7 +160,7 @@ public class WorldImpl implements World {
      */
     @Override
     public Character getUnicorn() {
-        return unicorn;
+        return this.unicorn;
     }
 
     /**
@@ -183,6 +198,7 @@ public class WorldImpl implements World {
             activeWord.setTyped(activeWord.getTyped() + 1);
 
             if (activeWord.getLength() == activeWord.getTyped()) {
+                correctWordHitSound.play();
                 globalScore.incCombo();
                 globalScore.setPoints(activeWord.getTyped());
                 wordSet.remove(activeWord);

@@ -3,18 +3,17 @@ package model;
 import java.util.Optional;
 import java.util.Set;
 
-import javafx.scene.control.Label;
-import view.GameBoard;
 import word.Word;
 
 public interface World {
 
     boolean isOver();
     Set<Word> getWordSet();
+    void setWordSet(Set<Word> set);
     Optional<Word> currentActiveWord();
     SoundManager getBackgroundMusic();
-    
     SoundManager getWrongHitSound();
+    SoundManager getCorrectHitSound();
     void addWords();
     GameTimerImpl getTimer();
     Score getScore();
@@ -25,5 +24,6 @@ public interface World {
     void damageActiveWord();
     void resetSet();
     void update();
+    
 
 }
