@@ -2,8 +2,7 @@ package view;
 
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
-
+import java.util.stream.Collectors;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.image.Image;
@@ -21,9 +20,6 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Pair;
-import word.Word;
-import model.Character;
-
 /**
  * 
  * This class represent the in-game view.
@@ -54,48 +50,34 @@ public class GameBoard extends Pane {
         this.unicorn = new ImageView(new Image(URL_PLAYER));
         this.unicorn.setPreserveRatio(true);
         this.unicorn.setFitHeight(playerSize);
-        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK))); // debug
+        this.setBorder(new Border(new BorderStroke(Color.LIGHTPINK, BorderStrokeStyle.DOTTED, null, BorderStroke.THICK)));
         this.setBackground(createBackground());
 
     }
 
     /**
-     * Method to refresh the in game entities.
      * 
      * @param words
-     *                  the entities to refresh
-     * 
+     * @param character
+     *                      the entities to refresh
+     * @param worldX
+     *                      the number of x coordinates to scale from
+     * @param worldY
+     *                      the number of y coordinates to scale from
      */
-    /* TODO va bene accettare direttamente le words? */
-    // public void refresh(final Set<Word> words, final Character c, final double
-    // worldX, final double worldY) {
-    // // Se non è possibile passare nel costruttore
-    // final double yScale = (this.getHeight() - this.playerSize) / worldY;
-    // final double xScale = (this.getWidth() * 0.9) / worldX;
-    //
-    // this.getChildren().clear();
-    // for (final Word w : words) {
-    // this.getChildren().add(wordGraphics(w.getWord(), w.getPosition().getKey() *
-    // xScale,
-    // w.getPosition().getValue() * yScale, w.isActive()));
-    //
-    // }
-    //
-    // this.getChildren().add(playerGraphics(c.getLocation().getKey() * xScale,
-    // c.getLocation().getValue() * yScale));
-    // }
-    
     public void refresh(final Map<Pair<Double, Double>, Pair<String, Boolean>> words, final Pair<Double, Double> character,
             final double worldX, final double worldY) {
-        // se non è possibile passare nel costruttore
+
         final double yScale = (this.getHeight() - this.playerSize) / worldY;
         final double xScale = (this.getWidth() * 0.9) / worldX;
 
         this.getChildren().clear();
-        for (final Entry<Pair<Double, Double>, Pair<String, Boolean>> w : words.entrySet()) {
-
-            this.getChildren().add(wordGraphics(w.getValue().getKey(), w.getKey().getKey() * xScale,
-                    w.getKey().getValue() * yScale, w.getValue().getValue()));
+        //I need to sort the set in order to solve graphical bug
+        for (final Entry<Pair<Double, Double>, Pair<String, Boolean>> w : words.entrySet().stream()
+                .sorted((e1, e2) -> Double.compare(e1.getKey().getKey(), e2.getKey().getKey())).collect(Collectors.toList())) {
+            final Pair<Double, Double> position = w.getKey();
+            this.getChildren().add(wordGraphics(w.getValue().getKey(), position.getKey() * xScale, position.getValue() * yScale,
+                    w.getValue().getValue()));
         }
         this.getChildren().add(playerGraphics(character.getKey() * xScale, character.getValue() * yScale));
     }
@@ -108,14 +90,14 @@ public class GameBoard extends Pane {
         final StackPane panel = new StackPane();
         final Text text = new Text(word);
         final ImageView image = new ImageView(this.cloud);
-        // impostazioni testo
+        //text settings
         text.setFont(new Font(FONT_NAME, fontSize));
-        text.setFill(selected ? Color.AQUAMARINE : Color.WHITESMOKE);
+        text.setFill(selected ? Color.MEDIUMVIOLETRED : Color.WHITESMOKE);
         text.setStroke(Color.BLACK);
-        // impostazioni immagini
+        //image settings
         image.setPreserveRatio(true);
         image.setFitWidth(text.getBoundsInLocal().getWidth() + 2 * fontSize);
-        // impostazioni pannello
+        //panel settings
         panel.setAlignment(Pos.CENTER);
         panel.setLayoutX(x);
         panel.setLayoutY(y);
@@ -123,7 +105,9 @@ public class GameBoard extends Pane {
 
         return panel;
     }
-
+    /*
+     * Method to get the chosen graphics for the player
+     */
     private ImageView playerGraphics(final double x, final double y) {
 
         this.unicorn.setLayoutX(x);
@@ -133,12 +117,6 @@ public class GameBoard extends Pane {
     }
 
     private Background createBackground() {
-        // NO PERCHE' NON RESIZA CORRETTAMENTE
-        // return new Background(new BackgroundImage(new Image(URL_BACKGROUND),
-        // BackgroundRepeat.NO_REPEAT,
-        // BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
-        // new BackgroundSize(BackgroundSize.AUTO,BackgroundSize.AUTO, false,
-        // false,false , false)));
 
         BackgroundFill backgroundFill = new BackgroundFill(new ImagePattern(new Image(URL_BACKGROUND)), CornerRadii.EMPTY,
                 Insets.EMPTY);
