@@ -50,6 +50,7 @@ public final class Main extends Application {
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
         SceneManager.loadScene("menu");
+        stage.show();
 
 //        gm = new TimerProva();
 //        p1 = new PlayerImpl("p1", gm, 10);
