@@ -14,13 +14,11 @@ import model.generator.WordGeneratorImpl;
 import word.Word;
 
 public class WorldImpl implements World {
-    
 
     private static final double RANGE = 26.0;
     private static final double POS = RANGE / 2;
 
     private final Set<Word> wordSet = new HashSet<>();
-   // private Word activeWord1;
     private Character unicorn;
     private GameState gameState;
     private Difficulty diff;
@@ -44,16 +42,19 @@ public class WorldImpl implements World {
 
     /**
      * 
-     * @return wordSet the set that contain all the words of this set
+     * @return wordSet: the set that contain all the words of this set
      */
+    @Override
     public Set<Word> getWordSet() {
         return wordSet;
     }
 
     /**
      * 
-     * @return if the wordSet is empty.
+     * @return  true :if the wordSet is empty.
+     *          false: otherwise.
      */
+    @Override
     public boolean isOver() {
         return wordSet.isEmpty();
     }
@@ -62,23 +63,25 @@ public class WorldImpl implements World {
      * 
      * @return the current time
      */
+    @Override
     public GameTimerImpl getTimer() {
         return timer;
     }
 
     /**
      * 
-     * @return th current score
+     * @return the current score
      */
-
+    @Override
     public Score getScore() {
         return score;
     }
 
     /**
      *
-     * @return activeWord the unique word active in this moment
+     * @return activeWord (optional) the unique word active in this moment.
      */
+    @Override
     public Optional<Word> currentActiveWord() {
         for (var i : this.wordSet) {
             if (i.isActive()) {
@@ -88,36 +91,39 @@ public class WorldImpl implements World {
         }
         return Optional.empty();
     }
-    
-   
+
     /**
      * 
-     * @return
+     * @return music 
      */
+    @Override
     public SoundManager getMusic() {
         return music;
     }
-    
+
     /**
      * 
      * @param music
      */
+    @Override
     public void setMusic(final SoundManager music) {
         this.music = music;
     }
-    
-    
+
     /**
      * 
-     * @return
+     * @return sound
      */
+    @Override
     public SoundManager getSound() {
         return sound;
     }
+
     /**
      * 
      * @param sound
      */
+    @Override
     public void setSound(final SoundManager sound) {
         this.sound = sound;
     }
@@ -135,6 +141,7 @@ public class WorldImpl implements World {
      * 
      * @return gameState
      */
+    @Override
     public GameState getGameState() {
         return gameState;
     }
@@ -144,6 +151,7 @@ public class WorldImpl implements World {
      * @param gameState
      *
      */
+    @Override
     public void setGameState(final GameState gameState) {
         this.gameState = gameState;
     }
@@ -152,6 +160,7 @@ public class WorldImpl implements World {
      * 
      * @return unicorn
      */
+    @Override
     public Character getUnicorn() {
         return unicorn;
     }
@@ -166,13 +175,6 @@ public class WorldImpl implements World {
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
         Word activeWord = currentActiveWord().get();
-//        if (activeWord.getLength() == activeWord.getTyped()) {
-//            globalScore.incCombo();
-//            globalScore.setPoints(activeWord.getTyped());
-//            wordSet.remove(activeWord);
-//        }
-
- //se spazia quando non c'è non fa nulla, lavora solo se optional non è vuoto
         if (activeWord.getLength() > activeWord.getTyped()) {
             globalScore.resetCombo();
             activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
@@ -192,9 +194,7 @@ public class WorldImpl implements World {
      */
     @Override
     public void damageActiveWord() {
-        //System.out.println(this.currentActiveWord().get().getFirstLetter()+" AAA ");
         final ScoreImpl globalScore = ScoreImpl.getScore();
- //lavora solo se optional non è vuoto
         final Word activeWord = currentActiveWord().get();
         if (activeWord.isActive()) {
             activeWord.setTyped(activeWord.getTyped() + 1);
@@ -223,8 +223,13 @@ public class WorldImpl implements World {
     }
 
     /**
-      *
+      *this method make and update of: 
+      *     unicorn's position
+      *     set score and timer in a break pause
+      *     increase the difficulty
+      *     spawn a new set of words.
      */
+    @Override
     public void update() {
         if (isOver()) { // se ho finito questo set vado in break, incremento la difficoltà, spawno il
                         // nuovo set, disabilito il personaggio.
@@ -234,7 +239,6 @@ public class WorldImpl implements World {
             diff.increase();
             wordGenerator.spawnWords(0.0, RANGE, 0.0);
         } else {
-
             for (var i : this.wordSet) {
                 i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
