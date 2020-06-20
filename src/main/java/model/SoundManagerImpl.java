@@ -1,53 +1,52 @@
 package model;
 
 import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class SoundManagerImpl implements SoundManager {
-    /**
-     * 
-     * @param soundLocation
-     *      Location of the source audio file
-     */
-    @Override
-    public void playSound(final String soundLocation) {
+    private Clip clip;
+
+    public SoundManagerImpl(final String fileName) {
         try {
-            final File soundPath = new File(soundLocation);
-            if (soundPath.exists()) {
-                final AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
-                final Clip clip = AudioSystem.getClip();
-                clip.open(audioInput);
-                clip.start();
+            final File file = new File(fileName);
+            if (file.exists()) {
+                final AudioInputStream sound = AudioSystem.getAudioInputStream(file);
+                clip = AudioSystem.getClip();
+                clip.open(sound);
             } else {
-                System.out.println("Could not find sound file: " + soundLocation);
+                throw new IllegalArgumentException("Sound: file not found: " + fileName);
             }
-        } catch (Exception ex) {
-            ex.printStackTrace();
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+            System.out.println("Sound: Malformed URL: " + e);
+        } catch (UnsupportedAudioFileException e) {
+            e.printStackTrace();
+            System.out.println("Sound: Unsupported Audio File: " + e);
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Sound: Input/Output Error: " + e);
+        } catch (LineUnavailableException e) {
+            e.printStackTrace();
+            System.out.println("Sound: Line Unavailable Exception Error: " + e);
         }
     }
 
-    /**
-     * 
-     * @param soundLocation
-     *      Location of the source audio file
-     */
-    @Override
-    public void playLoopedMusic(final String soundLocation) {
-        try {
-            final File soundPath = new File(soundLocation);
-            if (soundPath.exists()) {
-                final AudioInputStream audioInput = AudioSystem.getAudioInputStream(soundPath);
-                final Clip clip = AudioSystem.getClip();
-                clip.open(audioInput);
-                clip.start();
-                clip.loop(Clip.LOOP_CONTINUOUSLY);
-            } else {
-                System.out.println("Could not find sound file: " + soundLocation);
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
+    public final void play() {
+        clip.setFramePosition(0);
+        clip.start();
+    }
+
+    public final void loop() {
+        clip.loop(Clip.LOOP_CONTINUOUSLY);
+    }
+
+    public final void stop() {
+        clip.stop();
     }
 }

@@ -8,7 +8,8 @@ import word.Word;
 
 public class CharacterImpl implements Character {
     @SuppressWarnings("unused")
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = -6056792446390736641L;
+
     private Pair<Double, Double> location;
     private boolean aiming;
 
@@ -76,6 +77,7 @@ public class CharacterImpl implements Character {
             if (this.isCorrect(letter, world.currentActiveWord())) {
                 world.damageActiveWord();
             } else {
+                world.getWrongHitSound().play();
                 this.wrongInput();
             }
         } else {
@@ -86,6 +88,7 @@ public class CharacterImpl implements Character {
                 this.changeAiming(true);
                 this.hit(letter, world);
             } else {
+                world.getWrongHitSound().play();
                 this.wrongInput();
             }
         }
@@ -110,7 +113,6 @@ public class CharacterImpl implements Character {
                 .filter(l -> l.getFirstLetter() == letter)
                 .sorted(Comparator.comparingDouble(Word::wordGetY))
                 // .reversed()
-                // .sorted((w1,w2) -> w1.wordGetY() - w2.wordGetY())
                 .findFirst();
     }
 

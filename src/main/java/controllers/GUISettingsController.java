@@ -22,11 +22,16 @@ import javafx.stage.Stage;
  */
 public class GUISettingsController implements Initializable {
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double FULL_SCREEN = 1.0;
     private static final double BIG = 0.90;
     private static final double MEDIUM = 0.75;
     private static final double SMALL = 0.60;
+    private static final String FULL_SCREEN_CHOICE = "FULL SCREEN";
+    private static final String DIM90_CHOICE = "90%";
+    private static final String DIM75_CHOICE = "75%";
+    private static final String DIM60_CHOICE = "60%";
 
-    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList("FULL SCREEN", "90%", "75%", "60%");
+    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList(FULL_SCREEN_CHOICE, DIM90_CHOICE, DIM75_CHOICE, DIM60_CHOICE);
     private boolean musicSettings;
     private boolean soundSettings;
 
@@ -49,17 +54,29 @@ public class GUISettingsController implements Initializable {
     public final void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
 
-        screenSizeBox.setValue("90%");
+        screenSizeBox.setValue(DIM90_CHOICE);
         screenSizeBox.setItems(screenSizeList);
     }
 
     /**
      * 
      * @return secreenSizeBox.value
-     *      Screen size set at the moment
+     *      Screen size set at the moment in double
      */
-    public final String getScreenSizeDimensions() {
-        return screenSizeBox.getValue();
+    public final Double getScreenSizeDimensions() {
+        switch (screenSizeBox.getValue()) {
+        case FULL_SCREEN_CHOICE: 
+            return FULL_SCREEN;
+        case DIM90_CHOICE:
+            return BIG;
+        case DIM75_CHOICE:
+            return MEDIUM;
+        case DIM60_CHOICE:
+            return SMALL;
+        default:
+            System.out.println("Error, screenSizeSettings not detected.");
+            return 0.0;
+        }
     }
 
     /**
@@ -96,20 +113,20 @@ public class GUISettingsController implements Initializable {
         final Stage stage = Main.getPrimaryStage();
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
-            case "FULL SCREEN": 
+            case FULL_SCREEN_CHOICE: 
                 stage.setFullScreen(true);
                 break;
-            case "90%":
+            case DIM90_CHOICE:
                 stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * BIG);
                 stage.setHeight(SCREEN_SIZE.getHeight() * BIG);
                 break;
-            case "75%":
+            case DIM75_CHOICE:
                 stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * MEDIUM);
                 stage.setHeight(SCREEN_SIZE.getHeight() * MEDIUM);
                 break;
-            case "60%":
+            case DIM60_CHOICE:
                 stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * SMALL);
                 stage.setHeight(SCREEN_SIZE.getHeight() * SMALL);

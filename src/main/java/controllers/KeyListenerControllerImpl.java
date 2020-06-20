@@ -32,7 +32,6 @@ public class KeyListenerControllerImpl implements KeyListenerController {
                     default: 
                         System.out.println("Lettera " + event.getText() + " riconosciuta.");
                         world.getUnicorn().hit(event.getText().charAt(0), world);
-                        //world.getSoundManager().playSound("soundpath");
                         break;
                 }
             }
