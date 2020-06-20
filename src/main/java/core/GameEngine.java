@@ -60,12 +60,8 @@ public class GameEngine {
         timerThread.start();
         scoreThread = new Thread(world.getScore());
         scoreThread.start();
-
-        // // CONTROLLA E ATTIVA MUSICA/SUONO
-        // if (guiSettings.isMusicSettings()) {
-        // music.playLoopedMusic("src/main/resources/music/provaAudio.wav");
-        // }
-
+        world.getBackgroundMusic().loop();
+        
         animTimerRender = new AnimationTimer() {
             @Override
             public void handle(final long now) {
@@ -81,7 +77,7 @@ public class GameEngine {
 
 
                 if (world.getGameState().isGameOver()) {
-
+                    world.getBackgroundMusic().stop();
                     animTimerRender.stop();
                     world.getGameState().gameOverState();
                     timerThread.interrupt();
@@ -96,6 +92,7 @@ public class GameEngine {
                 }
 
                 if (world.getGameState().isPauseState()) {
+                    world.getBackgroundMusic().stop();
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();

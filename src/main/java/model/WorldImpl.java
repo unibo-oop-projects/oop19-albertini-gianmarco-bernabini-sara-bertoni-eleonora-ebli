@@ -25,8 +25,8 @@ public class WorldImpl implements World {
     private WordGenerator wordGenerator;
     private Score score;
     private GameTimerImpl timer;
-    private SoundManager music;
-    private SoundManager sound;
+    private SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/provaAudio.wav");
+    private SoundManager wrongHitSound = new SoundManagerImpl("src/main/resources/music/provaAudio.wav");
 
     public WorldImpl() {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
@@ -97,17 +97,8 @@ public class WorldImpl implements World {
      * @return music 
      */
     @Override
-    public SoundManager getMusic() {
-        return music;
-    }
-
-    /**
-     * 
-     * @param music
-     */
-    @Override
-    public void setMusic(final SoundManager music) {
-        this.music = music;
+    public SoundManager getBackgroundMusic() {
+        return this.backgroundMusic;
     }
 
     /**
@@ -115,18 +106,10 @@ public class WorldImpl implements World {
      * @return sound
      */
     @Override
-    public SoundManager getSound() {
-        return sound;
+    public SoundManager getWrongHitSound() {
+        return this.wrongHitSound;
     }
 
-    /**
-     * 
-     * @param sound
-     */
-    @Override
-    public void setSound(final SoundManager sound) {
-        this.sound = sound;
-    }
 
     /**
      * with the spawnWords method add all the words generated for this set in the
