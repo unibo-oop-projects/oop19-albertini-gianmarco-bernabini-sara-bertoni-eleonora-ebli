@@ -112,8 +112,7 @@ public class CharacterImpl implements Character {
     private Optional<Word> getCorrectWord(final char letter, final Set<Word> wordSet) {
         return wordSet.stream()
                 .filter(l -> l.getFirstLetter() == letter)
-                .sorted(Comparator.comparingDouble(Word::wordGetY))
-                // .reversed()
+                .sorted(Comparator.comparingDouble(Word::wordGetY).reversed())
                 .findFirst();
     }
 
