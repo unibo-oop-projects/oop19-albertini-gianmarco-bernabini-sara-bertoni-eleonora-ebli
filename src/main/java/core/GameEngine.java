@@ -4,11 +4,16 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import application.Main;
+import controllers.GUIPause1Controller;
+import controllers.GUIPause1Controller.GameStatus;
 import controllers.SceneManager;
 import javafx.animation.AnimationTimer;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.util.Pair;
-import model.SoundManager;
 import model.World;
 import model.WorldImpl;
 import view.GameBoard;
@@ -22,7 +27,6 @@ public class GameEngine {
     private AnimationTimer animTimerRender;
     private Thread timerThread;
     private Thread scoreThread;
-    private SoundManager music;
 
     public GameEngine() {
         this.world = new WorldImpl();
@@ -66,17 +70,15 @@ public class GameEngine {
             @Override
             public void handle(final long now) {
 
-                render(score, timer, gameBoard);
-                world.update();
-
                 try {
                     Thread.sleep(SLEEP);
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                // for(var i : world.getWordSet()) {
-                // System.out.println(i.getWord());
-                // }
+
+                render(score, timer, gameBoard);
+                world.update();
+
 
                 if (world.getGameState().isGameOver()) {
 
@@ -92,27 +94,37 @@ public class GameEngine {
                     }
 
                 }
+
                 if (world.getGameState().isPauseState()) {
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();
 
+
+                    final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
+                    Parent root = null;
                     try {
-                        SceneManager.loadScene("pause2");
+                        root = loader.load();
                     } catch (IOException e) {
+                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
+                      final  Scene scene = new Scene(root);
+                       Main.getPrimaryStage().setScene(scene);
+                     final GUIPause1Controller pause =  loader.getController();
 
+                      if (pause.getGameStatus() == GameStatus.OVER) {
+                          animTimerRender.stop();
+                          world.getGameState().gameOverState();
+                          timerThread.interrupt();
+                          scoreThread.interrupt();
+
+                      } else if (pause.getGameStatus() == GameStatus.RUN) {
+                          //svegli i thread e rimetti le parole
+                          world.getGameState().setPause(false);
+                      }
                 }
 
-                // if (world.getGameState().isWake()) {
-                // animTimerRender.start();
-                // try {
-                // SceneManager.loadScene("game");
-                // } catch (IOException e) {
-                // e.printStackTrace();
-                // }
-                // }
             }
         };
         animTimerRender.start();
@@ -128,14 +140,14 @@ public class GameEngine {
         timer.setText(world.getTimer().toString());
         gameBoard.refresh(this.mappingSet(), world.getUnicorn().getLocation(), RANGE, 100.0);
     }
-    
+
     /**
      * 
      * @return a map containing : in the key the position of the word Pair<double, double> ,
      * in the value a Pair<String,Boolean> the word string and the boolean saying if the word is active or not.
      */
     private Map<Pair<Double, Double>, Pair<String, Boolean>> mappingSet() {
-        Map<Pair<Double, Double>, Pair<String, Boolean>> map = new HashMap<>();
+        final Map<Pair<Double, Double>, Pair<String, Boolean>> map = new HashMap<>();
         for (var i : world.getWordSet()) {
             map.put(i.getPosition(), new Pair<>(i.getWord(), i.isActive()));
         }
