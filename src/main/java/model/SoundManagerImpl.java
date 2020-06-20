@@ -6,11 +6,15 @@ import java.net.MalformedURLException;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 public class SoundManagerImpl implements SoundManager {
+    private static final float SOUND_EFFECT_VOLUME = (float) 100.0;
+    private static final float MUSIC_VOLUME = (float) 50.0;
     private Clip clip;
+    private final FloatControl volume = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
 
     public SoundManagerImpl(final String fileName) {
         try {
@@ -37,15 +41,29 @@ public class SoundManagerImpl implements SoundManager {
         }
     }
 
+    /**
+    * Plays the effect sound at max volume
+    */
+    @Override
     public final void play() {
         clip.setFramePosition(0);
+        volume.setValue(SOUND_EFFECT_VOLUME);
         clip.start();
     }
 
+    /**
+     * Plays the background music at low volume
+     */
+    @Override
     public final void loop() {
+        volume.setValue(MUSIC_VOLUME);
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
+    /**
+     * Stops the current clip
+     */
+    @Override
     public final void stop() {
         clip.stop();
     }
