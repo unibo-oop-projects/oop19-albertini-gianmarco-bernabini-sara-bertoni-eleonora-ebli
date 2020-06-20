@@ -30,7 +30,7 @@
       </Label>
       <ImageView fitHeight="463.0" fitWidth="435.0" layoutX="341.0" layoutY="136.0" opacity="0.65">
          <image>
-            <Image url="@../../../../../../../Downloads/sad2.png" />
+            <Image url="@../images/sad2.png" />
          </image>
       </ImageView>
       <Label fx:id="nameLbl" layoutX="428.0" layoutY="163.0" prefHeight="45.0" prefWidth="106.0" text="Name:" textFill="#d30eaf">
