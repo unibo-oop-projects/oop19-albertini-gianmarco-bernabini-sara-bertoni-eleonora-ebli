@@ -28,13 +28,9 @@
             <Font size="30.0" />
          </font>
       </Label>
-      <TextField fx:id="textText" layoutX="537.0" layoutY="175.0">
-         <tooltip>
-            <Tooltip fx:id="infoName" text="Max 10 char. Do not start with space. Press enter to save" />
-         </tooltip></TextField>
       <ImageView fitHeight="463.0" fitWidth="435.0" layoutX="341.0" layoutY="136.0" opacity="0.65">
          <image>
-            <Image url="@../../../../../../../Downloads/sad2.png" />
+            <Image url="@../images/sad2.png" />
          </image>
       </ImageView>
       <Label fx:id="nameLbl" layoutX="428.0" layoutY="163.0" prefHeight="45.0" prefWidth="106.0" text="Name:" textFill="#d30eaf">
@@ -46,8 +42,14 @@
          <children>
             <Button fx:id="reStartBtn" alignment="CENTER" onMouseClicked="#reStartBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Re-Start" />
             <Button fx:id="leaderboardBtn" mnemonicParsing="false" onMouseClicked="#leaderBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Leaderboard" />
-            <Button fx:id="menuBtn" alignment="CENTER" onMouseClicked="#menuBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Menù" />
+            <Button fx:id="menuBtn" alignment="CENTER" onMouseClicked="#menuBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Menu" />
          </children>
       </VBox>
+      <TextField fx:id="textText" layoutX="528.0" layoutY="176.0">
+         <tooltip>
+            <Tooltip fx:id="infoName" text="Max 10 char. Do not start with space. Press enter to save" />
+         </tooltip>
+      </TextField>
+      <Button fx:id="saveBtn" layoutX="676.0" layoutY="176.0" mnemonicParsing="false" onMouseClicked="#saveBtnOnClickHandler" prefWidth="70.0" text="Save" />
    </children>
 </AnchorPane>
