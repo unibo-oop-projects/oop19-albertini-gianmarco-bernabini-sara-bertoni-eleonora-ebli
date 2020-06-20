@@ -149,13 +149,12 @@ public class GUIGameOver1Controller implements Initializable {
 
             textText.setEditable(false);
         } else {
-            // metto il nome di default
             textText.setText("player#");
             nickname = textText.getText();
             textText.setEditable(false);
         }
 
-        PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
+        final PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
         LeaderboardImpl.getLeaderboard().addPlayer(player);
         player.getPosition();
     }
