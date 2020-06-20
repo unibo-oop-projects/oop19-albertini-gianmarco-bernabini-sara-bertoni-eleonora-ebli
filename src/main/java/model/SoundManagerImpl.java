@@ -14,7 +14,6 @@ public class SoundManagerImpl implements SoundManager {
     private static final float SOUND_EFFECT_VOLUME = (float) 100.0;
     private static final float MUSIC_VOLUME = (float) 50.0;
     private Clip clip;
-    private final FloatControl volume;
 
     public SoundManagerImpl(final String fileName) {
         try {
@@ -39,8 +38,6 @@ public class SoundManagerImpl implements SoundManager {
             e.printStackTrace();
             System.out.println("Sound: Line Unavailable Exception Error: " + e);
         }
-
-        this.volume = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
     }
 
     /**
@@ -48,6 +45,9 @@ public class SoundManagerImpl implements SoundManager {
     */
     @Override
     public final void play() {
+        final FloatControl volume;
+
+        volume = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
         clip.setFramePosition(0);
         volume.setValue(SOUND_EFFECT_VOLUME);
         clip.start();
@@ -58,6 +58,9 @@ public class SoundManagerImpl implements SoundManager {
      */
     @Override
     public final void loop() {
+        final FloatControl volume;
+
+        volume = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
         volume.setValue(MUSIC_VOLUME);
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
