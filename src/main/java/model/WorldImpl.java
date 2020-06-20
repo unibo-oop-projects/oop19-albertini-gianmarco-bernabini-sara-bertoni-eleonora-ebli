@@ -4,7 +4,6 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import javafx.scene.control.Label;
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
@@ -12,10 +11,13 @@ import model.generator.StringManager;
 import model.generator.StringManagerImpl;
 import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
-import view.GameBoard;
 import word.Word;
 
 public class WorldImpl implements World {
+    
+
+    private static final double RANGE = 26.0;
+    private static final double POS = RANGE / 2;
 
     private final Set<Word> wordSet = new HashSet<>();
    // private Word activeWord1;
@@ -25,12 +27,14 @@ public class WorldImpl implements World {
     private WordGenerator wordGenerator;
     private Score score;
     private GameTimerImpl timer;
+    private SoundManager music;
+    private SoundManager sound;
 
     public WorldImpl() {
-        Pair<Double, Double> pos = new Pair<>(13.0, 100.0);
+        final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
+        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
@@ -84,18 +88,39 @@ public class WorldImpl implements World {
         }
         return Optional.empty();
     }
-    // /**
-    // *
-    // * @return activeWord the unique word active in this moment
-    // */
-    // public Word currentActiveWord() {
-    // for (var i : this.wordSet) {
-    // if (i.isActive()) {
-    // activeWord = i;
-    // }
-    // }
-    // return activeWord;
-    // }
+    
+   
+    /**
+     * 
+     * @return
+     */
+    public SoundManager getMusic() {
+        return music;
+    }
+    
+    /**
+     * 
+     * @param music
+     */
+    public void setMusic(final SoundManager music) {
+        this.music = music;
+    }
+    
+    
+    /**
+     * 
+     * @return
+     */
+    public SoundManager getSound() {
+        return sound;
+    }
+    /**
+     * 
+     * @param sound
+     */
+    public void setSound(final SoundManager sound) {
+        this.sound = sound;
+    }
 
     /**
      * with the spawnWords method add all the words generated for this set in the
@@ -103,7 +128,7 @@ public class WorldImpl implements World {
      */
     public void addWords() {
         // dimensioni
-        wordGenerator.spawnWords(0, 26, 0);
+        wordGenerator.spawnWords(0, RANGE, 0);
     }
 
     /**
@@ -146,7 +171,7 @@ public class WorldImpl implements World {
 //            globalScore.setPoints(activeWord.getTyped());
 //            wordSet.remove(activeWord);
 //        }
-        
+
  //se spazia quando non c'è non fa nulla, lavora solo se optional non è vuoto
         if (activeWord.getLength() > activeWord.getTyped()) {
             globalScore.resetCombo();
@@ -207,18 +232,9 @@ public class WorldImpl implements World {
             getTimer().setWordSetPause(true);
             getScore().setWordSetPause(true);
             diff.increase();
-            wordGenerator.spawnWords(0.0, 26.0, 0.0);
+            wordGenerator.spawnWords(0.0, RANGE, 0.0);
         } else {
-            // if (!this.currentActiveWord().isEmpty()) {
-            // this.unicorn.setLocation(new Pair<>(activeWord.getPosition().getKey(),
-            // 455.0));
-            // } else {
-            // // nella poszione di defualt, nel mezzo
-            // Pair<Double, Double> pos = new Pair<>(550.0, 455.0);
-            // this.unicorn.setLocation(pos);
-            // }
-            //
-            // come dire alle parole di scendere!?
+
             for (var i : this.wordSet) {
                 i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }

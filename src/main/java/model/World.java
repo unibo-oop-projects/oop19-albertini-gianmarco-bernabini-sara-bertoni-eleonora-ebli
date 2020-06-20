@@ -12,7 +12,10 @@ public interface World {
     boolean isOver();
     Set<Word> getWordSet();
     Optional<Word> currentActiveWord();
-    //Word currentActiveWord();
+    SoundManager getMusic();
+    void setMusic(SoundManager music);
+    SoundManager getSound();
+    void setSound(SoundManager sound);
     void addWords();
     GameTimerImpl getTimer();
     Score getScore();

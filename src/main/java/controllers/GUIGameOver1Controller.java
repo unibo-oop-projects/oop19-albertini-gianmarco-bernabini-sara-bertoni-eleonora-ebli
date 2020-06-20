@@ -11,14 +11,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
-import model.GameState;
-import model.GameStateImpl;
 import model.GameTimerImpl;
+import model.LeaderboardImpl;
 import model.PlayerImpl;
 import model.ScoreImpl;
-import model.World;
 
 public class GUIGameOver1Controller implements Initializable {
 
@@ -55,16 +52,11 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     private Tooltip infoName;
 
-    private World world;
+    private ScoreImpl score = ScoreImpl.getScore();
+    private GameTimerImpl timer = GameTimerImpl.getGameTimer();
 
-    private final GameState gs;
+    private boolean bool = false;
 
-    public GUIGameOver1Controller(final World world) {
-        this.world = world;
-        gs = new GameStateImpl(world.getWordSet(), world.getUnicorn());
-    }
-
-    // private String nickname = "player#";
     private String nickname;
 
     /**
@@ -76,6 +68,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
+        this.savePlayer();
         SceneManager.loadScene("game");
     }
 
@@ -88,6 +81,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
+        this.savePlayer();
         SceneManager.loadScene("menu");
     }
 
@@ -100,8 +94,28 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void leaderBtnOnClickHandler() throws IOException {
+        this.savePlayer();
         SceneManager.loadScene("leaderboard2");
     }
+
+    // /**
+    // *
+    // * @throws IOException
+    // */
+    // @FXML
+    // public void textTextOnMouseClicked() throws IOException {
+    //
+    //
+    // textText.setOnKeyPressed(ke -> {
+    // final KeyCode keyCode = ke.getCode();
+    // if (keyCode.equals(KeyCode.ENTER)) {
+    // this.savePlayer();
+    //
+    // }
+    //
+    // });
+    //
+    // }
 
     /**
      * This method set all the gameOver's label: time, score, position on the
@@ -114,42 +128,36 @@ public class GUIGameOver1Controller implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
-        textText.setOnKeyPressed(ke -> {
-            final KeyCode keyCode = ke.getCode();
-            if (keyCode.equals(KeyCode.ENTER)) {
-                if (textText.getText() != null && !textText.getText().isEmpty()) {
-                    String temp = textText.getText();
-                    if (!Character.isWhitespace(temp.charAt(0))) {
-                        nickname = textText.getText();
-                        if (textText.getLength() > 10) {
-                            nickname = nickname.substring(0, 10);
-                            textText.setText(nickname);
-                        }
-                    } else {
-                        textText.setText("player#");
-                        nickname = textText.getText();
-                    }
-
-                    // System.out.println(nickname);
-                    textText.setEditable(false);
-                } else {
-                    // metto il nome di default
-                    textText.setText("player#");
-                    nickname = textText.getText();
-                    // System.out.println(nickname);
-                    textText.setEditable(false);
-                }
-            }
-        });
-
-        ScoreImpl score = ScoreImpl.getScore();
         scoreLbl.setText(score.toString());
-        GameTimerImpl timer = GameTimerImpl.getGameTimer();
         timerLbl.setText(timer.toString());
-        PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
-        player.getPosition();
-        gs.gameOverState();
 
+    }
+
+    private void savePlayer() {
+        if (textText.getText() != null && !textText.getText().isEmpty()) {
+            String temp = textText.getText();
+            if (!Character.isWhitespace(temp.charAt(0))) {
+                nickname = textText.getText();
+                if (textText.getLength() > 10) {
+                    nickname = nickname.substring(0, 10);
+                    textText.setText(nickname);
+                }
+            } else {
+                textText.setText("player#");
+                nickname = textText.getText();
+            }
+
+            textText.setEditable(false);
+        } else {
+            // metto il nome di default
+            textText.setText("player#");
+            nickname = textText.getText();
+            textText.setEditable(false);
+        }
+
+        PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
+        LeaderboardImpl.getLeaderboard().addPlayer(player);
+        player.getPosition();
     }
 
 }

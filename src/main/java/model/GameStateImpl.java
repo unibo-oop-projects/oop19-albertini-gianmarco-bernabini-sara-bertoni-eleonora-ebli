@@ -13,6 +13,7 @@ public class GameStateImpl implements GameState {
     //private final Thread timerThread;
     private boolean pause = false;
     private boolean wake = false;
+    private boolean over = false;
 
     // se dovesse servire fatti passare quella del world!
     // private Difficulty diff = inizializzata nel costruttore, ma la faccio passare
@@ -48,6 +49,7 @@ public class GameStateImpl implements GameState {
     @Override
     public void gameOverState() {
         score.reset();
+        
         timer.reset();
         // timerThread.interrupt(); no perchè uccido il gioco?!
         wordSet.clear();
@@ -87,6 +89,8 @@ public class GameStateImpl implements GameState {
     public boolean isWake() {
         return wake;
     }
+    
+
 
 //  /**
 //  * 
