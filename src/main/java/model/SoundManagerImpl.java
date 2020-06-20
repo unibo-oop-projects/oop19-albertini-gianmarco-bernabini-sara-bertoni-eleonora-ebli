@@ -38,7 +38,7 @@ public class SoundManagerImpl implements SoundManager {
     }
 
     /**
-    * Plays the effect sound at max volume.
+    * Plays the effect sound.
     */
     @Override
     public final void play() {
@@ -47,7 +47,7 @@ public class SoundManagerImpl implements SoundManager {
     }
 
     /**
-     * Plays the background music at low volume.
+     * Plays the background music.
      */
     @Override
     public final void loop() {
