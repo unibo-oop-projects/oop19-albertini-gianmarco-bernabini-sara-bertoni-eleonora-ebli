@@ -15,8 +15,8 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import model.LeaderboardImpl;
-import model.Player;
+import model.ranking.LeaderboardImpl;
+import model.ranking.Player;
 
 /**
  * The Controller related to the main.fxml GUI.

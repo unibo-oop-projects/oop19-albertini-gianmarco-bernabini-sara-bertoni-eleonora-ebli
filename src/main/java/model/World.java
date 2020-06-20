@@ -2,7 +2,6 @@ package model;
 
 import java.util.Optional;
 import java.util.Set;
-
 import word.Word;
 
 public interface World {
@@ -24,6 +23,4 @@ public interface World {
     void damageActiveWord();
     void resetSet();
     void update();
-    
-
 }

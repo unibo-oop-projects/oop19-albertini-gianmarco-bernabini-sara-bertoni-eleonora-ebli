@@ -1,4 +1,4 @@
-package model;
+package model.components;
 
 public interface WordSetPause {
 
@@ -20,7 +20,9 @@ public interface WordSetPause {
         try {
             Thread.sleep(time);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+//            e.printStackTrace();
+            Thread.currentThread().interrupt(); // Here!
+//            throw new RuntimeException(e);
         }
     }
 

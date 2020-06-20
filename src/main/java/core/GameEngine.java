@@ -3,6 +3,7 @@ package core;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import application.Main;
 import controllers.GUIPause1Controller;
@@ -17,6 +18,7 @@ import javafx.util.Pair;
 import model.World;
 import model.WorldImpl;
 import view.GameBoard;
+import word.Word;
 
 public class GameEngine {
 
@@ -61,7 +63,7 @@ public class GameEngine {
         scoreThread = new Thread(world.getScore());
         scoreThread.start();
         world.getBackgroundMusic().loop();
-        
+
         animTimerRender = new AnimationTimer() {
             @Override
             public void handle(final long now) {
@@ -78,10 +80,7 @@ public class GameEngine {
 
                 if (world.getGameState().isGameOver()) {
                     world.getBackgroundMusic().stop();
-                    animTimerRender.stop();
-                    world.getGameState().gameOverState();
-                    timerThread.interrupt();
-                    scoreThread.interrupt();
+                    threadControl();
 
                     try {
                         SceneManager.loadScene("gameOver2");
@@ -93,17 +92,14 @@ public class GameEngine {
 
                 if (world.getGameState().isPauseState()) {
                     world.getBackgroundMusic().stop();
-                    animTimerRender.stop();
-                    timerThread.interrupt();
-                    scoreThread.interrupt();
-
+                    threadControl();
+                    Set<Word> pauseSet = world.getWordSet();
 
                     final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
                     Parent root = null;
                     try {
                         root = loader.load();
                     } catch (IOException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
                       final  Scene scene = new Scene(root);
@@ -111,14 +107,15 @@ public class GameEngine {
                      final GUIPause1Controller pause =  loader.getController();
 
                       if (pause.getGameStatus() == GameStatus.OVER) {
-                          animTimerRender.stop();
-                          world.getGameState().gameOverState();
-                          timerThread.interrupt();
-                          scoreThread.interrupt();
+                          threadControl();
 
                       } else if (pause.getGameStatus() == GameStatus.RUN) {
                           //svegli i thread e rimetti le parole
                           world.getGameState().setPause(false);
+                          world.setWordSet(pauseSet);
+                          timerThread.notify();
+                          scoreThread.notify();
+                         
                       }
                 }
 
@@ -149,6 +146,15 @@ public class GameEngine {
             map.put(i.getPosition(), new Pair<>(i.getWord(), i.isActive()));
         }
         return map;
+    }
+
+    private void threadControl() {
+        animTimerRender.stop();
+        world.getGameState().gameOverState();
+        timerThread.interrupt();
+        timerThread.interrupt();
+        scoreThread.interrupt();
+        scoreThread.interrupt();
     }
 
 }

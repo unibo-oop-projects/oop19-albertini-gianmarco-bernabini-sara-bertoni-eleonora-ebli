@@ -2,6 +2,10 @@ package model;
 
 import java.util.Set;
 
+import model.components.GameTimer;
+import model.components.GameTimerImpl;
+import model.components.Score;
+import model.components.ScoreImpl;
 import word.Word;
 
 public class GameStateImpl implements GameState {

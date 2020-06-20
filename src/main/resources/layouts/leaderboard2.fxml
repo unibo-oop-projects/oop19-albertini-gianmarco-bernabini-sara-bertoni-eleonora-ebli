@@ -63,8 +63,8 @@
                           <columns>
                             <TableColumn fx:id="positionClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Position" />
                               <TableColumn fx:id="nameClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Name" />
-                            <TableColumn fx:id="timeClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Score" />
-                              <TableColumn fx:id="scoreClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Time" />
+                            <TableColumn fx:id="timeClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Time" />
+                              <TableColumn fx:id="scoreClmn" editable="false" prefWidth="75.0" sortable="false" style="-fx-alignment: CENTER;" text="Score" />
                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

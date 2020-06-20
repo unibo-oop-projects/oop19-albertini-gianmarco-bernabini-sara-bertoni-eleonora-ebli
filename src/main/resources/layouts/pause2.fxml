@@ -45,12 +45,12 @@
             </Label>
             <ImageView fx:id="lazyImg" fitHeight="357.0" fitWidth="415.0" layoutX="-23.0" layoutY="26.0">
                <image>
-                  <Image url="@../images/lazy.png" />
+                  <Image url="@../images/lazy.jpg" />
                </image>
             </ImageView>
             <ImageView fx:id="strongImg" fitHeight="286.0" fitWidth="270.0" layoutX="325.0" layoutY="45.0">
                <image>
-                  <Image url="@../images/strong.png" />
+                  <Image url="@../images/strong.jpg" />
                </image>
             </ImageView>
             <Button fx:id="yesBtn" layoutX="453.0" layoutY="238.0" mnemonicParsing="false" onMouseClicked="#yesBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Yes, let's do it!" />

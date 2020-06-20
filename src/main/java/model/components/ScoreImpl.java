@@ -1,4 +1,4 @@
-package model;
+package model.components;
 
 import java.util.Objects;
 
@@ -59,10 +59,11 @@ public final class ScoreImpl implements Score {
 
     @Override
     public void run() {
-        while (true) {
+        while (!Thread.currentThread().isInterrupted()) {
             this.decreaseScore();
             this.checkWordSetPause(this.isPaused);
             this.setWordSetPause(false);
+//            System.out.println("prima della sleep");
             this.sleepForX(ONE_SECOND_PAUSE);
         }
     }
