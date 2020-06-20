@@ -1,4 +1,6 @@
-package model;
+package model.ranking;
+
+import model.components.GameTimer;
 
 public interface Player extends Comparable<Player> {
 

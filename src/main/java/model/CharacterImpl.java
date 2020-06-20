@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.Optional;
 import java.util.Set;
 import javafx.util.Pair;
+import model.components.ScoreImpl;
 import word.Word;
 
 public class CharacterImpl implements Character {

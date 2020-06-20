@@ -1,4 +1,4 @@
-package model;
+package model.ranking;
 
 import java.util.List;
 

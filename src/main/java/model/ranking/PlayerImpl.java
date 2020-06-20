@@ -1,8 +1,10 @@
-package model;
+package model.ranking;
 
 import java.util.Objects;
 
 import com.google.gson.annotations.Expose;
+
+import model.components.GameTimerImpl;
 
 /**
  * 

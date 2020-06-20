@@ -1,4 +1,4 @@
-package model;
+package model.components;
 
 import com.google.gson.annotations.Expose;
 
@@ -83,7 +83,7 @@ public final class GameTimerImpl implements GameTimer {
      */
     @Override
     public void run() {
-        while (true) {
+        while (!Thread.currentThread().isInterrupted()) {
             this.update();
         }
     }
@@ -196,5 +196,6 @@ public final class GameTimerImpl implements GameTimer {
         this.checkTenths();
         this.checkWordSetPause(this.isPaused);
         this.setWordSetPause(false);
+//        System.out.println("prima sleep timer");
     }
 }

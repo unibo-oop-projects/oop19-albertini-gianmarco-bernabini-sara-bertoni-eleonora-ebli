@@ -12,10 +12,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
-import model.GameTimerImpl;
-import model.LeaderboardImpl;
-import model.PlayerImpl;
-import model.ScoreImpl;
+import model.components.GameTimerImpl;
+import model.components.ScoreImpl;
+import model.ranking.LeaderboardImpl;
+import model.ranking.PlayerImpl;
 
 public class GUIGameOver1Controller implements Initializable {
 

@@ -5,6 +5,9 @@ import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
+import model.components.GameTimerImpl;
+import model.components.Score;
+import model.components.ScoreImpl;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
 import model.generator.StringManager;

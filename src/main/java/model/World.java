@@ -4,6 +4,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import javafx.scene.control.Label;
+import model.components.GameTimerImpl;
+import model.components.Score;
 import view.GameBoard;
 import word.Word;
 
