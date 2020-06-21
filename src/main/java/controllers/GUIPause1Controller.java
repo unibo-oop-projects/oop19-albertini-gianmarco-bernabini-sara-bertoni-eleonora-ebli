@@ -12,6 +12,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import view.ScenesManager;
 
 public class GUIPause1Controller implements Initializable {
 
@@ -91,7 +92,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void continueBtnOnClickHandler() throws IOException {
          this.gs = GameStatus.RUN;
-         SceneManager.showScene("game");
+         ScenesManager.showScene("game");
     }
 
     /**
@@ -117,7 +118,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
         this.gs = GameStatus.OVER;
-       SceneManager.showScene("menu");
+       ScenesManager.showScene("menu");
     }
 
     /**
@@ -161,7 +162,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
         this.gs = GameStatus.OVER;
-        SceneManager.showScene("game");
+        ScenesManager.showScene("game");
 
     }
 

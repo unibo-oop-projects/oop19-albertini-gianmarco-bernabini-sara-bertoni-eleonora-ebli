@@ -3,10 +3,11 @@ package application;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-import controllers.SceneManager;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import view.SceneManager;
+import view.SceneManager.Scenes;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -50,7 +51,7 @@ public final class Main extends Application {
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
-        SceneManager.showScene("menu");
+        SceneManager.showScene(Scenes.MENU);
         stage.show();
 
 //        gm = new TimerProva();

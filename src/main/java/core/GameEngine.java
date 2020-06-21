@@ -8,7 +8,6 @@ import java.util.Set;
 import application.Main;
 import controllers.GUIPause1Controller;
 import controllers.GUIPause1Controller.GameStatus;
-import controllers.SceneManager;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -19,6 +18,7 @@ import model.word.Word;
 import model.world_state.World;
 import model.world_state.WorldImpl;
 import view.GameBoard;
+import view.ScenesManager;
 
 public class GameEngine {
 
@@ -85,7 +85,7 @@ public class GameEngine {
                    
 
                    try {
-                        SceneManager.showScene("gameOver2");
+                        ScenesManager.showScene("gameOver2");
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
@@ -108,7 +108,7 @@ public class GameEngine {
 //                    final GUIPause1Controller pause =  loader.getController();
                     GUIPause1Controller pause = null;
                     try {
-                        pause = SceneManager.showSceneAndGetController("pause2");
+                        pause = ScenesManager.showSceneAndGetController("pause2");
                     } catch (IOException e) {
                         e.printStackTrace();
                     }

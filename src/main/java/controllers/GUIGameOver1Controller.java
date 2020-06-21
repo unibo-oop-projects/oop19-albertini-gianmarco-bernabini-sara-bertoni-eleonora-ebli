@@ -16,6 +16,7 @@ import model.components.GameTimerImpl;
 import model.components.ScoreImpl;
 import model.ranking.LeaderboardImpl;
 import model.ranking.PlayerImpl;
+import view.ScenesManager;
 
 public class GUIGameOver1Controller implements Initializable {
 
@@ -84,7 +85,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
-        SceneManager.showScene("game");
+        ScenesManager.showScene("game");
     }
 
     /**
@@ -96,7 +97,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        SceneManager.showScene("menu");
+        ScenesManager.showScene("menu");
     }
 
     /**
@@ -108,7 +109,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void leaderBtnOnClickHandler() throws IOException {
-        SceneManager.showScene("leaderboard2");
+        ScenesManager.showScene("leaderboard2");
     }
 
     /**

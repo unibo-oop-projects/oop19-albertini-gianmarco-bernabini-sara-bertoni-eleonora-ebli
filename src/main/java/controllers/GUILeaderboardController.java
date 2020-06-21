@@ -17,6 +17,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import model.ranking.LeaderboardImpl;
 import model.ranking.Player;
+import view.SceneManager;
+import view.SceneManager.Scenes;
 
 /**
  * The Controller related to the main.fxml GUI.
@@ -65,7 +67,7 @@ public final class GUILeaderboardController implements Initializable {
      */
     @FXML
     public void backBtnOnClickHandler() throws IOException {
-        SceneManager.showScene("menu");
+        SceneManager.showScene(Scenes.MENU);
     }
 
     /**
