@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
 public class GUIExitController {
 
     @FXML
@@ -42,9 +43,7 @@ public class GUIExitController {
      */
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
-        //get a handle to the stage
         final Stage stage = (Stage) yesBtn.getScene().getWindow();
-        //do what you have to do
         stage.close();
     }
 }

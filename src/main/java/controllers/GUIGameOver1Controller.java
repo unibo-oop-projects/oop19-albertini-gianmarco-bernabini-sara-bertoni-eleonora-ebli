@@ -55,8 +55,9 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     private Tooltip infoName;
 
-    private ScoreImpl score = ScoreImpl.getScore();
-    private GameTimerImpl timer = GameTimerImpl.getGameTimer();
+    private final ScoreImpl score = ScoreImpl.getScore();
+
+    private final GameTimerImpl timer = GameTimerImpl.getGameTimer();
 
     private String nickname;
 
@@ -121,13 +122,15 @@ public class GUIGameOver1Controller implements Initializable {
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
         scoreLbl.setText(score.toString());
+        //System.out.println(score.toString());
         timerLbl.setText(timer.toString());
+        //System.out.println(timer.toString());
 
     }
 
     private void savePlayer() {
         if (textText.getText() != null && !textText.getText().isEmpty()) {
-            String temp = textText.getText();
+            final String temp = textText.getText();
             if (!Character.isWhitespace(temp.charAt(0))) {
                 nickname = textText.getText();
                 if (textText.getLength() > 10) {

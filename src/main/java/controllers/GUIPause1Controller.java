@@ -15,7 +15,6 @@ import javafx.scene.layout.VBox;
 
 public class GUIPause1Controller implements Initializable {
 
-
     public enum GameStatus {
 
         /**
