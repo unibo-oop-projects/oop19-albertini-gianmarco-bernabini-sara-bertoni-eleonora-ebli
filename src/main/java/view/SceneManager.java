@@ -9,7 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
 
-public class SceneManager {
+public final class SceneManager {
 
     public enum Scenes {
 
@@ -52,12 +52,6 @@ public class SceneManager {
 
         public Scene getScene() {
             return this.scene;
-        }
-
-        /**
-         */
-        public void setScene(final Scene scene) {
-            this.scene = scene;
         }
 
         /**
