@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 public final class Main extends Application {
 
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double MIN_HEIGHT = SCREEN_SIZE.getHeight() * 0.8;
+    private static final double MIN_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
     private static final double MIN_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
     private static Stage primaryStage;
 //    private static Leaderboard lb = LeaderboardImpl.getLeaderboard();
@@ -47,9 +47,10 @@ public final class Main extends Application {
         setPrimaryStage(stage);
         stage.setMinWidth(MIN_WIDTH);
         stage.setMinHeight(MIN_HEIGHT);
+        stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
-        SceneManager.loadScene("menu");
+        SceneManager.showScene("menu");
         stage.show();
 
 //        gm = new TimerProva();

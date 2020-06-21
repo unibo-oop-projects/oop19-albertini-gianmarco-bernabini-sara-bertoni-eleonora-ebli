@@ -65,7 +65,7 @@ public final class GUILeaderboardController implements Initializable {
      */
     @FXML
     public void backBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("menu");
+        SceneManager.showScene("menu");
     }
 
     /**

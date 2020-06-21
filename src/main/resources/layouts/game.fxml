@@ -28,7 +28,7 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="backBtn" text="Back" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                  <Button fx:id="backBtn" onMouseClicked="#backBtnOnClickHandler" text="Back" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="50.0" />
                      </GridPane.margin>

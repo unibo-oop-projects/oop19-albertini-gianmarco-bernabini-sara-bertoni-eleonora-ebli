@@ -85,7 +85,7 @@ public class GameEngine {
                    threadControl();
 
                    try {
-                        SceneManager.loadScene("gameOver2");
+                        SceneManager.showScene("gameOver2");
                     } catch (IOException e) {
                         e.printStackTrace();
                     }

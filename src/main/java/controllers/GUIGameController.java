@@ -51,7 +51,7 @@ public final class GUIGameController implements Initializable {
      */
     @FXML
     public void backBtnOnClickHandler() {
-        System.out.print("back");
+        this.engine.getWorld().getGameState().setPause(true);
     }
 
     /**
@@ -61,7 +61,6 @@ public final class GUIGameController implements Initializable {
     public void readyBtnOnClickHandler() {
         vrtBox.setDisable(true);
         final GameBoard gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
-//        Bounds b = vrtBox.getBoundsInLocal();
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
         this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
@@ -112,6 +111,5 @@ public final class GUIGameController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
-        Main.getPrimaryStage().setResizable(false);
     }
 }
