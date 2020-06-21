@@ -12,6 +12,7 @@ import model.SoundManagerImpl;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.components.ScoreImpl;
+import model.components.WordSetPause;
 import model.difficulty.DiffValSpeedOffsetIncrement;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
@@ -21,7 +22,7 @@ import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
 import model.word.Word;
 
-public class WorldImpl implements World {
+public class WorldImpl implements World, WordSetPause {
 
     private static final double RANGE = 26.0;
     private static final double POS = RANGE / 2;
@@ -36,6 +37,7 @@ public class WorldImpl implements World {
     private final SoundManager backgroundMusic;
     private final SoundManager wrongHitSound;
     private final SoundManager correctWordHitSound;
+    private boolean wordSetPause;
 
 
     public WorldImpl() {
@@ -51,6 +53,24 @@ public class WorldImpl implements World {
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
+
+    /**
+     * Return true if you finish a set, so at the next render there must be the break.
+     */
+    @Override
+    public boolean isWordSetPause() {
+        return wordSetPause;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void setWordSetPause(final boolean wordSetPause) {
+        this.wordSetPause = wordSetPause;
+    }
+
+
 
     /**
      * 
@@ -174,7 +194,7 @@ public class WorldImpl implements World {
     @Override
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
-        Word activeWord = currentActiveWord().get();
+        final Word activeWord = currentActiveWord().get();
         if (activeWord.getLength() > activeWord.getTyped()) {
             globalScore.resetCombo();
             activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
@@ -236,6 +256,7 @@ public class WorldImpl implements World {
             unicorn.changeAiming(false);
             getTimer().setWordSetPause(true);
             getScore().setWordSetPause(true);
+            this.wordSetPause = true;
             diff.increase();
             wordGenerator.spawnWords(0.0, RANGE, 0.0);
         } else {
@@ -243,7 +264,6 @@ public class WorldImpl implements World {
                 i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
         }
+
     }
-
 }
-
