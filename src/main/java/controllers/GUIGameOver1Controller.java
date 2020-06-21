@@ -71,6 +71,7 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     public void saveBtnOnClickHandler() throws IOException {
         this.savePlayer();
+        saveBtn.setDisable(true);
     }
 
 
