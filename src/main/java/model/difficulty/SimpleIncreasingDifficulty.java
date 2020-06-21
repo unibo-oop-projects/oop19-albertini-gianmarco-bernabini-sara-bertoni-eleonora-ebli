@@ -7,13 +7,14 @@ package model.difficulty;
  */
 public class SimpleIncreasingDifficulty extends AbstractDifficultyImpl {
 
-    private static final double SPEED_INCREASE = 0.01;
     private boolean shortTurn = true;
+    private final SpeedOffsetIncrement increment;
     private final int limit;
 
-    public SimpleIncreasingDifficulty(final int limit) {
+    public SimpleIncreasingDifficulty(final int limit, final SpeedOffsetIncrement increment) {
         super();
         this.limit = limit;
+        this.increment = increment;
     }
 
     /**
@@ -21,11 +22,12 @@ public class SimpleIncreasingDifficulty extends AbstractDifficultyImpl {
      */
     @Override
     public void increase() {
+        this.increaseOffset(increment.getIncrement());
 
         if (!isLimitReached()) {
             if (shortTurn) {
                 this.incrementShort();
-                this.increaseOffset(SPEED_INCREASE);
+
             } else {
                 this.incrementLong();
             }
@@ -38,7 +40,7 @@ public class SimpleIncreasingDifficulty extends AbstractDifficultyImpl {
     private boolean isLimitReached() {
         return this.getNLong() + this.getNShort() >= limit;
     }
-    
+
     /**
      * {@inheritDoc}
      */
