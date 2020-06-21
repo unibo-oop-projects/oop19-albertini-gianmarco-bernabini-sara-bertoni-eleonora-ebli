@@ -1,8 +1,7 @@
-package word;
+package model.word;
 
-import javafx.util.Pair; //ATTENZIONE RIVEDIIII!
+import javafx.util.Pair; 
 
-//SE NON VA IMPLEMENTS RUNNABLE E METODO RUN
 public class WordImpl implements Word {
 
     private char firstLetter;
@@ -16,7 +15,7 @@ public class WordImpl implements Word {
     public WordImpl(final String word, final double speed, final Pair<Double, Double> position) {
         this.firstLetter = word.charAt(0);
         this.word = word;
-        this.isActive = false; // se di default è false toglilo
+        this.isActive = false;
         this.length = this.word.length();
         this.typed = 0;
         this.speed = speed;
@@ -24,8 +23,9 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return the char at index 0.
+     * @return the first letter: word's char at index 0.
      */
+    @Override
     public char getFirstLetter() {
         return firstLetter;
     }
@@ -33,13 +33,15 @@ public class WordImpl implements Word {
     /**
      * @param firstLetter
      */
+    @Override
     public void setFirstLetter(final char firstLetter) {
         this.firstLetter = firstLetter;
     }
 
     /**
-     * @return the word.
+     * @return a string with the word.
      */
+    @Override
     public String getWord() {
         return this.word;
     }
@@ -47,14 +49,15 @@ public class WordImpl implements Word {
     /**
      * @param word
      */
-
+    @Override
     public void setWord(final String word) {
         this.word = word;
     }
 
     /**
-     * @return true if the word is active.
+     * @return true if the word is active (selected).
      */
+    @Override
     public boolean isActive() {
         return this.isActive;
     }
@@ -62,13 +65,15 @@ public class WordImpl implements Word {
     /**
      * @param isActive
      */
+    @Override
     public void setActive(final boolean isActive) {
         this.isActive = isActive;
     }
 
     /**
-     * @return the word length.
+     * @return the word's length.
      */
+    @Override
     public int getLength() {
         return this.length;
     }
@@ -76,13 +81,15 @@ public class WordImpl implements Word {
     /**
      * @param length
      */
+    @Override
     public void setLength(final int length) {
         this.length = length;
     }
 
     /**
-     * @return how many letters of the word were typed.
+     * @return how many word's letters were typed.
      */
+    @Override
     public int getTyped() {
         return this.typed;
     }
@@ -90,13 +97,15 @@ public class WordImpl implements Word {
     /**
      * @param typed
      */
+    @Override
     public void setTyped(final int typed) {
         this.typed = typed;
     }
 
     /**
-     * @return the word's position.
+     * @return word's position.
      */
+    @Override
     public Pair<Double, Double> getPosition() {
         return this.position;
     }
@@ -104,12 +113,13 @@ public class WordImpl implements Word {
     /**
      * @param position
      */
+    @Override
     public void setPosition(final Pair<Double, Double> position) {
         this.position = position;
     }
 
     /**
-     * @return the word's speed
+     * @return word's speed
      */
     public double getSpeed() {
         return speed;
@@ -118,21 +128,24 @@ public class WordImpl implements Word {
     /**
      * @param speed
      */
+    @Override
     public void setSpeed(final double speed) {
         this.speed = speed;
     }
 
     /**
-     * @return the second coordinate of this word
+     * @return the second word's coordinate
      */
+    @Override
     public double wordGetY() {
         return this.getPosition().getValue();
     }
 
     /**
      * 
-     * @return the first coordinate of this word
+     * @return the first word's coordinate
      */
+    @Override
     public double wordGetX() {
         return this.getPosition().getKey();
     }
@@ -143,6 +156,7 @@ public class WordImpl implements Word {
      * @return the char at the index given by param
      *
      */
+    @Override
     public char getCharAt(final int index) {
         return this.word.charAt(index);
     }

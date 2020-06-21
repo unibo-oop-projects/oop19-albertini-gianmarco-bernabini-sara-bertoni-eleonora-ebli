@@ -15,10 +15,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.util.Pair;
-import model.World;
-import model.WorldImpl;
+import model.word.Word;
+import model.world_state.World;
+import model.world_state.WorldImpl;
 import view.GameBoard;
-import word.Word;
 
 public class GameEngine {
 
@@ -65,68 +65,64 @@ public class GameEngine {
         world.getBackgroundMusic().loop();
 
         animTimerRender = new AnimationTimer() {
+
             @Override
             public void handle(final long now) {
 
                 try {
                     Thread.sleep(SLEEP);
-                } catch (InterruptedException e) {
+                  } catch (InterruptedException e) {
                     e.printStackTrace();
-                }
+                  }
 
                 render(score, timer, gameBoard);
                 world.update();
 
-
                 if (world.getGameState().isGameOver()) {
-                    world.getBackgroundMusic().stop();
-                    threadControl();
+                   System.out.println(world.getScore().toString());
+                   System.out.println(world.getTimer().toString());
+                   world.getBackgroundMusic().stop();
+                   threadControl();
 
-                    try {
+                   try {
                         SceneManager.loadScene("gameOver2");
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-
                 }
 
                 if (world.getGameState().isPauseState()) {
                     world.getBackgroundMusic().stop();
                     threadControl();
-                    Set<Word> pauseSet = world.getWordSet();
+                    final Set<Word> pauseSet = world.getWordSet();
 
                     final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
                     Parent root = null;
                     try {
                         root = loader.load();
-                    } catch (IOException e) {
+                      } catch (IOException e) {
                         e.printStackTrace();
-                    }
-                      final  Scene scene = new Scene(root);
-                       Main.getPrimaryStage().setScene(scene);
-                     final GUIPause1Controller pause =  loader.getController();
+                      }
+                    final  Scene scene = new Scene(root);
+                    Main.getPrimaryStage().setScene(scene);
+                    final GUIPause1Controller pause =  loader.getController();
 
-                      if (pause.getGameStatus() == GameStatus.OVER) {
-                          threadControl();
-
-                      } else if (pause.getGameStatus() == GameStatus.RUN) {
-                          //svegli i thread e rimetti le parole
+                    if (pause.getGameStatus() == GameStatus.OVER) {
+                        threadControl();
+                     } else if (pause.getGameStatus() == GameStatus.RUN) {
                           world.getGameState().setPause(false);
                           world.setWordSet(pauseSet);
-                          timerThread.notify();
-                          scoreThread.notify();
-                         
+                          timerThread.notifyAll();
+                          scoreThread.notifyAll();
                       }
                 }
-
             }
         };
         animTimerRender.start();
-
     }
 
     /**
-     * 
+     * This method draw the game in order to show what changed.
      */
     private void render(final Label score, final Label timer, final GameBoard gameBoard) {
         world.getUnicorn().getLocation();

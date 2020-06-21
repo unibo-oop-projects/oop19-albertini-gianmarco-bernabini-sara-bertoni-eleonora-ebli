@@ -1,7 +1,6 @@
-package word;
+package model.word;
 
 import javafx.util.Pair;
-
 
 public interface Word {
 
