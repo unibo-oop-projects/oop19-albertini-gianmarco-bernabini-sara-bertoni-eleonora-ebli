@@ -1,6 +1,7 @@
 package model;
 
 import javafx.util.Pair;
+import model.world_state.World;
 
 public interface Character {
     /**

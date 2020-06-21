@@ -8,8 +8,6 @@ import javafx.util.Pair;
 import model.difficulty.Difficulty;
 import model.word.Word;
 import model.word.WordImpl;
-
-
 /**
  * 
  * This class task is to add the words to the game updating the "global" set.
