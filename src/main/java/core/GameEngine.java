@@ -96,24 +96,25 @@ public class GameEngine {
                     threadControl();
                     final Set<Word> pauseSet = world.getWordSet();
 
-                    final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
-                    Parent root = null;
-                    try {
-                        root = loader.load();
-                      } catch (IOException e) {
-                        e.printStackTrace();
-                      }
-                    final  Scene scene = new Scene(root);
-                    Main.getPrimaryStage().setScene(scene);
-                    final GUIPause1Controller pause =  loader.getController();
+//                    final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
+//                    Parent root = null;
+//                    try {
+//                        root = loader.load();
+//                      } catch (IOException e) {
+//                        e.printStackTrace();
+//                      }
+//                    final  Scene scene = new Scene(root);
+//                    Main.getPrimaryStage().setScene(scene);
+//                    final GUIPause1Controller pause =  loader.getController();
+                    final GUIPause1Controller pause = SceneManager.showSceneAndGetController("pause2");
 
                     if (pause.getGameStatus() == GameStatus.OVER) {
                         threadControl();
                      } else if (pause.getGameStatus() == GameStatus.RUN) {
                           world.getGameState().setPause(false);
                           world.setWordSet(pauseSet);
-                          timerThread.notifyAll();
-                          scoreThread.notifyAll();
+                          timerThread.start();
+                          scoreThread.start();
                       }
                 }
             }
@@ -148,8 +149,6 @@ public class GameEngine {
         animTimerRender.stop();
         world.getGameState().gameOverState();
         timerThread.interrupt();
-        timerThread.interrupt();
-        scoreThread.interrupt();
         scoreThread.interrupt();
     }
 
