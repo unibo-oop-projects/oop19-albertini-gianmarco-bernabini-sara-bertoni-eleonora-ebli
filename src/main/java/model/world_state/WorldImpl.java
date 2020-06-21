@@ -12,6 +12,7 @@ import model.SoundManagerImpl;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.components.ScoreImpl;
+import model.difficulty.DiffValSpeedOffsetIncrement;
 import model.difficulty.Difficulty;
 import model.difficulty.SimpleIncreasingDifficulty;
 import model.generator.StringManager;
@@ -42,7 +43,7 @@ public class WorldImpl implements World {
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
         final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
-        this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord());
+        this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
