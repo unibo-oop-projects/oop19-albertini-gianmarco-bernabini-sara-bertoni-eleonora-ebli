@@ -94,7 +94,6 @@ public class GameEngine {
                 if (world.getGameState().isPauseState()) {
                     world.getBackgroundMusic().stop();
                     threadControl();
-                    final Set<Word> pauseSet = world.getWordSet();
 
 //                    final FXMLLoader loader = new FXMLLoader(ClassLoader.getSystemResource("layouts/pause2.fxml"));
 //                    Parent root = null;
@@ -117,7 +116,6 @@ public class GameEngine {
                         threadControl();
                      } else if (pause != null && pause.getGameStatus() == GameStatus.RUN) {
                           world.getGameState().setPause(false);
-                          world.setWordSet(pauseSet);
                           timerThread.start();
                           scoreThread.start();
                       }

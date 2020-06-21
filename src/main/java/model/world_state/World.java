@@ -12,7 +12,6 @@ import model.word.Word;
 public interface World {
 
     Set<Word> getWordSet();
-    void setWordSet(Set<Word> set);
     GameTimerImpl getTimer();
     Score getScore();
     GameState getGameState();

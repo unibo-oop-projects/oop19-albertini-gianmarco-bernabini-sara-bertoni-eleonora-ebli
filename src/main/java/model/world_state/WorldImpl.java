@@ -61,14 +61,6 @@ public class WorldImpl implements World {
         return this.wordSet;
     }
 
-   /** 
-    * @param set
-    */
-   @Override 
-    public void setWordSet(final Set<Word> set) {
-        this.wordSet = set;
-    }
-
     /**
      * 
      * @return the current time
