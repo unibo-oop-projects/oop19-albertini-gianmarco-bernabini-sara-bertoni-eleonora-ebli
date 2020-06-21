@@ -106,11 +106,16 @@ public class GameEngine {
 //                    final  Scene scene = new Scene(root);
 //                    Main.getPrimaryStage().setScene(scene);
 //                    final GUIPause1Controller pause =  loader.getController();
-                    final GUIPause1Controller pause = SceneManager.showSceneAndGetController("pause2");
+                    GUIPause1Controller pause = null;
+                    try {
+                        pause = SceneManager.showSceneAndGetController("pause2");
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
 
-                    if (pause.getGameStatus() == GameStatus.OVER) {
+                    if (pause != null && pause.getGameStatus() == GameStatus.OVER) {
                         threadControl();
-                     } else if (pause.getGameStatus() == GameStatus.RUN) {
+                     } else if (pause != null && pause.getGameStatus() == GameStatus.RUN) {
                           world.getGameState().setPause(false);
                           world.setWordSet(pauseSet);
                           timerThread.start();
