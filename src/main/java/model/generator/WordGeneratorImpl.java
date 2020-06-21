@@ -1,17 +1,21 @@
 package model.generator;
 
+import java.math.BigDecimal;
+import java.math.MathContext;
 import java.util.Iterator;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
 import model.word.Word;
 import model.word.WordImpl;
+
 /**
  * 
- * This class task is to add the words to the game updating the "global" set.
- * It adds the words all together.
+ * This class task is to add the words to the game updating the "global" set. It
+ * adds the words all together.
  *
  */
 public class WordGeneratorImpl implements WordGenerator {
@@ -28,6 +32,7 @@ public class WordGeneratorImpl implements WordGenerator {
         this.wordsSelector = sm;
 
     }
+
     /**
      * {@inheritDoc}
      */
@@ -36,6 +41,7 @@ public class WordGeneratorImpl implements WordGenerator {
         if (!words.isEmpty()) {
             throw new IllegalStateException("You can spawn words only if the set is empty");
         }
+
         final Set<String> strings = this.wordsSelector.getWords(difficulty.getNShort(), difficulty.getNLong());
         Iterator<String> it = strings.iterator();
         while (it.hasNext()) {
@@ -47,20 +53,22 @@ public class WordGeneratorImpl implements WordGenerator {
     }
 
     private double randomRangeInclusive(final double minValue, final double maxValue) {
-        return random.doubles(1, minValue, maxValue).findFirst().getAsDouble();
-
+        // with 3 significant digits
+        double d = random.doubles(1, minValue, maxValue).findFirst().getAsDouble();
+        return new BigDecimal(d).round(new MathContext(3)).doubleValue();
     }
 
     private double selectX(final double minX, final double maxX) {
-        while (true) {
-            double x = randomRangeInclusive(minX, maxX);
-            if (words.stream().filter(w -> w.getPosition().getKey().equals(x)).count() >= 0) {
-                return x;
-            }
-        }
+        double d;
+        do {
+            d = randomRangeInclusive(minX, maxX);
+        } while (this.words.stream().map(w -> w.getPosition().getKey()).collect(Collectors.toList()).contains(d));
+        return d;
+
     }
 
     private double selectSpeed(final double minSpeed, final double maxSpeed) {
-        return randomRangeInclusive(difficulty.getMinSpeed(), difficulty.getMaxSpeed()); 
+        return randomRangeInclusive(difficulty.getMinSpeed(), difficulty.getMaxSpeed());
+
     }
 }
