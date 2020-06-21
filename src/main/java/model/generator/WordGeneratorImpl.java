@@ -6,8 +6,8 @@ import java.util.Set;
 
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
-import word.Word;
-import word.WordImpl;
+import model.word.Word;
+import model.word.WordImpl;
 
 /**
  * 
