@@ -8,7 +8,6 @@ import model.components.ScoreImpl;
 import model.word.Word;
 import model.world_state.World;
 
-
 public class CharacterImpl implements Character {
     @SuppressWarnings("unused")
     private static final long serialVersionUID = -6056792446390736641L;
