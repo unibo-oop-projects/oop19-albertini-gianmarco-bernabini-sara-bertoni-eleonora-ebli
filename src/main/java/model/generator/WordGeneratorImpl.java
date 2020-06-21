@@ -6,8 +6,9 @@ import java.util.Set;
 
 import javafx.util.Pair;
 import model.difficulty.Difficulty;
-import word.Word;
-import word.WordImpl;
+import model.word.Word;
+import model.word.WordImpl;
+
 
 /**
  * 
@@ -21,7 +22,7 @@ public class WordGeneratorImpl implements WordGenerator {
     private final Difficulty difficulty;
     private final StringManager wordsSelector;
     private final Random random;
-    
+
     public WordGeneratorImpl(final Set<Word> words, final Difficulty difficulty, final StringManager sm) {
         this.random = new Random();
         this.words = words;
@@ -62,6 +63,6 @@ public class WordGeneratorImpl implements WordGenerator {
     }
 
     private double selectSpeed(final double minSpeed, final double maxSpeed) {
-        return randomRangeInclusive(difficulty.getMinSpeed(), difficulty.getMaxSpeed());
+        return randomRangeInclusive(difficulty.getMinSpeed(), difficulty.getMaxSpeed()); 
     }
 }
