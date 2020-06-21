@@ -18,6 +18,7 @@ public interface World {
     Score getScore();
     GameState getGameState();
     void setGameState(GameState gameState);
+    Difficulty getDiff();
     Character getUnicorn();
     SoundManager getBackgroundMusic();
     SoundManager getWrongHitSound();

@@ -169,7 +169,7 @@ public class GUIPause1Controller implements Initializable {
 //        this.gs = GameStatus.OVER;
         SceneManager.showScene(Scenes.GAME);
         GUIGameController controller = Scenes.GAME.getController();
-        controller.getEngine().restart();
+        controller.getEngine().reTry();
         
 
     }

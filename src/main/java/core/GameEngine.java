@@ -76,15 +76,20 @@ import view.SceneManager.Scenes;
                  if (world.getGameState().isGameOver()) {
                     world.getBackgroundMusic().stop();
                     SceneManager.showScene(Scenes.GAMEOVER);
+                    world.getGameState().gameOverState();
+                    animTimerRender.stop();
+                    timerThread.interrupt();
+                    scoreThread.interrupt();
 
-                    threadControl();
                  }
  
                  if (world.getGameState().isPauseState()) {
                      Scenes.GAME.setScene(Main.getPrimaryStage().getScene());
                      world.getBackgroundMusic().stop();
                      SceneManager.showScene(Scenes.PAUSE);
-                     threadControl();
+                     animTimerRender.stop();
+                     timerThread.interrupt();
+                     scoreThread.interrupt();
                     
                     
  
@@ -135,9 +140,27 @@ import view.SceneManager.Scenes;
          scoreThread.interrupt();
      }
 
+     /**
+      * 
+      */
      public void restart() {
          world.getBackgroundMusic().loop();
          world.getGameState().setPause(false);
+         animTimerRender.start();
+         timerThread = new Thread(world.getTimer());
+         timerThread.start();
+         scoreThread = new Thread(world.getScore());
+         scoreThread.start();
+     }
+
+     /**
+      * 
+      */
+     public void reTry() {
+         world.getBackgroundMusic().loop();
+         world.getGameState().setPause(false);
+         world.getDiff().reset();
+         world.getGameState().gameOverState();
          animTimerRender.start();
          timerThread = new Thread(world.getTimer());
          timerThread.start();

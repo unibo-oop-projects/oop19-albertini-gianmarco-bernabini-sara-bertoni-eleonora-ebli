@@ -125,9 +125,9 @@ public class GUIGameOver1Controller implements Initializable {
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
         scoreLbl.setText(score.toString());
-        //System.out.println(score.toString());
+        System.out.println(score.toString());
         timerLbl.setText(timer.toString());
-        //System.out.println(timer.toString());
+        System.out.println(timer.toString());
 
     }
 
