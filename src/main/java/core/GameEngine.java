@@ -82,13 +82,14 @@ public class GameEngine {
                    System.out.println(world.getScore().toString());
                    System.out.println(world.getTimer().toString());
                    world.getBackgroundMusic().stop();
-                   threadControl();
+                   
 
                    try {
                         SceneManager.showScene("gameOver2");
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
+                   threadControl();
                 }
 
                 if (world.getGameState().isPauseState()) {
@@ -116,6 +117,7 @@ public class GameEngine {
                         threadControl();
                      } else if (pause != null && pause.getGameStatus() == GameStatus.RUN) {
                           world.getGameState().setPause(false);
+                          //world.getUnicorn().changeAiming(false);
                           timerThread.start();
                           scoreThread.start();
                       }
