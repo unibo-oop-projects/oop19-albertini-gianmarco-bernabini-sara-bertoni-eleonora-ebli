@@ -15,7 +15,8 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-import view.ScenesManager;
+import view.SceneManager;
+import view.SceneManager.Scenes;
 
 /**
  * The Controller related to the settings.fxml GUI.
@@ -53,7 +54,7 @@ public class GUISettingsController implements Initializable {
 
     @Override
     public final void initialize(final URL location, final ResourceBundle resources) {
-        ScenesManager.setSceneBackground(img);
+        SceneManager.setSceneBackground(img);
 
         screenSizeBox.setValue(DIM90_CHOICE);
         screenSizeBox.setItems(screenSizeList);
@@ -140,6 +141,6 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void exitBtnOnClickHandler() throws IOException {
-        ScenesManager.showScene("menu");
+        SceneManager.showScene(Scenes.MENU);
     }
 }
