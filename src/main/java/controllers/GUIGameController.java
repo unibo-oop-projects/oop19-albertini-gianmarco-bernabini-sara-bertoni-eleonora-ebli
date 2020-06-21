@@ -12,6 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import view.GameBoard;
+import view.SceneManager;
 
 /**
  * The Controller related to the main.fxml GUI.
@@ -64,48 +65,6 @@ public final class GUIGameController implements Initializable {
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
         this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
-//        final ScoreImpl score = ScoreImpl.getScore();
-//        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
-//        final Thread timerThread = new Thread(timer);
-//        timerThread.start();
-//        final Thread scoreThread = new Thread(score);
-//        scoreThread.start();
-//        new Thread(() -> {
-//            while (!timerThread.isInterrupted()) {
-//                Platform.runLater(() -> {
-//                    timerLbl.setText(timer.toString());
-//                    scoreLbl.setText(score.toString());
-//                });
-//                try {
-//                    Thread.sleep(100);
-//                } catch (InterruptedException e) {
-//                    e.printStackTrace();
-//                } 
-//            }
-//        }).start();
-////      TESTS THE TIMER
-//        new Thread(() -> {
-//            try {
-//                Thread.sleep(5000);
-//            } catch (InterruptedException e) {
-//                e.printStackTrace();
-//            }
-//            timer.setWordSetPause(true);
-//            score.setPoints(100);
-//            try {
-//                Thread.sleep(5000);
-//            } catch (InterruptedException e) {
-//                e.printStackTrace();
-//            }
-//            timer.setWordSetPause(true);
-//            score.setWordSetPause(true);;
-//            try {
-//                Thread.sleep(10000);
-//            } catch (InterruptedException e) {
-//                e.printStackTrace();
-//            }
-//            score.setPoints(50);
-//        }).start();
     }
 
     @Override

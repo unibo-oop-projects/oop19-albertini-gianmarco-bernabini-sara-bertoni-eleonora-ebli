@@ -67,7 +67,6 @@ package core;
                       try {
                         Thread.sleep(SLEEP);
                     } catch (InterruptedException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
                       world.setWordSetPause(false);
@@ -91,7 +90,7 @@ package core;
 
                     GUIPause1Controller pause = null;
                     try {
-                        pause = SceneManager.showSceneAndGetController("pause2");
+                        pause = ScenesManager.showSceneAndGetController("pause2");
                     } catch (IOException e) {
                         e.printStackTrace();
                    }
