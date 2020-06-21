@@ -3,7 +3,6 @@ package core;
  import java.util.HashMap;
  import java.util.Map;
 
-import application.Main;
  import javafx.animation.AnimationTimer;
  import javafx.scene.control.Label;
  import javafx.util.Pair;
@@ -22,7 +21,7 @@ import view.SceneManager.Scenes;
      private AnimationTimer animTimerRender;
      private Thread timerThread;
      private Thread scoreThread;
-     
+
      public GameEngine() {
          this.world = new WorldImpl();
      }
@@ -75,11 +74,13 @@ import view.SceneManager.Scenes;
  
                  if (world.getGameState().isGameOver()) {
                     //world.getBackgroundMusic().stop();
-                    SceneManager.showScene(Scenes.GAMEOVER);
-                    world.getGameState().gameOverState();
+//                    SceneManager.showScene(Scenes.GAMEOVER);
+//                    System.out.println(world.getScore().getGlobalScore());
+//                    System.out.println(world.getTimer().getGameTimer());
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();
+                    world.getGameState().gameOverState();
 
                  }
  
@@ -89,19 +90,7 @@ import view.SceneManager.Scenes;
                      animTimerRender.stop();
                      timerThread.interrupt();
                      scoreThread.interrupt();
-                    
-                    
- 
-//                 if (pause != null && pause.getGameStatus() == GameStatus.OVER) {
-//                         threadControl();
-//
-//                     } else  //if (pause.getGameStatus() == GameStatus.RUN) {
-                             //restart();
-//                           world.getGameState().setPause(false);
-//                           animTimerRender.start();
-//                           timerThread.start();
-//                           scoreThread.start();
-                       //}
+
                  }
              }
          };
@@ -130,13 +119,6 @@ import view.SceneManager.Scenes;
              map.put(i.getPosition(), new Pair<>(i.getWord(), i.isActive()));
          }
          return map;
-     }
- 
-     private void threadControl() {
-         animTimerRender.stop();
-         world.getGameState().gameOverState();
-         timerThread.interrupt();
-         scoreThread.interrupt();
      }
 
      /**
