@@ -7,7 +7,8 @@ import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import view.ScenesManager;
+import view.SceneManager;
+import view.SceneManager.Scenes;
 
 public class GUIExitController {
 
@@ -32,7 +33,7 @@ public class GUIExitController {
      */
     @FXML
     public void noBtnOnClickHandler() throws IOException {
-        ScenesManager.showScene("menu");
+        SceneManager.showScene(Scenes.MENU);
     }
 
     /**
