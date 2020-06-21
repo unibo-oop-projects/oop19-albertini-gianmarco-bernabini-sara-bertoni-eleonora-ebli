@@ -51,7 +51,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void startBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("game");
+        SceneManager.showScene("game");
     }
 
     /**
@@ -62,7 +62,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void leaderboardBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("leaderboard2");
+        SceneManager.showScene("leaderboard2");
     }
 
     /**
@@ -94,7 +94,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void exitBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("exit1");
+        SceneManager.showScene("exit1");
     }
 
     @Override

@@ -139,6 +139,6 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void exitBtnOnClickHandler() throws IOException {
-        SceneManager.loadScene("menu");
+        SceneManager.showScene("menu");
     }
 }
