@@ -122,8 +122,10 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-//        this.gs = GameStatus.OVER;
        SceneManager.showScene(Scenes.MENU);
+       GUIGameController controller = Scenes.GAME.getController();
+       controller.getEngine().reTry();
+
     }
 
     /**
@@ -170,6 +172,7 @@ public class GUIPause1Controller implements Initializable {
         SceneManager.showScene(Scenes.GAME);
         GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
+        retryPane.setVisible(false);
         
 
     }

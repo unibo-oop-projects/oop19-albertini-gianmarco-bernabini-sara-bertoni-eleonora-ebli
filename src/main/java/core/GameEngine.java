@@ -74,7 +74,7 @@ import view.SceneManager.Scenes;
                  world.update();
  
                  if (world.getGameState().isGameOver()) {
-                    world.getBackgroundMusic().stop();
+                    //world.getBackgroundMusic().stop();
                     SceneManager.showScene(Scenes.GAMEOVER);
                     world.getGameState().gameOverState();
                     animTimerRender.stop();
@@ -84,8 +84,7 @@ import view.SceneManager.Scenes;
                  }
  
                  if (world.getGameState().isPauseState()) {
-                     Scenes.GAME.setScene(Main.getPrimaryStage().getScene());
-                     world.getBackgroundMusic().stop();
+                     //world.getBackgroundMusic().stop();
                      SceneManager.showScene(Scenes.PAUSE);
                      animTimerRender.stop();
                      timerThread.interrupt();
