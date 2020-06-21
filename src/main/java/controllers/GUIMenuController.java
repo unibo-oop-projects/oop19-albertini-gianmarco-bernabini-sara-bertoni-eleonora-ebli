@@ -40,6 +40,8 @@ public final class GUIMenuController implements Initializable {
     @FXML
     private Button exitBtn;
 
+    private GUIGameController controller;
+
 //    private Scene settingsScene;
 
     /**
@@ -51,6 +53,12 @@ public final class GUIMenuController implements Initializable {
     @FXML
     public void startBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME);
+        if (controller == null) {
+            this.controller = Scenes.GAME.getController();
+            this.controller.firstTry();
+        } else {
+            controller.getEngine().reTry();
+        }
     }
 
     /**
@@ -78,14 +86,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void settingsBtnOnClickHandler() throws IOException {
-//        if (this.settingsScene == null) {
-//            SceneManager.showScene("settings");
-//            this.settingsScene = Main.getPrimaryStage().getScene();
-//        } else {
-//            Main.getPrimaryStage().setScene(this.settingsScene);
-//        }
         SceneManager.showScene(Scenes.SETTINGS);
-        Scenes.SETTINGS.setScene(Main.getPrimaryStage().getScene());
     }
 
     /**
