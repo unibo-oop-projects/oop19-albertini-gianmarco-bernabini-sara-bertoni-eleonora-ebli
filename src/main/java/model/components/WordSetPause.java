@@ -2,7 +2,7 @@ package model.components;
 
 public interface WordSetPause {
 
-    int IN_BETWEEN_PAUSE = 3000;
+    int IN_BETWEEN_PAUSE = 2000;
 
     /**
      * Sets whether the game is on in-between pause between two sets.
@@ -21,7 +21,7 @@ public interface WordSetPause {
             Thread.sleep(time);
         } catch (InterruptedException e) {
 //            e.printStackTrace();
-            Thread.currentThread().interrupt(); // Here!
+            Thread.currentThread().interrupt();
 //            throw new RuntimeException(e);
         }
     }
