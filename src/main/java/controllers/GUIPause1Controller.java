@@ -94,6 +94,10 @@ public class GUIPause1Controller implements Initializable {
     public void continueBtnOnClickHandler() throws IOException {
          this.gs = GameStatus.RUN;
          SceneManager.showScene(Scenes.GAME);
+         GUIGameController controller = Scenes.GAME.getController();
+         System.out.println(controller.toString());
+         controller.getEngine().restart();
+         System.out.println("dopo");
     }
 
     /**
@@ -164,6 +168,9 @@ public class GUIPause1Controller implements Initializable {
     public void yesBtnOnClickHandler() throws IOException {
         this.gs = GameStatus.OVER;
         SceneManager.showScene(Scenes.GAME);
+        GUIGameController controller = Scenes.GAME.getController();
+        controller.getEngine().reTry();
+        
 
     }
 
