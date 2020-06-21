@@ -13,20 +13,41 @@ public class SceneManager {
 
     public enum Scenes {
 
-        EXIT(getLoader("exit1"), loadScene(getLoader("exit1"))),
-        GAME(getLoader("game"), loadScene(getLoader("game"))),
-        GAMEOVER(getLoader("gameOver2"), loadScene(getLoader("gameOver2"))),
-        LEADERBOARD(getLoader("leaderboard2"), loadScene(getLoader("leaderboard2"))),
-        MENU(getLoader("menu"), loadScene(getLoader("menu"))),
-        PAUSE(getLoader("pause2"), loadScene(getLoader("pause2"))),
-        SETTINGS(getLoader("settings"), loadScene(getLoader("settings")));
+        /**
+         * 
+         */
+        EXIT(getLoader("exit1"), null),
+        /**
+         * 
+         */
+        GAME(getLoader("game"), null),
+        /**
+         * 
+         */
+        GAMEOVER(getLoader("gameOver2"), null),
+        /**
+         * 
+         */
+        LEADERBOARD(getLoader("leaderboard2"), null),
+        /**
+         * 
+         */
+        MENU(getLoader("menu"), null),
+        /**
+         * 
+         */
+        PAUSE(getLoader("pause2"), null),
+        /**
+         * 
+         */
+        SETTINGS(getLoader("settings"), null);
 
         private FXMLLoader loader;
         private Scene scene;
 
         Scenes(final FXMLLoader loader, final Scene scene) {
             this.loader = loader;
-            this.scene = scene;
+            this.scene = loadScene(loader);
         }
 
         public Scene getScene() {
