@@ -1,12 +1,13 @@
-package model;
+package model.world_state;
 
 import java.util.Set;
 
+import model.Character;
 import model.components.GameTimer;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.components.ScoreImpl;
-import word.Word;
+import model.word.Word;
 
 public class GameStateImpl implements GameState {
 
@@ -29,6 +30,7 @@ public class GameStateImpl implements GameState {
      * @return true if the value of the word position is equal to the unicorn one
      * 
      */
+    @Override
     public boolean isGameOver() {
         for (var i : wordSet) {
             if (i.getPosition().getValue() >= unicorn.getLocation().getValue()) {
@@ -39,7 +41,7 @@ public class GameStateImpl implements GameState {
     }
 
     /**
-     * this method reset everything: timer, score, set.
+     * This method reset everything: timer, score, set.
      */
     @Override
     public void gameOverState() {
@@ -52,6 +54,7 @@ public class GameStateImpl implements GameState {
      * 
      * @return true if the game is actually in a state of pause.
      */
+    @Override
     public boolean isPauseState() {
         return pause;
     }
@@ -61,6 +64,7 @@ public class GameStateImpl implements GameState {
      * @param pause
      * 
      */
+    @Override
     public void setPause(final boolean pause) {
         this.pause = pause;
     }

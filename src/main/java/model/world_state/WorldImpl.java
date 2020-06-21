@@ -1,10 +1,14 @@
-package model;
+package model.world_state;
 
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
+import model.Character;
+import model.CharacterImpl;
+import model.SoundManager;
+import model.SoundManagerImpl;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.components.ScoreImpl;
@@ -14,7 +18,7 @@ import model.generator.StringManager;
 import model.generator.StringManagerImpl;
 import model.generator.WordGenerator;
 import model.generator.WordGeneratorImpl;
-import word.Word;
+import model.word.Word;
 
 public class WorldImpl implements World {
 
@@ -28,9 +32,9 @@ public class WorldImpl implements World {
     private final WordGenerator wordGenerator;
     private final Score score;
     private final GameTimerImpl timer;
-    private final SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
-    private final SoundManager wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
-    private final SoundManager correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
+    private final SoundManager backgroundMusic;
+    private final SoundManager wrongHitSound;
+    private final SoundManager correctWordHitSound;
 
 
     public WorldImpl() {
@@ -42,33 +46,26 @@ public class WorldImpl implements World {
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
-
+        backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
+        wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
+        correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
 
     /**
      * 
-     * @return wordSet: the set that contain all the words of this set
+     * @return wordSet: a set containing all the words of this play set
      */
     @Override
     public Set<Word> getWordSet() {
         return this.wordSet;
     }
+
    /** 
-    * 
+    * @param set
     */
    @Override 
     public void setWordSet(final Set<Word> set) {
         this.wordSet = set;
-    }
-
-    /**
-     * 
-     * @return  true :if the wordSet is empty.
-     *          false: otherwise.
-     */
-    @Override
-    public boolean isOver() {
-        return wordSet.isEmpty();
     }
 
     /**
@@ -90,57 +87,8 @@ public class WorldImpl implements World {
     }
 
     /**
-     *
-     * @return activeWord (optional) the unique word active in this moment.
-     */
-    @Override
-    public Optional<Word> currentActiveWord() {
-        for (var i : this.wordSet) {
-            if (i.isActive()) {
-                return Optional.of(i);
-            }
-        }
-        return Optional.empty();
-    }
-
-    /**
      * 
-     * @return background music 
-     */
-    @Override
-    public SoundManager getBackgroundMusic() {
-        return this.backgroundMusic;
-    }
-
-    /**
-     * 
-     * @return a sound when you hit a wrong letter.
-     */
-    @Override
-    public SoundManager getWrongHitSound() {
-        return this.wrongHitSound;
-    }
-
-    /**
-     * 
-     * @return a sound when you finish to write a full word
-     */
-    @Override
-    public SoundManager getCorrectHitSound() {
-        return this.correctWordHitSound;
-    }
-
-    /**
-     * with the spawnWords method add all the words generated for this set in the
-     * setWord.
-     */
-    public void addWords() {
-        wordGenerator.spawnWords(0, RANGE, 0);
-    }
-
-    /**
-     * 
-     * @return gameState
+     * @return the current game's state
      */
     @Override
     public GameState getGameState() {
@@ -167,10 +115,68 @@ public class WorldImpl implements World {
     }
 
     /**
-     * when you complete a word, this method remove the word from the set if you
-     * chose to change the word that you are typing, this method set all the param
-     * to save the state of the word. this method also change the state of the
-     * character
+     * 
+     * @return background music 
+     */
+    @Override
+    public SoundManager getBackgroundMusic() {
+        return this.backgroundMusic;
+    }
+
+    /**
+     * 
+     * @return sound when you hit a wrong letter.
+     */
+    @Override
+    public SoundManager getWrongHitSound() {
+        return this.wrongHitSound;
+    }
+
+    /**
+     * 
+     * @return sound when you finish to write a full word
+     */
+    @Override
+    public SoundManager getCorrectHitSound() {
+        return this.correctWordHitSound;
+    }
+
+    /**
+     * with the spawnWords method, add all the words generated for this set in the
+     * words set.
+     */
+    public void addWords() {
+        wordGenerator.spawnWords(0, RANGE, 0);
+    }
+
+    /**
+     * 
+     * @return  true :if the wordSet is empty.
+     */
+    @Override
+    public boolean isOver() {
+        return wordSet.isEmpty();
+    }
+
+    /**
+    *
+    * @return activeWord (optional) the unique active word (if present) in the set.
+    */
+   @Override
+   public Optional<Word> currentActiveWord() {
+       for (var i : this.wordSet) {
+           if (i.isActive()) {
+               return Optional.of(i);
+           }
+       }
+       return Optional.empty();
+   }
+
+    /**
+     * When you choose to change the word to type, this method set all the param
+     * to save the state of the word.
+     * Then, it change the state of the character, that doesn't have a word's 
+     * position reference anymore
      */
     @Override
     public void changeActive() {
@@ -189,9 +195,10 @@ public class WorldImpl implements World {
 
     /**
      * 
-     *
-     * if you're typing the right letter of the active word this method set which is
-     * the next letter to control. else, it throw an IllegalArgumentException
+     * If you're typing the right letter of the active word this method set which is
+     * the next letter to control.
+     * If you complete a full word, you increase your combo and score.
+     * Else, it throw an IllegalArgumentException.
      */
     @Override
     public void damageActiveWord() {
@@ -212,12 +219,11 @@ public class WorldImpl implements World {
 
         } else {
             throw new IllegalArgumentException();
-            // System.out.println("non sono la parola su cui stai lavorando");
         }
     }
 
     /**
-     * it clear this set.
+     * It clear this set.
      */
     @Override
     public void resetSet() {
@@ -225,7 +231,7 @@ public class WorldImpl implements World {
     }
 
     /**
-      *this method make and update of: 
+      *this method make and update over: 
       *     unicorn's position
       *     set score and timer in a break pause
       *     increase the difficulty
@@ -247,3 +253,4 @@ public class WorldImpl implements World {
     }
 
 }
+

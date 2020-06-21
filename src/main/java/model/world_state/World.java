@@ -1,27 +1,29 @@
-package model;
+package model.world_state;
 
 import java.util.Optional;
 import java.util.Set;
 
+import model.Character;
+import model.SoundManager;
 import model.components.GameTimerImpl;
 import model.components.Score;
-import word.Word;
+import model.word.Word;
 
 public interface World {
 
-    boolean isOver();
     Set<Word> getWordSet();
     void setWordSet(Set<Word> set);
-    Optional<Word> currentActiveWord();
-    SoundManager getBackgroundMusic();
-    SoundManager getWrongHitSound();
-    SoundManager getCorrectHitSound();
-    void addWords();
     GameTimerImpl getTimer();
     Score getScore();
     GameState getGameState();
     void setGameState(GameState gameState);
     Character getUnicorn();
+    SoundManager getBackgroundMusic();
+    SoundManager getWrongHitSound();
+    SoundManager getCorrectHitSound();
+    void addWords();
+    boolean isOver();
+    Optional<Word> currentActiveWord();
     void changeActive();
     void damageActiveWord();
     void resetSet();
