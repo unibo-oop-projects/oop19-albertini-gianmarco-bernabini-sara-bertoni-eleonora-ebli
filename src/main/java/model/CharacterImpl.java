@@ -5,7 +5,8 @@ import java.util.Optional;
 import java.util.Set;
 import javafx.util.Pair;
 import model.components.ScoreImpl;
-import word.Word;
+import model.word.Word;
+import model.world_state.World;
 
 public class CharacterImpl implements Character {
     @SuppressWarnings("unused")

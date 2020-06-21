@@ -3,7 +3,7 @@ package controllers;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
-import model.World;
+import model.world_state.World;
 
 public class KeyListenerControllerImpl implements KeyListenerController {
     /**

@@ -1,7 +1,7 @@
 package controllers;
 
 import javafx.scene.Scene;
-import model.World;
+import model.world_state.World;
 
 public interface KeyListenerController {
     /**
