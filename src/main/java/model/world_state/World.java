@@ -7,6 +7,8 @@ import model.Character;
 import model.SoundManager;
 import model.components.GameTimerImpl;
 import model.components.Score;
+import model.difficulty.Difficulty;
+import model.generator.WordGenerator;
 import model.word.Word;
 
 public interface World {
@@ -27,4 +29,7 @@ public interface World {
     void damageActiveWord();
     void resetSet();
     void update();
+    boolean isWordSetPause();
+    void setWordSetPause(boolean wordSetPause);
+
 }

@@ -136,13 +136,6 @@ import view.SceneManager.Scenes;
      }
 
      public void restart() {
-         world.getGameState().setPause(false);
-         animTimerRender.start();
-         timerThread.start();
-         scoreThread.start();
-     }
-     
-     public void reTry() {
          world.getBackgroundMusic().loop();
          world.getGameState().setPause(false);
          animTimerRender.start();
@@ -151,5 +144,6 @@ import view.SceneManager.Scenes;
          scoreThread = new Thread(world.getScore());
          scoreThread.start();
      }
+
  
  }

@@ -16,16 +16,16 @@ import view.SceneManager;
 import view.SceneManager.Scenes;
 
 public class GUIPause1Controller implements Initializable {
-
-    public enum GameStatus {
-
-        /**
-         * Pause: when the game is in the PuaseState
-         * Run: is the state that start when you decide to continue the current match
-         * Over: when you decide to exit from the play, without saving.
-         */
-        PAUSE, RUN, OVER;
-    }
+//
+//    public enum GameStatus {
+//
+//        /**
+//         * Pause: when the game is in the PuaseState
+//         * Run: is the state that start when you decide to continue the current match
+//         * Over: when you decide to exit from the play, without saving.
+//         */
+//        PAUSE, RUN, OVER;
+//    }
 
     @FXML
     private VBox vertBox;
@@ -72,15 +72,15 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     private Label retryLbl;
 
-    private GameStatus gs = GameStatus.PAUSE;
-
-    /**
-     * 
-     * @return the current gameStatus.
-     */
-    public GameStatus getGameStatus() {
-        return gs;
-    }
+//    private GameStatus gs = GameStatus.PAUSE;
+//
+//    /**
+//     * 
+//     * @return the current gameStatus.
+//     */
+//    public GameStatus getGameStatus() {
+//        return gs;
+//    }
 
 
     /**
@@ -92,7 +92,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void continueBtnOnClickHandler() throws IOException {
-         this.gs = GameStatus.RUN;
+         //this.gs = GameStatus.RUN;
          SceneManager.showScene(Scenes.GAME);
          GUIGameController controller = Scenes.GAME.getController();
          System.out.println(controller.toString());
@@ -122,7 +122,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        this.gs = GameStatus.OVER;
+//        this.gs = GameStatus.OVER;
        SceneManager.showScene(Scenes.MENU);
     }
 
@@ -166,10 +166,10 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
-        this.gs = GameStatus.OVER;
+//        this.gs = GameStatus.OVER;
         SceneManager.showScene(Scenes.GAME);
         GUIGameController controller = Scenes.GAME.getController();
-        controller.getEngine().reTry();
+        controller.getEngine().restart();
         
 
     }
