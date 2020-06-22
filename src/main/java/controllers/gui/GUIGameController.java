@@ -1,9 +1,9 @@
-package controllers;
+package controllers.gui;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 import application.Main;
-import core.GameEngine;
+import controller.core.GameEngine;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
