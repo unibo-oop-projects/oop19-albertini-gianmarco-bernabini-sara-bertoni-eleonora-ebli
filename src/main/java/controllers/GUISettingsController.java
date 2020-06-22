@@ -15,6 +15,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import model.SoundManager;
 import view.SceneManager;
 import view.SceneManager.Scenes;
 
@@ -34,7 +35,6 @@ public class GUISettingsController implements Initializable {
     private static final String DIM60_CHOICE = "60%";
 
     private final ObservableList<String> screenSizeList = FXCollections.observableArrayList(FULL_SCREEN_CHOICE, DIM90_CHOICE, DIM75_CHOICE, DIM60_CHOICE);
-    private boolean musicSettings = true;
     private boolean soundSettings = true;
 
     @FXML
@@ -83,15 +83,6 @@ public class GUISettingsController implements Initializable {
 
     /**
      * 
-     * @return musicSettings
-     *      Current settings for music
-     */
-    public final boolean isMusicSettings() {
-        return this.musicSettings;
-    }
-
-    /**
-     * 
      * @return soundSettings
      *      Current settings for sounds
      */
@@ -101,7 +92,11 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void setMusicSettings() {
-        this.musicSettings = this.musicBox.isSelected();
+        if (this.musicBox.isSelected()) {
+            this.getSoundManager().loop();
+        } else {
+            this.getSoundManager().stop();
+        }
     }
 
     @FXML
@@ -141,6 +136,13 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void exitBtnOnClickHandler() throws IOException {
+        this.soundSettings = this.soundBox.isSelected();
         SceneManager.showScene(Scenes.MENU);
+    }
+
+    private SoundManager getSoundManager() {
+        final GUIGameController gameController = Scenes.GAME.getController();
+
+        return gameController.getEngine().getWorld().getBackgroundMusic();
     }
 }
