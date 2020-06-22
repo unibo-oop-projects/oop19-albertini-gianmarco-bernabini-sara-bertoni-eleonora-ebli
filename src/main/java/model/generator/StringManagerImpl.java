@@ -3,11 +3,13 @@ package model.generator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.security.InvalidParameterException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -23,20 +25,33 @@ public class StringManagerImpl implements StringManager {
     private final Map<Character, List<String>> wordsGroupedByInitial;
     private final Random random = new Random();
     private final int maxWord;
-    private static final int MAX_LETTER_SHORT = 4; // numero idoneo per file e algoritmo di scelta usati
+    private final int maxLettersShort;
 
     /**
      * Constructs a new string manager.
      * 
      * @param fileName
-     *                     the name of the file it takes words from.
+     *                       the name of the file it takes words from.
+     * @param lettersGap
+     *                       value that indicates the max number of letters to
+     *                       consider one word short.
+     * @throws IllegalArgumentException
+     *                                      if the file or the number are not
+     *                                      suitable for the rules chosen.
+     * 
      */
-    public StringManagerImpl(final String fileName) {
-        this.takeWordsFromFile(fileName);
+    public StringManagerImpl(final String fileName, final int lettersGap) {
+        this.maxLettersShort = lettersGap;
         this.wordsGroupedByInitial = Collections.unmodifiableMap(new HashMap<>(
                 this.takeWordsFromFile(fileName).stream().distinct().collect(Collectors.groupingBy(w -> w.charAt(0)))));
+        for (final List<String> list : this.wordsGroupedByInitial.values()) {
+            if (!list.stream().anyMatch(s -> s.length() <= lettersGap) || !list.stream().anyMatch(s -> s.length() > lettersGap)) {
+                throw new IllegalArgumentException("file and number chosen are not suitable");
 
+            }
+        }
         this.maxWord = this.wordsGroupedByInitial.keySet().size();
+
     }
 
     /**
@@ -48,11 +63,11 @@ public class StringManagerImpl implements StringManager {
         Set<String> wordsToSpawn = new HashSet<>();
         for (int s = 0, l = 0; s < nShortWord || l < nLongWord;) {
             String newWord = getWord(getRandomLetter(wordsToSpawn));
-            if (newWord.length() <= MAX_LETTER_SHORT && s < nShortWord) { // è corta
+            if (newWord.length() <= maxLettersShort && s < nShortWord) { // è corta
                 wordsToSpawn.add(newWord);
                 s++;
             }
-            if (newWord.length() > MAX_LETTER_SHORT && l < nLongWord) { // è lunga
+            if (newWord.length() > maxLettersShort && l < nLongWord) { // è lunga
                 wordsToSpawn.add(newWord);
                 l++;
             }
@@ -91,4 +106,7 @@ public class StringManagerImpl implements StringManager {
         return temp;
     }
 
+    private Exception illegalArgument(final String s) {
+        throw new IllegalArgumentException(s);
+    }
 }
