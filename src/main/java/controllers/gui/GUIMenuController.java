@@ -14,7 +14,6 @@ import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
 import view.SceneManager.Scenes;
-import view.SceneManager2.Scenes2;
 
 /**
  * The Controller related to the menu.fxml GUI.
