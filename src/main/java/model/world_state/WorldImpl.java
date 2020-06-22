@@ -26,9 +26,9 @@ public class WorldImpl implements World, WordSetPause {
 
     private static final double RANGE = 26.0;
     private static final double POS = RANGE / 2;
-    private static final int NUMBER = 4;
+    private static final int LETTERS_GAP = 4;
 
-    private Set<Word> wordSet = new HashSet<>();
+    private final Set<Word> wordSet = new HashSet<>();
     private final Character unicorn;
     private GameState gameState;
     private final Difficulty diff;
@@ -45,7 +45,7 @@ public class WorldImpl implements World, WordSetPause {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", NUMBER);
+        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", LETTERS_GAP);
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
@@ -53,23 +53,6 @@ public class WorldImpl implements World, WordSetPause {
         backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
-    }
-
-    /**
-     * Return true if you finish a set, so at the next render there must be the
-     * break.
-     */
-    @Override
-    public boolean isWordSetPause() {
-        return wordSetPause;
-    }
-
-    /**
-     * 
-     */
-    @Override
-    public void setWordSetPause(final boolean wordSetPause) {
-        this.wordSetPause = wordSetPause;
     }
 
     /**
@@ -83,20 +66,11 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
-     * @return the current time
+     * @return unicorn
      */
     @Override
-    public GameTimerImpl getTimer() {
-        return this.timer;
-    }
-
-    /**
-     * 
-     * @return the current score
-     */
-    @Override
-    public Score getScore() {
-        return this.score;
+    public Character getUnicorn() {
+        return this.unicorn;
     }
 
     /**
@@ -129,11 +103,20 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
-     * @return unicorn
+     * @return the current score
      */
     @Override
-    public Character getUnicorn() {
-        return this.unicorn;
+    public Score getScore() {
+        return this.score;
+    }
+
+    /**
+     * 
+     * @return the current time
+     */
+    @Override
+    public GameTimerImpl getTimer() {
+        return this.timer;
     }
 
     /**
@@ -181,6 +164,7 @@ public class WorldImpl implements World, WordSetPause {
      * with the spawnWords method, add all the words generated for this set in the
      * words set.
      */
+    @Override
     public void addWords() {
         wordGenerator.spawnWords(0, RANGE, 0);
     }
@@ -218,7 +202,7 @@ public class WorldImpl implements World, WordSetPause {
         final ScoreImpl globalScore = ScoreImpl.getScore();
         final Optional<Word> activeWordTemp = currentActiveWord();
         if (activeWordTemp.isPresent()) {
-            Word activeWord = activeWordTemp.get();
+            final Word activeWord = activeWordTemp.get();
             if (activeWord.getLength() > activeWord.getTyped()) {
                 globalScore.resetCombo();
                 activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
@@ -287,6 +271,22 @@ public class WorldImpl implements World, WordSetPause {
                 i.setPosition(new Pair<>(i.getPosition().getKey(), i.getPosition().getValue() + i.getSpeed()));
             }
         }
+    }
 
+    /**
+     * Return true if you finish a set, so at the next render there must be the
+     * break.
+     */
+    @Override
+    public boolean isWordSetPause() {
+        return wordSetPause;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void setWordSetPause(final boolean wordSetPause) {
+        this.wordSetPause = wordSetPause;
     }
 }

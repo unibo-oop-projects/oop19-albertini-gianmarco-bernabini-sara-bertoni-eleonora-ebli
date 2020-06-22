@@ -103,6 +103,22 @@ public class WordImpl implements Word {
     }
 
     /**
+     * @return word's speed
+     */
+    @Override
+    public double getSpeed() {
+        return speed;
+    }
+
+    /**
+     * @param speed
+     */
+    @Override
+    public void setSpeed(final double speed) {
+        this.speed = speed;
+    }
+
+    /**
      * @return word's position.
      */
     @Override
@@ -116,21 +132,6 @@ public class WordImpl implements Word {
     @Override
     public void setPosition(final Pair<Double, Double> position) {
         this.position = position;
-    }
-
-    /**
-     * @return word's speed
-     */
-    public double getSpeed() {
-        return speed;
-    }
-
-    /**
-     * @param speed
-     */
-    @Override
-    public void setSpeed(final double speed) {
-        this.speed = speed;
     }
 
     /**

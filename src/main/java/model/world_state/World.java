@@ -8,18 +8,17 @@ import model.SoundManager;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.difficulty.Difficulty;
-import model.generator.WordGenerator;
 import model.word.Word;
 
 public interface World {
 
     Set<Word> getWordSet();
-    GameTimerImpl getTimer();
-    Score getScore();
+    Character getUnicorn();
     GameState getGameState();
     void setGameState(GameState gameState);
     Difficulty getDiff();
-    Character getUnicorn();
+    Score getScore();
+    GameTimerImpl getTimer();
     SoundManager getBackgroundMusic();
     SoundManager getWrongHitSound();
     SoundManager getCorrectHitSound();

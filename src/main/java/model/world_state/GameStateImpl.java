@@ -11,10 +11,10 @@ import model.word.Word;
 
 public class GameStateImpl implements GameState {
 
-    private Set<Word> wordSet;
-    private Score score;
-    private GameTimer timer;
-    private Character unicorn;
+    private final Set<Word> wordSet;
+    private final Score score;
+    private final GameTimer timer;
+    private final Character unicorn;
     private boolean pause = false;
 
     public GameStateImpl(final Set<Word> wordSet, final Character unicorn) {

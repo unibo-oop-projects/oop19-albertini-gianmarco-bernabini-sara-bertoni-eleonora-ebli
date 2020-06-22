@@ -72,7 +72,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void continueBtnOnClickHandler() throws IOException {
          SceneManager.showScene(Scenes.GAME);
-         GUIGameController controller = Scenes.GAME.getController();
+         final GUIGameController controller = Scenes.GAME.getController();
          System.out.println(controller.toString());
          controller.getEngine().restart();
          System.out.println("dopo");
@@ -144,7 +144,7 @@ public class GUIPause1Controller implements Initializable {
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME);
-        GUIGameController controller = Scenes.GAME.getController();
+        final GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
         retryPane.setVisible(false);
 

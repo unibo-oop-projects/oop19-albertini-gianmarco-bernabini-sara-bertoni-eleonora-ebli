@@ -14,10 +14,10 @@ public interface Word {
     void setLength(int length);
     int getTyped();
     void setTyped(int typed);
-    Pair<Double, Double> getPosition();
-    void setPosition(Pair<Double, Double> pos);
     double getSpeed();
     void setSpeed(double speed);
+    Pair<Double, Double> getPosition();
+    void setPosition(Pair<Double, Double> pos);
     double wordGetY();
     double wordGetX();
     char getCharAt(int index);

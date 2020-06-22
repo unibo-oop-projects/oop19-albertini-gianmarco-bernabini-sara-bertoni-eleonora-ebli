@@ -83,7 +83,7 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME);
-        GUIGameController controller = Scenes.GAME.getController();
+        final GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
         saveBtn.setDisable(false);
         textText.clear();
