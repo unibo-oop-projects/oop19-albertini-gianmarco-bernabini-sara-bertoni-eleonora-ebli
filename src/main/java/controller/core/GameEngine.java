@@ -1,10 +1,10 @@
-package core;
+package controller.core;
 
  import java.util.HashMap;
  import java.util.Map;
 
 import application.Main;
-import controllers.GUIGameOver1Controller;
+import controllers.gui.GUIGameOver1Controller;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.event.EventHandler;

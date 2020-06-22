@@ -1,4 +1,4 @@
-package controllers;
+package controllers.gui;
 
 import javafx.scene.Scene;
 import model.world_state.World;
