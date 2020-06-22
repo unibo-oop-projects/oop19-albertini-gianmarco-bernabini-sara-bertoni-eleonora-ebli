@@ -34,7 +34,7 @@
          <children>
             <ImageView fitHeight="408.0" fitWidth="681.0">
                <image>
-                  <Image url="@../../../../../../images/2560.jpg" />
+                  <Image url="@../images/2560.jpg" />
                </image>
             </ImageView>
             <Button fx:id="noBtn" layoutX="99.0" layoutY="238.0" mnemonicParsing="false" onMouseClicked="#noBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="No, thanks" />

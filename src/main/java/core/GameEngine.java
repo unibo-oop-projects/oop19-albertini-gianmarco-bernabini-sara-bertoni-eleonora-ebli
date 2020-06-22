@@ -4,13 +4,18 @@ package core;
  import java.util.Map;
 
 import application.Main;
+import controllers.GUIGameOver1Controller;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.scene.control.Label;
 import javafx.stage.WindowEvent;
 import javafx.util.Pair;
- import model.world_state.World;
+import model.components.GameTimer;
+import model.components.GameTimerImpl;
+import model.components.Score;
+import model.components.ScoreImpl;
+import model.world_state.World;
  import model.world_state.WorldImpl;
  import view.GameBoard;
 import view.SceneManager;
@@ -58,7 +63,7 @@ import view.SceneManager.Scenes;
          timerThread.start();
          scoreThread = new Thread(world.getScore());
          scoreThread.start();
-         world.getBackgroundMusic().loop();
+         world.getBackgroundMusic().loop();// va nel menu
  
          animTimerRender = new AnimationTimer() {
  
@@ -77,23 +82,21 @@ import view.SceneManager.Scenes;
                  world.update();
  
                  if (world.getGameState().isPauseState()) {
-                     //world.getBackgroundMusic().stop();
                      SceneManager.showScene(Scenes.PAUSE);
                      animTimerRender.stop();
                      timerThread.interrupt();
                      scoreThread.interrupt();
 
                  }
-                 
+
                  if (world.getGameState().isGameOver()) {
-                     System.out.println("entra");
-                    //world.getBackgroundMusic().stop();
                    SceneManager.showScene(Scenes.GAMEOVER);
+                   GUIGameOver1Controller controller = Scenes.GAMEOVER.getController();
+                   controller.setLabel();
                     world.getGameState().gameOverState(); 
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();
-                    
 
                  }
              }
@@ -160,6 +163,19 @@ import view.SceneManager.Scenes;
          scoreThread = new Thread(world.getScore());
          scoreThread.start();
      }
-
- 
+     
+     /**
+      * @return a
+      */
+     public int getThisGameScore() {
+         return ScoreImpl.getScore().getGlobalScore();
+         
+     }
+     
+     /**
+      * @return b
+      */
+     public GameTimerImpl getThisGameTimer() {
+         return GameTimerImpl.getGameTimer();
+     }
  }

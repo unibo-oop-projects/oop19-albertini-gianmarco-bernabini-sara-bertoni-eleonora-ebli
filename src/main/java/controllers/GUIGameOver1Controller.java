@@ -129,12 +129,14 @@ public class GUIGameOver1Controller implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
+    }
 
+    /**
+     * 
+     */
+    public void setLabel() {
         scoreLbl.setText(ScoreImpl.getScore().toString());
-        System.out.println("sono entrato");
         timerLbl.setText(GameTimerImpl.getGameTimer().toString());
-//        System.out.println(timer.toString());
-
     }
 
     private void savePlayer() {
