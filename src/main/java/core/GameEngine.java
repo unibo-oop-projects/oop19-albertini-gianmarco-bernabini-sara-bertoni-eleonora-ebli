@@ -20,7 +20,9 @@ import view.SceneManager.Scenes;
  public class GameEngine {
  
      private static final double RANGE = 26.0;
+     private static final double POS = RANGE / 2;
      private static final long SLEEP = 2000;
+     private static final Pair<Double, Double> UNI_DEFAULT = new Pair<>(POS, 100.0);
  
      private World world;
      private AnimationTimer animTimerRender;
@@ -88,7 +90,6 @@ import view.SceneManager.Scenes;
                    SceneManager.showScene(Scenes.GAMEOVER);
                    GUIGameOver1Controller controller = Scenes.GAMEOVER.getController();
                    controller.setLabel();
-                    world.getGameState().gameOverState(); 
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();
@@ -136,6 +137,7 @@ import view.SceneManager.Scenes;
       */
      public void restart() {
          world.getGameState().setPause(false);
+         world.getUnicorn().setLocation(UNI_DEFAULT);
          animTimerRender.start();
          timerThread = new Thread(world.getTimer());
          timerThread.start();
@@ -150,6 +152,7 @@ import view.SceneManager.Scenes;
          world.getGameState().setPause(false);
          world.getDiff().reset();
          world.getGameState().gameOverState();
+         world.getUnicorn().setLocation(UNI_DEFAULT);
          animTimerRender.start();
          timerThread = new Thread(world.getTimer());
          timerThread.start();
