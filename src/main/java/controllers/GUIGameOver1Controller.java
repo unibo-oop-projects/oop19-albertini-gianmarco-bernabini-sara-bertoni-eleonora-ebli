@@ -57,10 +57,6 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     private Tooltip infoName;
 
-    private final ScoreImpl score = ScoreImpl.getScore();
-
-    private final GameTimerImpl timer = GameTimerImpl.getGameTimer();
-
     private String nickname;
 
     /**
@@ -159,7 +155,8 @@ public class GUIGameOver1Controller implements Initializable {
             nickname = textText.getText();
             textText.setEditable(false);
         }
-
+        final ScoreImpl score = ScoreImpl.getScore();
+        final GameTimerImpl timer = GameTimerImpl.getGameTimer();
         final PlayerImpl player = new PlayerImpl(nickname, timer, score.getGlobalScore());
         LeaderboardImpl.getLeaderboard().addPlayer(player);
         player.getPosition();

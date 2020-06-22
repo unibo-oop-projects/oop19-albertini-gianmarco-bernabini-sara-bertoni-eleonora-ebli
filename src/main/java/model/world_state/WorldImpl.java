@@ -34,10 +34,10 @@ public class WorldImpl implements World, WordSetPause {
     private final WordGenerator wordGenerator;
     private final Score score;
     private final GameTimerImpl timer;
-    private final SoundManager backgroundMusic;
     private final SoundManager wrongHitSound;
     private final SoundManager correctWordHitSound;
     private boolean wordSetPause;
+    private boolean settings = true;
 
 
     public WorldImpl() {
@@ -49,7 +49,6 @@ public class WorldImpl implements World, WordSetPause {
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
-        backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
@@ -138,15 +137,6 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
-     * @return background music 
-     */
-    @Override
-    public SoundManager getBackgroundMusic() {
-        return this.backgroundMusic;
-    }
-
-    /**
-     * 
      * @return sound when you hit a wrong letter.
      */
     @Override
@@ -161,6 +151,20 @@ public class WorldImpl implements World, WordSetPause {
     @Override
     public SoundManager getCorrectHitSound() {
         return this.correctWordHitSound;
+    }
+
+    /**
+     * @return settings
+     */
+    public boolean isSettings() {
+        return settings;
+    }
+
+    /**
+     * @param settings
+     */
+    public void setSettings(final boolean settings) {
+        this.settings = settings;
     }
 
     /**
@@ -233,7 +237,9 @@ public class WorldImpl implements World, WordSetPause {
             activeWord.setTyped(activeWord.getTyped() + 1);
 
             if (activeWord.getLength() == activeWord.getTyped()) {
-                correctWordHitSound.play();
+                if (settings) {
+                    correctWordHitSound.play();
+                }
                 globalScore.incCombo();
                 globalScore.setPoints(activeWord.getTyped());
                 wordSet.remove(activeWord);

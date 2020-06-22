@@ -11,10 +11,6 @@ import javafx.event.EventHandler;
 import javafx.scene.control.Label;
 import javafx.stage.WindowEvent;
 import javafx.util.Pair;
-import model.components.GameTimer;
-import model.components.GameTimerImpl;
-import model.components.Score;
-import model.components.ScoreImpl;
 import model.world_state.World;
  import model.world_state.WorldImpl;
  import view.GameBoard;
@@ -63,7 +59,6 @@ import view.SceneManager.Scenes;
          timerThread.start();
          scoreThread = new Thread(world.getScore());
          scoreThread.start();
-         world.getBackgroundMusic().loop();// va nel menu
  
          animTimerRender = new AnimationTimer() {
  
@@ -102,7 +97,7 @@ import view.SceneManager.Scenes;
              }
          };
          animTimerRender.start();
-         
+
          Main.getPrimaryStage().setOnCloseRequest(new EventHandler<WindowEvent>() {
              @Override
              public void handle(final WindowEvent t) {
@@ -137,10 +132,9 @@ import view.SceneManager.Scenes;
      }
 
      /**
-      * 
+      * re-start the game, after the pause state.
       */
      public void restart() {
-         world.getBackgroundMusic().loop();
          world.getGameState().setPause(false);
          animTimerRender.start();
          timerThread = new Thread(world.getTimer());
@@ -150,10 +144,9 @@ import view.SceneManager.Scenes;
      }
 
      /**
-      * 
+      * load  a new game.
       */
      public void reTry() {
-         world.getBackgroundMusic().loop();
          world.getGameState().setPause(false);
          world.getDiff().reset();
          world.getGameState().gameOverState();
@@ -163,19 +156,5 @@ import view.SceneManager.Scenes;
          scoreThread = new Thread(world.getScore());
          scoreThread.start();
      }
-     
-     /**
-      * @return a
-      */
-     public int getThisGameScore() {
-         return ScoreImpl.getScore().getGlobalScore();
-         
-     }
-     
-     /**
-      * @return b
-      */
-     public GameTimerImpl getThisGameTimer() {
-         return GameTimerImpl.getGameTimer();
-     }
+
  }
