@@ -87,6 +87,11 @@ public class GUIGameOver1Controller implements Initializable {
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME);
+        GUIGameController controller = Scenes.GAME.getController();
+        controller.getEngine().reTry();
+        saveBtn.setDisable(false);
+        textText.clear();
+        textText.setEditable(true);
     }
 
     /**
@@ -124,10 +129,11 @@ public class GUIGameOver1Controller implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
-        scoreLbl.setText(score.toString());
-        System.out.println(score.toString());
-        timerLbl.setText(timer.toString());
-        System.out.println(timer.toString());
+
+        scoreLbl.setText(ScoreImpl.getScore().toString());
+        System.out.println("sono entrato");
+        timerLbl.setText(GameTimerImpl.getGameTimer().toString());
+//        System.out.println(timer.toString());
 
     }
 

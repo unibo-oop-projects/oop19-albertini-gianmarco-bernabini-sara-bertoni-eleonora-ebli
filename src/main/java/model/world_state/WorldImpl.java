@@ -203,14 +203,17 @@ public class WorldImpl implements World, WordSetPause {
     @Override
     public void changeActive() {
         final ScoreImpl globalScore = ScoreImpl.getScore();
-        final Word activeWord = currentActiveWord().get();
-        if (activeWord.getLength() > activeWord.getTyped()) {
-            globalScore.resetCombo();
-            activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
-            activeWord.setWord(activeWord.getWord().substring(activeWord.getTyped()));
-            activeWord.setTyped(0);
-            activeWord.setActive(false);
-            globalScore.setPoints(activeWord.getTyped());
+        final Optional<Word> activeWordTemp = currentActiveWord();
+        if (activeWordTemp.isPresent()) {
+            Word activeWord = activeWordTemp.get();
+            if (activeWord.getLength() > activeWord.getTyped()) {
+                globalScore.resetCombo();
+                activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
+                activeWord.setWord(activeWord.getWord().substring(activeWord.getTyped()));
+                activeWord.setTyped(0);
+                activeWord.setActive(false);
+                globalScore.setPoints(activeWord.getTyped());
+            }
         }
         unicorn.changeAiming(false);
     }

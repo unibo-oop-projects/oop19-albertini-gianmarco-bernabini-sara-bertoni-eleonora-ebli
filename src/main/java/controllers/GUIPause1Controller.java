@@ -147,7 +147,6 @@ public class GUIPause1Controller implements Initializable {
         GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
         retryPane.setVisible(false);
-        
 
     }
 
@@ -157,6 +156,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
+        System.out.println("pausa");
         tutorialText.setVisible(false);
         closeBtn.setVisible(false);
         retryPane.setVisible(false);

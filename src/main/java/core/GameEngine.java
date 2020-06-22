@@ -3,9 +3,13 @@ package core;
  import java.util.HashMap;
  import java.util.Map;
 
- import javafx.animation.AnimationTimer;
- import javafx.scene.control.Label;
- import javafx.util.Pair;
+import application.Main;
+import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
+import javafx.event.EventHandler;
+import javafx.scene.control.Label;
+import javafx.stage.WindowEvent;
+import javafx.util.Pair;
  import model.world_state.World;
  import model.world_state.WorldImpl;
  import view.GameBoard;
@@ -72,18 +76,6 @@ import view.SceneManager.Scenes;
                   }
                  world.update();
  
-                 if (world.getGameState().isGameOver()) {
-                    //world.getBackgroundMusic().stop();
-//                    SceneManager.showScene(Scenes.GAMEOVER);
-//                    System.out.println(world.getScore().getGlobalScore());
-//                    System.out.println(world.getTimer().getGameTimer());
-                    animTimerRender.stop();
-                    timerThread.interrupt();
-                    scoreThread.interrupt();
-                    world.getGameState().gameOverState();
-
-                 }
- 
                  if (world.getGameState().isPauseState()) {
                      //world.getBackgroundMusic().stop();
                      SceneManager.showScene(Scenes.PAUSE);
@@ -92,9 +84,29 @@ import view.SceneManager.Scenes;
                      scoreThread.interrupt();
 
                  }
+                 
+                 if (world.getGameState().isGameOver()) {
+                     System.out.println("entra");
+                    //world.getBackgroundMusic().stop();
+                   SceneManager.showScene(Scenes.GAMEOVER);
+                    world.getGameState().gameOverState(); 
+                    animTimerRender.stop();
+                    timerThread.interrupt();
+                    scoreThread.interrupt();
+                    
+
+                 }
              }
          };
          animTimerRender.start();
+         
+         Main.getPrimaryStage().setOnCloseRequest(new EventHandler<WindowEvent>() {
+             @Override
+             public void handle(final WindowEvent t) {
+                 Platform.exit();
+                 System.exit(0);
+             }
+         });
 
      }
  
