@@ -11,7 +11,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIGameOver1Controller">
+<AnchorPane prefHeight="600.0" prefWidth="1280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.GUIGameOver1Controller">
    <children>
       <Label fx:id="gameOverLbl" layoutX="353.0" layoutY="14.0" text="GAME OVER" textFill="#c724a8">
          <font>
@@ -38,7 +38,7 @@
             <Font name="Ravie" size="24.0" />
          </font>
       </Label>
-      <VBox fx:id="vrtBox" alignment="CENTER" fillWidth="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" layoutX="636.0" layoutY="277.0" prefHeight="269.0" prefWidth="186.0" spacing="50.0">
+      <VBox fx:id="vrtBox" alignment="CENTER" fillWidth="true" layoutX="636.0" layoutY="277.0" prefHeight="269.0" prefWidth="186.0" spacing="50.0">
          <children>
             <Button fx:id="reStartBtn" alignment="CENTER" onMouseClicked="#reStartBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Re-Start" />
             <Button fx:id="leaderboardBtn" mnemonicParsing="false" onMouseClicked="#leaderBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Leaderboard" />
