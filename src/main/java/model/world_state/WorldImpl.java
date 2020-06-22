@@ -26,6 +26,7 @@ public class WorldImpl implements World, WordSetPause {
 
     private static final double RANGE = 26.0;
     private static final double POS = RANGE / 2;
+    private static final int NUMBER = 4;
 
     private Set<Word> wordSet = new HashSet<>();
     private final Character unicorn;
@@ -34,27 +35,29 @@ public class WorldImpl implements World, WordSetPause {
     private final WordGenerator wordGenerator;
     private final Score score;
     private final GameTimerImpl timer;
+    private final SoundManager backgroundMusic;
     private final SoundManager wrongHitSound;
     private final SoundManager correctWordHitSound;
     private boolean wordSetPause;
     private boolean settings = true;
 
-
     public WorldImpl() {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt");
+        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", NUMBER);
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
+        backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
 
     /**
-     * Return true if you finish a set, so at the next render there must be the break.
+     * Return true if you finish a set, so at the next render there must be the
+     * break.
      */
     @Override
     public boolean isWordSetPause() {
@@ -68,8 +71,6 @@ public class WorldImpl implements World, WordSetPause {
     public void setWordSetPause(final boolean wordSetPause) {
         this.wordSetPause = wordSetPause;
     }
-
-
 
     /**
      * 
@@ -137,6 +138,15 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
+     * @return background music
+     */
+    @Override
+    public SoundManager getBackgroundMusic() {
+        return this.backgroundMusic;
+    }
+
+    /**
+     * 
      * @return sound when you hit a wrong letter.
      */
     @Override
@@ -177,7 +187,7 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
-     * @return  true :if the wordSet is empty.
+     * @return true :if the wordSet is empty.
      */
     @Override
     public boolean isOver() {
@@ -185,24 +195,23 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-    *
-    * @return activeWord (optional) the unique active word (if present) in the set.
-    */
-   @Override
-   public Optional<Word> currentActiveWord() {
-       for (var i : this.wordSet) {
-           if (i.isActive()) {
-               return Optional.of(i);
-           }
-       }
-       return Optional.empty();
-   }
+     *
+     * @return activeWord (optional) the unique active word (if present) in the set.
+     */
+    @Override
+    public Optional<Word> currentActiveWord() {
+        for (var i : this.wordSet) {
+            if (i.isActive()) {
+                return Optional.of(i);
+            }
+        }
+        return Optional.empty();
+    }
 
     /**
-     * When you choose to change the word to type, this method set all the param
-     * to save the state of the word.
-     * Then, it change the state of the character, that doesn't have a word's 
-     * position reference anymore
+     * When you choose to change the word to type, this method set all the param to
+     * save the state of the word. Then, it change the state of the character, that
+     * doesn't have a word's position reference anymore
      */
     @Override
     public void changeActive() {
@@ -225,9 +234,8 @@ public class WorldImpl implements World, WordSetPause {
     /**
      * 
      * If you're typing the right letter of the active word this method set which is
-     * the next letter to control.
-     * If you complete a full word, you increase your combo and score.
-     * Else, it throw an IllegalArgumentException.
+     * the next letter to control. If you complete a full word, you increase your
+     * combo and score. Else, it throw an IllegalArgumentException.
      */
     @Override
     public void damageActiveWord() {
@@ -245,7 +253,7 @@ public class WorldImpl implements World, WordSetPause {
                 wordSet.remove(activeWord);
                 unicorn.changeAiming(false);
             } else {
-                 activeWord.setFirstLetter(activeWord.getCharAt(activeWord.getTyped()));
+                activeWord.setFirstLetter(activeWord.getCharAt(activeWord.getTyped()));
             }
 
         } else {
@@ -262,15 +270,12 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-      *this method make and update over: 
-      *     unicorn's position
-      *     set score and timer in a break pause
-      *     increase the difficulty
-      *     spawn a new set of words.
+     * this method make and update over: unicorn's position set score and timer in a
+     * break pause increase the difficulty spawn a new set of words.
      */
     @Override
     public void update() {
-        if (isOver()) { 
+        if (isOver()) {
             unicorn.changeAiming(false);
             getTimer().setWordSetPause(true);
             getScore().setWordSetPause(true);
