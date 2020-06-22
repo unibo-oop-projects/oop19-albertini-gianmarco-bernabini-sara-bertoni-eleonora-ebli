@@ -20,6 +20,7 @@ public interface World {
     void setGameState(GameState gameState);
     Difficulty getDiff();
     Character getUnicorn();
+    SoundManager getBackgroundMusic();
     SoundManager getWrongHitSound();
     SoundManager getCorrectHitSound();
     boolean isSettings();
