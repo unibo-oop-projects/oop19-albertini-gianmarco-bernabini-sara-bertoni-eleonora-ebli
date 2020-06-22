@@ -25,7 +25,7 @@
             <ComboBox fx:id="screenSizeBox" focusTraversable="false" onAction="#screenSizeSelection" prefHeight="41.0" prefWidth="154.0" promptText="Screen Size" />
             <CheckBox fx:id="musicBox" mnemonicParsing="false" onAction="#setMusicSettings" selected="true" text="Music" />
             <CheckBox fx:id="soundBox" mnemonicParsing="false" onAction="#setSoundSettings" selected="true" text="Sound" />
-            <Button fx:id="exitBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Back to Menu">
+            <Button fx:id="exitBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Save and exit">
                <effect>
                   <DropShadow />
                </effect>

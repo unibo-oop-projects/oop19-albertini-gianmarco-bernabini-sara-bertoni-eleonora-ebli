@@ -34,8 +34,8 @@ public class GUISettingsController implements Initializable {
     private static final String DIM60_CHOICE = "60%";
 
     private final ObservableList<String> screenSizeList = FXCollections.observableArrayList(FULL_SCREEN_CHOICE, DIM90_CHOICE, DIM75_CHOICE, DIM60_CHOICE);
-    private boolean musicSettings;
-    private boolean soundSettings;
+    private boolean musicSettings = true;
+    private boolean soundSettings = true;
 
     @FXML
     private ImageView img;

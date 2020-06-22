@@ -79,7 +79,9 @@ public class CharacterImpl implements Character {
             if (this.isCorrect(letter, world.currentActiveWord())) {
                 world.damageActiveWord();
             } else {
-                world.getWrongHitSound().play();
+                if(world.getSettingsController.isSoundSettings()) {
+                    world.getWrongHitSound().play();
+                }
                 this.wrongInput();
             }
         } else {
@@ -90,7 +92,9 @@ public class CharacterImpl implements Character {
                 this.changeAiming(true);
                 this.hit(letter, world);
             } else {
-                world.getWrongHitSound().play();
+                if(world.getSettingsController.isSoundSettings()) {
+                    world.getWrongHitSound().play();
+                }
                 this.wrongInput();
             }
         }
