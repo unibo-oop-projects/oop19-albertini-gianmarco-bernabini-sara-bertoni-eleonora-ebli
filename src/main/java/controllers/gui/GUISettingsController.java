@@ -1,4 +1,4 @@
-package controllers;
+package controllers.gui;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -15,6 +15,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import model.SoundManager;
 import view.SceneManager;
 import view.SceneManager.Scenes;
 
@@ -24,17 +25,35 @@ import view.SceneManager.Scenes;
  */
 public class GUISettingsController implements Initializable {
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double FULL_SCREEN = 1.0;
-    private static final double BIG = 0.90;
-    private static final double MEDIUM = 0.75;
-    private static final double SMALL = 0.60;
-    private static final String FULL_SCREEN_CHOICE = "FULL SCREEN";
-    private static final String DIM90_CHOICE = "90%";
-    private static final String DIM75_CHOICE = "75%";
-    private static final String DIM60_CHOICE = "60%";
+    private static final String FULL_SCREEN = "FULL SCREEN";
+    private static final String BIG = "90%";
+    private static final String MEDIUM = "75%";
+    private static final String SMALL = "60%";
 
-    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList(FULL_SCREEN_CHOICE, DIM90_CHOICE, DIM75_CHOICE, DIM60_CHOICE);
-    private boolean musicSettings = true;
+    private enum ScreenSizes {
+        FULL_SCREEN("FULL SCREEN", 1.0),
+        BIG("90%", 0.9),
+        MEDIUM("75%", 0.75),
+        SMALL("60%", 0.6);
+
+        private final String label;
+        private final Double value;
+
+        ScreenSizes(final String string, final double d) {
+            this.label = string;
+            this.value = d;
+        }
+
+        public String getLabel() {
+            return this.label;
+        }
+
+        public Double getValue() {
+            return this.value;
+        }
+    }
+
+    private final ObservableList<String> screenSizeList = FXCollections.observableArrayList(ScreenSizes.FULL_SCREEN.getLabel(), ScreenSizes.BIG.getLabel(), ScreenSizes.MEDIUM.getLabel(), ScreenSizes.SMALL.getLabel());
     private boolean soundSettings = true;
 
     @FXML
@@ -56,7 +75,7 @@ public class GUISettingsController implements Initializable {
     public final void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
 
-        screenSizeBox.setValue(DIM90_CHOICE);
+        screenSizeBox.setValue(ScreenSizes.BIG.getLabel());
         screenSizeBox.setItems(screenSizeList);
     }
 
@@ -67,27 +86,18 @@ public class GUISettingsController implements Initializable {
      */
     public final Double getScreenSizeDimensions() {
         switch (screenSizeBox.getValue()) {
-        case FULL_SCREEN_CHOICE: 
-            return FULL_SCREEN;
-        case DIM90_CHOICE:
-            return BIG;
-        case DIM75_CHOICE:
-            return MEDIUM;
-        case DIM60_CHOICE:
-            return SMALL;
+        case FULL_SCREEN: 
+            return ScreenSizes.FULL_SCREEN.getValue();
+        case BIG:
+            return ScreenSizes.BIG.getValue();
+        case MEDIUM:
+            return ScreenSizes.MEDIUM.getValue();
+        case SMALL:
+            return ScreenSizes.SMALL.getValue();
         default:
             System.out.println("Error, screenSizeSettings not detected.");
             return 0.0;
         }
-    }
-
-    /**
-     * 
-     * @return musicSettings
-     *      Current settings for music
-     */
-    public final boolean isMusicSettings() {
-        return this.musicSettings;
     }
 
     /**
@@ -101,7 +111,11 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void setMusicSettings() {
-        this.musicSettings = this.musicBox.isSelected();
+        if (this.musicBox.isSelected()) {
+            this.getSoundManager().loop();
+        } else {
+            this.getSoundManager().stop();
+        }
     }
 
     @FXML
@@ -115,23 +129,23 @@ public class GUISettingsController implements Initializable {
         final Stage stage = Main.getPrimaryStage();
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
-            case FULL_SCREEN_CHOICE: 
+            case FULL_SCREEN: 
                 stage.setFullScreen(true);
                 break;
-            case DIM90_CHOICE:
+            case BIG:
                 stage.setFullScreen(false);
-                stage.setWidth(SCREEN_SIZE.getWidth() * BIG);
-                stage.setHeight(SCREEN_SIZE.getHeight() * BIG);
+                stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.BIG.getValue());
+                stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.BIG.getValue());
                 break;
-            case DIM75_CHOICE:
+            case MEDIUM:
                 stage.setFullScreen(false);
-                stage.setWidth(SCREEN_SIZE.getWidth() * MEDIUM);
-                stage.setHeight(SCREEN_SIZE.getHeight() * MEDIUM);
+                stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.MEDIUM.getValue());
+                stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.MEDIUM.getValue());
                 break;
-            case DIM60_CHOICE:
+            case SMALL:
                 stage.setFullScreen(false);
-                stage.setWidth(SCREEN_SIZE.getWidth() * SMALL);
-                stage.setHeight(SCREEN_SIZE.getHeight() * SMALL);
+                stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.SMALL.getValue());
+                stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.SMALL.getValue());
                 break;
             default:
                 System.out.println("Error, screenSizeSettings not detected.");
@@ -141,6 +155,13 @@ public class GUISettingsController implements Initializable {
 
     @FXML
     public final void exitBtnOnClickHandler() throws IOException {
+        this.soundSettings = this.soundBox.isSelected();
         SceneManager.showScene(Scenes.MENU);
+    }
+
+    private SoundManager getSoundManager() {
+        final GUIGameController gameController = Scenes.GAME.getController();
+
+        return gameController.getEngine().getWorld().getBackgroundMusic();
     }
 }
