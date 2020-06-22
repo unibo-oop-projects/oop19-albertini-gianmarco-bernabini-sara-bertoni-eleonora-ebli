@@ -29,7 +29,7 @@
             <Button fx:id="menuBtn" mnemonicParsing="false" onMouseClicked="#menuBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Back to Menu" />
          </children>
       </VBox>
-      <TextArea fx:id="tutorialText" editable="false" layoutX="356.0" layoutY="49.0" prefHeight="463.0" prefWidth="322.0" text=" tutorial testuale:&#10;bla bla bla&#10;....&#10;" />
+      <TextArea fx:id="tutorialText" editable="false" layoutX="356.0" layoutY="49.0" prefHeight="463.0" prefWidth="322.0" text="Greetings hero of the UNIcorns!&#10;In this game you have to defend UNIvale!&#10; Stop the terrible CLOUDs to bring &#10;rain and storms over this happy place.&#10;To do so you just have to TYPE &#10;the name you see on them as fast as possible &#10;using the KEYBOARD. &#10;But beware! &#10;The more time it takes you the less &#10;poits you'll make! &#10;Keep typing correctly and &#10;you'll get a juicy reward!&#10; A UNIcombo!&#10; The bigger the UNIcombo the higher &#10;the score you will be rewarded for &#10;destroying a CLOUD.&#10;If you type wrong the UNIcombo will be lost,&#10; so be careful hero!&#10;You can even CHANGE your AIM while&#10; playing using BACKSPACE, so you &#10;can get that rogue of a CLOUD before &#10;it gets to the end!&#10;You can go back to the MENU at any&#10; time by pressing ESCAPE.&#10;Be brave, be UNIhero!&#10;" />
       <Pane fx:id="retryPane" layoutX="189.0" layoutY="89.0" prefHeight="400.0" prefWidth="681.0">
          <children>
             <ImageView fitHeight="408.0" fitWidth="681.0">
