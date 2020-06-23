@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.image.*?>
@@ -13,10 +14,13 @@
             <Image url="@../images/sad.png" />
          </image>
       </ImageView>
-      <Text fx:id="sureTxt" fill="#c724a8" layoutX="401.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Are you sure!?" wrappingWidth="301.453125">
+      <Text fx:id="sureTxt" fill="#da1e92" layoutX="437.0" layoutY="188.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Are you sure!?" wrappingWidth="243.453125" AnchorPane.leftAnchor="437.0">
          <font>
-            <Font name="Ravie" size="56.0" />
+            <Font size="56.0" />
          </font>
+         <effect>
+            <Glow />
+         </effect>
       </Text>
       <Button fx:id="noBtn" layoutX="398.0" layoutY="339.0" mnemonicParsing="false" onMouseClicked="#noBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="No..." />
       <Button fx:id="yesBtn" layoutX="604.0" layoutY="339.0" mnemonicParsing="false" onMouseClicked="#yesBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="YES" />
