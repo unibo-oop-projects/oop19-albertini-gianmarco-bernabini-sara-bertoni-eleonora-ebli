@@ -71,5 +71,6 @@ public final class GUIGameController implements Initializable {
         SceneManager.setSceneBackground(img);
         this.engine = new GameEngine();
         this.keyList = new KeyListenerControllerImpl();
+
     }
 }
