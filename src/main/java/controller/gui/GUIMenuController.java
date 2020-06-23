@@ -62,7 +62,7 @@ public final class GUIMenuController implements Initializable {
 //        } else {
 //            controller.newTry();
 //        }
-        GUISettingsController controller = Scenes.SETTINGS.getController();
+        GUISettingsControllerImpl controller = Scenes.SETTINGS.getController();
         gcontroller.getEngine().getWorld().setSettings(controller.isSoundSettings());
     }
 

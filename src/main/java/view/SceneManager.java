@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import application.Main;
-import controller.gui.GUISettingsController;
+import controller.gui.GUISettingsControllerImpl;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
