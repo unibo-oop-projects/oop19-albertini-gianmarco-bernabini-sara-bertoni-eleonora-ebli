@@ -18,7 +18,7 @@ import javafx.scene.layout.VBox;
 import model.ranking.LeaderboardImpl;
 import model.ranking.Player;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 /**
  * The Controller related to the main.fxml GUI.
@@ -81,7 +81,7 @@ public final class GUILeaderboardController implements Initializable {
         if (leaderboardPane.isVisible()) {
             leaderboardPane.setVisible(false);
             infoScoreDialog.setVisible(true);
-            infoBtn.setText("Back to the leaderboard");
+            infoBtn.setText("Back to leaderboard");
             tooltip.setText("Click me if you wanna return to the leaderboard ;)");
         } else {
             leaderboardPane.setVisible(true);

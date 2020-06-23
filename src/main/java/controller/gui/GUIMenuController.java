@@ -13,7 +13,7 @@ import javafx.scene.image.ImageView;
 import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 /**
  * The Controller related to the menu.fxml GUI.
@@ -56,11 +56,11 @@ public final class GUIMenuController implements Initializable {
     public void startBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
         GUIGameController gcontroller = Scenes.GAME.getController();
-        gcontroller.firstTry();
         GUISettingsController controller = Scenes.SETTINGS.getController();
         if (controller != null) {
             gcontroller.getEngine().getWorld().setSettings(controller.isSoundSettings());
         }
+        gcontroller.firstTry();
     }
 
     /**

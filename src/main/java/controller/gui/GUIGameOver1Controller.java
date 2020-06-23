@@ -17,7 +17,7 @@ import model.components.ScoreImpl;
 import model.ranking.LeaderboardImpl;
 import model.ranking.PlayerImpl;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 public class GUIGameOver1Controller implements Initializable {
 

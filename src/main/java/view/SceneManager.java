@@ -2,129 +2,23 @@ package view;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;
-import java.io.IOException;
 import java.util.Objects;
 
 import application.Main;
 import controller.gui.GUISettingsController;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Pane;
 
 public final class SceneManager {
-
-    public enum Scenes {
-
-        /**
-         * 
-         */
-        EXIT("exit1"),
-        /**
-         * 
-         */
-        GAME("game"),
-        /**
-         * 
-         */
-        GAMEOVER("gameOver2"),
-        /**
-         * 
-         */
-        LEADERBOARD("leaderboard2"),
-        /**
-         * 
-         */
-        MENU("menu"),
-        /**
-         * 
-         */
-        PAUSE("pause2"),
-        /**
-         * 
-         */
-        SETTINGS("settings");
-
-        private final String fileName;
-        private FXMLLoader loader;
-        private Scene scene;
-
-        Scenes(final String fileName) {
-            this.fileName = fileName;
-        }
-
-        public Scene getOldScene() {
-            return this.scene;
-        }
-
-        public Scene getNewScene() {
-            FXMLLoader loader = getLoader(this.fileName);
-            this.loader = loader;
-            Scene s = loadScene(loader);
-            this.scene = s;
-            return s;
-        }
-
-        /**
-         * 
-         * @param <T>
-         *      the type of the controller
-         * @return the controller associated with the root object
-         */
-        public <T> T getController() {
-            if (this.loader != null) {
-                return this.loader.getController();
-            } else {
-                this.loader = getLoader(this.fileName);
-                return this.loader.getController();
-            }
-        }
-
-        private Scene loadScene(final FXMLLoader loader) {
-            Parent root = null;
-            try {
-                root = loader.load();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            if (getActualScreenDim() == FULLSCREEN) {
-                return new Scene(root);
-            } else {
-                return new Scene(root, MAX_WIDTH * getActualScreenDim(), MAX_HEIGHT * getActualScreenDim());
-            }
-        }
-
-        private FXMLLoader getLoader(final String s) {
-            final String name = Objects.requireNonNull(s, "I can't load any scene if you don't give me the right name");
-            return new FXMLLoader(ClassLoader.getSystemResource("layouts/" + name + ".fxml"));
-        }
-
-        private double getActualScreenDim() {
-            if (Scenes.SETTINGS.getController() != null) {
-                GUISettingsController sc = Scenes.SETTINGS.getController();
-                dim = sc.getScreenSizeDimensions();
-            }
-            return dim;
-        }
-    }
 
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final double MAX_HEIGHT = SCREEN_SIZE.getHeight();
     private static final double MAX_WIDTH = SCREEN_SIZE.getWidth();
-    private static final double DEFAULT = 0.9;
     private static final double FULLSCREEN = 1.0;
+    private static final double DEFAULT = 0.9;
     private static double dim = DEFAULT;
 
     private SceneManager() { }
-
-    public static double getMaxHeight() {
-        return MAX_HEIGHT;
-    }
-
-    public static double getMaxWidth() {
-        return MAX_WIDTH;
-    }
 
     /**
      * 
@@ -133,6 +27,19 @@ public final class SceneManager {
     public static void showScene(final Scene scene) {
         Main.getPrimaryStage().sizeToScene();
         Main.getPrimaryStage().setScene(scene);
+        if (getActualScreenDim() == FULLSCREEN) {
+            Main.getPrimaryStage().setX(0);
+            Main.getPrimaryStage().setY(0);
+        } 
+//          Main.getPrimaryStage().setX((MAX_WIDTH - (MAX_WIDTH * getActualScreenDim())) / 2);
+//          Main.getPrimaryStage().setY((MAX_HEIGHT - (MAX_HEIGHT * getActualScreenDim())) / 6);
+//        }
+//        Main.getPrimaryStage().setX((primScreenBounds.getWidth() - Main.getPrimaryStage().getWidth()) * 0.5);
+//        Main.getPrimaryStage().setY((primScreenBounds.getHeight() - Main.getPrimaryStage().getHeight()) * 0.5);
+//        Main.getPrimaryStage().setX(MAX_WIDTH - (MAX_WIDTH * getActualScreenDim()));
+//        Main.getPrimaryStage().setY(MAX_HEIGHT - (MAX_HEIGHT * getActualScreenDim()));
+//        (MAX_WIDTH - MAX_WIDTH * getActualScreenDim()) / 4
+//        (MAX_HEIGHT - MAX_HEIGHT * getActualScreenDim()) / 6
     }
 
     /**
@@ -145,5 +52,21 @@ public final class SceneManager {
         final ImageView bg = Objects.requireNonNull(background, "You didn't give me any background image");
         bg.fitHeightProperty().bind(Main.getPrimaryStage().heightProperty());
         bg.fitWidthProperty().bind(Main.getPrimaryStage().widthProperty());
+    }
+
+    public static double getSceneHeight() {
+        return MAX_HEIGHT * getActualScreenDim();
+    }
+
+    public static double getSceneWidth() {
+        return MAX_WIDTH * getActualScreenDim();
+    }
+
+    private static double getActualScreenDim() {
+        if (Scenes.SETTINGS.getController() != null) {
+            GUISettingsController sc = Scenes.SETTINGS.getController();
+            dim = sc.getScreenSizeDimensions();
+        }
+        return dim;
     }
 }

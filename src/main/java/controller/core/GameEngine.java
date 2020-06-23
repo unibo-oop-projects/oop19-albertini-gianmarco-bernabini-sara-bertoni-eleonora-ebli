@@ -15,7 +15,7 @@ import model.world_state.World;
  import model.world_state.WorldImpl;
  import view.GameBoard;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
  
  public class GameEngine {
  

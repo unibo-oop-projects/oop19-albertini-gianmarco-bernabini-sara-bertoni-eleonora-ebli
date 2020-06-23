@@ -8,7 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 public class GUIExitController {
 

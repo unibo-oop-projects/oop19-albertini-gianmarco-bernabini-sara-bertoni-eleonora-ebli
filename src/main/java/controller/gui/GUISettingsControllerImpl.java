@@ -16,7 +16,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 /**
  * The Controller related to the settings.fxml GUI.

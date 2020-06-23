@@ -13,7 +13,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 public class GUIPause1Controller implements Initializable {
 

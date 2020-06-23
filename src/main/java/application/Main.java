@@ -1,8 +1,5 @@
 package application;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
-
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
@@ -10,7 +7,7 @@ import javafx.stage.StageStyle;
 import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
-import view.SceneManager.Scenes;
+import view.Scenes;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -43,10 +40,8 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        stage.initStyle(StageStyle.UTILITY);
         setPrimaryStage(stage);
-        stage.setMaxWidth(SceneManager.getMaxWidth());
-        stage.setMaxHeight(SceneManager.getMaxHeight());
+        stage.initStyle(StageStyle.UTILITY);
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
