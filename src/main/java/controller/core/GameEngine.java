@@ -4,7 +4,7 @@ package controller.core;
  import java.util.Map;
 
 import application.Main;
-import controllers.gui.GUIGameOver1Controller;
+import controller.gui.GUIGameOver1Controller;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.event.EventHandler;

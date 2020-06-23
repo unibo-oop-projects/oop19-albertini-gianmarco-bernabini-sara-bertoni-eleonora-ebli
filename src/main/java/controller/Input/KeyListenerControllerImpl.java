@@ -1,4 +1,4 @@
-package controllers.gui;
+package controller.Input;
 
 import javafx.event.EventHandler;
 import javafx.scene.Scene;

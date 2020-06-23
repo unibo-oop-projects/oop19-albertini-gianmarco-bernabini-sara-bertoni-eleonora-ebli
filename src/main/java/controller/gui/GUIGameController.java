@@ -1,8 +1,10 @@
-package controllers.gui;
+package controller.gui;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 import application.Main;
+import controller.Input.KeyListenerController;
+import controller.Input.KeyListenerControllerImpl;
 import controller.core.GameEngine;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
