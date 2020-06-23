@@ -6,6 +6,8 @@ import java.awt.Toolkit;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import model.SoundManager;
+import model.SoundManagerImpl;
 import view.SceneManager;
 import view.SceneManager.Scenes;
 import view.SceneManager2;
@@ -20,6 +22,7 @@ public final class Main extends Application {
     private static final double MAX_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
     private static final double MAX_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
     private static Stage primaryStage;
+    private static SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");;
 //    private static Leaderboard lb = LeaderboardImpl.getLeaderboard();
 //    private static TimerProva gm;
 //    private static Player p1;
@@ -43,6 +46,10 @@ public final class Main extends Application {
      */
     public static void setPrimaryStage(final Stage stage) {
         primaryStage = stage;
+    }
+
+    public static SoundManager getBackgroundMusic() {
+        return backgroundMusic;
     }
 
     @Override
