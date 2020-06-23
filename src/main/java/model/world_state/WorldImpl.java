@@ -35,7 +35,6 @@ public class WorldImpl implements World, WordSetPause {
     private final WordGenerator wordGenerator;
     private final Score score;
     private final GameTimerImpl timer;
-    private final SoundManager backgroundMusic;
     private final SoundManager wrongHitSound;
     private final SoundManager correctWordHitSound;
     private boolean wordSetPause;
@@ -50,7 +49,6 @@ public class WorldImpl implements World, WordSetPause {
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = ScoreImpl.getScore();
         timer = GameTimerImpl.getGameTimer();
-        backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
@@ -117,15 +115,6 @@ public class WorldImpl implements World, WordSetPause {
     @Override
     public GameTimerImpl getTimer() {
         return this.timer;
-    }
-
-    /**
-     * 
-     * @return background music
-     */
-    @Override
-    public SoundManager getBackgroundMusic() {
-        return this.backgroundMusic;
     }
 
     /**

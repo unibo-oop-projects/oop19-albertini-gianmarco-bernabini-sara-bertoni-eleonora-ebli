@@ -82,7 +82,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void reStartBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.GAME);
+        SceneManager.showScene(Scenes.GAME.getNewScene());
         final GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
         saveBtn.setDisable(false);
@@ -99,7 +99,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.MENU);
+        SceneManager.showScene(Scenes.MENU.getNewScene());
     }
 
     /**
@@ -111,7 +111,7 @@ public class GUIGameOver1Controller implements Initializable {
      */
     @FXML
     public void leaderBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.LEADERBOARD);
+        SceneManager.showScene(Scenes.LEADERBOARD.getNewScene());
     }
 
     /**

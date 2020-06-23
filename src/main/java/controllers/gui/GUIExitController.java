@@ -33,7 +33,7 @@ public class GUIExitController {
      */
     @FXML
     public void noBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.MENU);
+        SceneManager.showScene(Scenes.MENU.getNewScene());
     }
 
     /**

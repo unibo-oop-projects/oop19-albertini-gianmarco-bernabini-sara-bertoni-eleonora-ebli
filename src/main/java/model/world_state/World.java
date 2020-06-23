@@ -19,7 +19,6 @@ public interface World {
     Difficulty getDiff();
     Score getScore();
     GameTimerImpl getTimer();
-    SoundManager getBackgroundMusic();
     SoundManager getWrongHitSound();
     SoundManager getCorrectHitSound();
     boolean isSettings();

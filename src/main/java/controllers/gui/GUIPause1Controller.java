@@ -71,7 +71,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void continueBtnOnClickHandler() throws IOException {
-         SceneManager.showScene(Scenes.GAME);
+         SceneManager.showScene(Scenes.GAME.getOldScene());
          final GUIGameController controller = Scenes.GAME.getController();
          System.out.println(controller.toString());
          controller.getEngine().restart();
@@ -100,7 +100,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void menuBtnOnClickHandler() throws IOException {
-       SceneManager.showScene(Scenes.MENU);
+       SceneManager.showScene(Scenes.MENU.getNewScene());
     }
 
     /**
@@ -143,7 +143,7 @@ public class GUIPause1Controller implements Initializable {
      */
     @FXML
     public void yesBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.GAME);
+        SceneManager.showScene(Scenes.GAME.getNewScene());
         final GUIGameController controller = Scenes.GAME.getController();
         controller.getEngine().reTry();
         retryPane.setVisible(false);
