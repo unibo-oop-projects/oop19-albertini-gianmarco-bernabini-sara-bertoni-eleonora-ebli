@@ -145,6 +145,10 @@ public class GUIPause1Controller implements Initializable {
     public void yesBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
         final GUIGameController controller = Scenes.GAME.getController();
+        final GUISettingsController controllerSettings = Scenes.SETTINGS.getController();
+        if (controllerSettings != null) {
+            controller.getEngine().getWorld().setSettings(controllerSettings.isSoundSettings());
+        }
         controller.firstTry();
         retryPane.setVisible(false);
 
