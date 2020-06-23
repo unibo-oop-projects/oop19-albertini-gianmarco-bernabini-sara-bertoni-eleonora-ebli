@@ -24,8 +24,14 @@
                   <Image url="@../images/sad.png" />
                </image>
             </ImageView>
-            <Button fx:id="noBtn" layoutX="79.0" layoutY="314.0" mnemonicParsing="false" onMouseClicked="#noBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="No..." />
-            <Button fx:id="yesBtn" layoutX="267.0" layoutY="314.0" mnemonicParsing="false" onMouseClicked="#yesBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="YES" />
+            <Button fx:id="noBtn" layoutX="79.0" layoutY="314.0" mnemonicParsing="false" onMouseClicked="#noBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="No...">
+               <effect>
+                  <DropShadow color="#da1e92" />
+               </effect></Button>
+            <Button fx:id="yesBtn" layoutX="267.0" layoutY="314.0" mnemonicParsing="false" onMouseClicked="#yesBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="YES">
+               <effect>
+                  <DropShadow color="#da1e92" />
+               </effect></Button>
          </children>
       </Pane>
    </children>
