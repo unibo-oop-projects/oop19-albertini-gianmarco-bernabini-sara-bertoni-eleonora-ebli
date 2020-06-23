@@ -1,5 +1,7 @@
 package view;
 
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -18,40 +20,38 @@ public final class SceneManager {
         /**
          * 
          */
-        EXIT("exit1", getLoader("exit1"), null),
+        EXIT("exit1"),
         /**
          * 
          */
-        GAME("game", getLoader("game"), null),
+        GAME("game"),
         /**
          * 
          */
-        GAMEOVER("gameOver2", getLoader("gameOver2"), null),
+        GAMEOVER("gameOver2"),
         /**
          * 
          */
-        LEADERBOARD("leaderboard2", getLoader("leaderboard2"), null),
+        LEADERBOARD("leaderboard2"),
         /**
          * 
          */
-        MENU("menu", getLoader("menu"), null),
+        MENU("menu"),
         /**
          * 
          */
-        PAUSE("pause2", getLoader("pause2"), null),
+        PAUSE("pause2"),
         /**
          * 
          */
-        SETTINGS("settings", getLoader("settings"), null);
+        SETTINGS("settings");
 
         private final String fileName;
         private FXMLLoader loader;
         private Scene scene;
 
-        Scenes(final String fileName, final FXMLLoader loader, final Scene scene) {
+        Scenes(final String fileName) {
             this.fileName = fileName;
-            this.loader = loader;
-            this.scene = loadScene(loader);
         }
 
         public Scene getOldScene() {
@@ -59,8 +59,13 @@ public final class SceneManager {
         }
 
         public Scene getNewScene() {
-            FXMLLoader loader = getLoader(this.fileName);
-            this.loader = loader;
+            FXMLLoader loader;
+            if (this.equals(SETTINGS) && this.loader != null) {
+                loader = this.loader;
+            } else {
+                loader = getLoader(this.fileName);
+                this.loader = loader;
+            }
             Scene s = loadScene(loader);
             this.scene = s;
             return s;
@@ -73,27 +78,58 @@ public final class SceneManager {
          * @return the controller associated with the root object
          */
         public <T> T getController() {
-            return loader.getController();
+            if (this.loader != null) {
+                return this.loader.getController();
+            } else {
+                this.loader = getLoader(this.fileName);
+                return this.loader.getController();
+            }
         }
 
-        private static Scene loadScene(final FXMLLoader loader) {
+        private Scene loadScene(final FXMLLoader loader) {
             Parent root = null;
             try {
                 root = loader.load();
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            return new Scene(root, Main.getPrimaryStage().getMaxWidth(), Main.getPrimaryStage().getMaxHeight());
+            if (getActualScreenDim() == FULLSCREEN) {
+                return new Scene(root);
+            } else {
+                return new Scene(root, MAX_WIDTH * getActualScreenDim(), MAX_HEIGHT * getActualScreenDim());
+            }
         }
 
-        private static FXMLLoader getLoader(final String s) {
+        private FXMLLoader getLoader(final String s) {
             final String name = Objects.requireNonNull(s, "I can't load any scene if you don't give me the right name");
             return new FXMLLoader(ClassLoader.getSystemResource("layouts/" + name + ".fxml"));
         }
+
+        private double getActualScreenDim() {
+            if (Scenes.SETTINGS.getController() != null) {
+                GUISettingsController sc = Scenes.SETTINGS.getController();
+                dim = sc.getScreenSizeDimensions();
+            }
+            return dim;
+        }
     }
 
-//    private static int pippo;
+    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double MAX_HEIGHT = SCREEN_SIZE.getHeight();
+    private static final double MAX_WIDTH = SCREEN_SIZE.getWidth();
+    private static final double DEFAULT = 0.9;
+    private static final double FULLSCREEN = 1.0;
+    private static double dim = DEFAULT;
+
     private SceneManager() { }
+
+    public static double getMaxHeight() {
+        return MAX_HEIGHT;
+    }
+
+    public static double getMaxWidth() {
+        return MAX_WIDTH;
+    }
 
     /**
      * 
