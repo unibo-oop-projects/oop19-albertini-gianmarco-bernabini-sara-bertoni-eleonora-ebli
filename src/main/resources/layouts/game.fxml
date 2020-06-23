@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.image.*?>
@@ -13,31 +14,46 @@
    <children>
       <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
          <image>
-            <Image url="@../images/prova.jpg" />
+            <Image url="@../images/purpleBackground.png" />
          </image>
       </ImageView>
       <BorderPane fx:id="borderPane" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
-            <GridPane prefHeight="100.0" BorderPane.alignment="CENTER">
+            <GridPane prefHeight="80.0" BorderPane.alignment="CENTER">
               <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
               </columnConstraints>
               <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="80.0" minHeight="10.0" prefHeight="80.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="backBtn" onMouseClicked="#backBtnOnClickHandler" text="Back" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                  <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="50.0" />
                      </GridPane.margin>
+                     <effect>
+                        <DropShadow color="#da1e92" />
+                     </effect>
                   </Button>
-                  <Label fx:id="timerLbl" text="00 : 00 : 00 : 00" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                  <Label fx:id="scoreLbl" text="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+                  <Label fx:id="timerLbl" text="00 : 00 : 00 : 00" textFill="#da1e92" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                     <font>
+                        <Font size="30.0" />
+                     </font>
+                     <effect>
+                        <Glow />
+                     </effect></Label>
+                  <Label fx:id="scoreLbl" text="0" textFill="#da1e92" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets right="50.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font size="30.0" />
+                     </font>
+                     <effect>
+                        <Glow />
+                     </effect>
                   </Label>
                </children>
             </GridPane>

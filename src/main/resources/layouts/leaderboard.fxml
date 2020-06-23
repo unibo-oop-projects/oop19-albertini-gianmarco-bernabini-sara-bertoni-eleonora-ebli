@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.text.*?>
@@ -12,38 +13,47 @@
    <children>
       <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="false">
          <image>
-            <Image url="@../images/prova.jpg" />
+            <Image url="@../images/leaderboardBackground.jpg" />
          </image>
       </ImageView>
       <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <GridPane>
                <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="350.0" minWidth="10.0" prefWidth="350.0" />
+                  <ColumnConstraints hgrow="NEVER" maxWidth="700.0" minWidth="10.0" prefWidth="700.0" />
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="350.0" minWidth="10.0" prefWidth="350.0" />
                </columnConstraints>
                <rowConstraints>
-                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="125.0" vgrow="ALWAYS" />
                </rowConstraints>
                <children>
-                  <Label focusTraversable="false" text="LEADERBOARD" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                  <Label focusTraversable="false" text="LEADERBOARD" textFill="#da1e92" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                      <font>
-                        <Font name="Ink Free" size="89.0" />
+                        <Font size="74.0" />
                      </font>
+                     <effect>
+                        <Glow />
+                     </effect>
                   </Label>
                   <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back to menu" BorderPane.alignment="CENTER_LEFT">
                      <GridPane.margin>
-                        <Insets left="50.0" />
+                        <Insets left="30.0" />
                      </GridPane.margin>
+                     <effect>
+                        <DropShadow color="#da1e92" />
+                     </effect>
                   </Button>
                   <Button fx:id="infoBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#infoBtnOnClickHandler" text="Info" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                      <GridPane.margin>
-                        <Insets right="50.0" />
+                        <Insets right="30.0" />
                      </GridPane.margin>
                      <tooltip>
                         <Tooltip fx:id="tooltip" anchorLocation="CONTENT_TOP_RIGHT" anchorX="0.0" anchorY="0.0" text="Click me if you wanna get a higher score ;)" wrapText="true" x="0.0" y="0.0" />
                      </tooltip>
+                     <effect>
+                        <DropShadow color="#da1e92" />
+                     </effect>
                   </Button>
                </children>
                <opaqueInsets>
@@ -72,16 +82,19 @@
                         </TableView>
                      </content>
                   </ScrollPane>
-                  <VBox fx:id="infoScoreDialog" alignment="CENTER" fillWidth="false" spacing="50.0" visible="false">
+                  <VBox fx:id="infoScoreDialog" alignment="CENTER" fillWidth="false" spacing="25.0" visible="false" StackPane.alignment="CENTER">
                      <children>
-                        <Label focusTraversable="false" text="Hi, wanna get a higher score?">
+                        <Label focusTraversable="false" text="Hi, wanna get a higher score?" textFill="#5f1ed9">
                            <font>
-                              <Font name="Candara" size="53.0" />
+                              <Font size="48.0" />
                            </font>
                         </Label>
-                        <TextArea blendMode="MULTIPLY" editable="false" focusTraversable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;" wrapText="true" VBox.vgrow="NEVER">
+                        <TextArea blendMode="MULTIPLY" centerShape="false" editable="false" focusTraversable="false" text="Every letter that you enter correctly is worth two points, so every word completed values its number of letters multiplied for 2 and for the current combo value, but every second your score will decrease by one point, so you better be fast!&#10;Oh, sorry, i forgot to tell you! Every word you entered correctly increases the current combo value. This means you gotta be careful too, cuz if you type the wrong letter, your combo will reset :(&#10;" wrapText="true" VBox.vgrow="NEVER">
+                           <effect>
+                              <Blend mode="MULTIPLY" />
+                           </effect>
                            <font>
-                              <Font size="30.0" />
+                              <Font size="26.0" />
                            </font>
                         </TextArea>
                      </children>
