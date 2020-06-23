@@ -92,15 +92,6 @@ public class WorldImpl implements World, WordSetPause {
 
     /**
      * 
-     * @return difficulty
-     */
-    @Override
-    public Difficulty getDiff() {
-        return diff;
-    }
-
-    /**
-     * 
      * @return the current score
      */
     @Override
