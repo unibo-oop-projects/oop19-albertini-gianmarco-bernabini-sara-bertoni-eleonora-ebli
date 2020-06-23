@@ -71,5 +71,22 @@ public class WorldStateTest {
         assertTrue(world.getGameState().isGameOver());
 
     }
+    
+    @Test 
+    public void testUpdate() {
+        final World world = new WorldImpl();
+        world.update();
+        assertFalse(world.getUnicorn().isAiming());
+        assertTrue(world.isWordSetPause());
+      
+        world.getWordSet().add(w1);
+        world.getWordSet().add(w2);
+        world.getWordSet().add(w3);
+        world.getWordSet().add(w4);
+        world.update();
+        //assertEquals(w1.setPosition(new Pair<Double, Double>(w1.getPosition().getKey(), w1.getPosition().getValue() + 1)),
+        //        w1.getPosition());
+        
+    }
 
 }
