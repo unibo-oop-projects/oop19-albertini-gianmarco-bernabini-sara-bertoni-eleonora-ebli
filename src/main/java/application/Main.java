@@ -6,6 +6,7 @@ import java.awt.Toolkit;
 import javafx.application.Application;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
@@ -42,6 +43,7 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
+        stage.initStyle(StageStyle.UTILITY);
         setPrimaryStage(stage);
         stage.setMaxWidth(SceneManager.getMaxWidth());
         stage.setMaxHeight(SceneManager.getMaxHeight());
