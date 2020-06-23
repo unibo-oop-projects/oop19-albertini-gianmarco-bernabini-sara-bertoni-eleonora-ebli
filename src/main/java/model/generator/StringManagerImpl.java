@@ -3,13 +3,12 @@ package model.generator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.security.InvalidParameterException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -59,19 +58,12 @@ public class StringManagerImpl implements StringManager {
      */
     @Override
     public Set<String> getWords(final int nShortWord, final int nLongWord) {
-
-        Set<String> wordsToSpawn = new HashSet<>();
-        for (int s = 0, l = 0; s < nShortWord || l < nLongWord;) {
-            String newWord = getWord(getRandomLetter(wordsToSpawn));
-            if (newWord.length() <= maxLettersShort && s < nShortWord) { // è corta
-                wordsToSpawn.add(newWord);
-                s++;
-            }
-            if (newWord.length() > maxLettersShort && l < nLongWord) { // è lunga
-                wordsToSpawn.add(newWord);
-                l++;
-            }
-
+        final Set<String> wordsToSpawn = new HashSet<>();
+        int i = 0;
+        for (final Character c : this.getRandomInitials(nShortWord + nLongWord)) {
+            //short words first
+            wordsToSpawn.add(this.getWord(c, i < nShortWord));
+            i++;
         }
         return wordsToSpawn;
     }
@@ -84,16 +76,24 @@ public class StringManagerImpl implements StringManager {
         return this.maxWord;
     }
 
-    private Character getRandomLetter(final Set<String> wordsToSpawn) {
-        Set<Character> initials = new HashSet<>(wordsToSpawn.stream().map(w -> w.charAt(0)).collect(Collectors.toSet()));
-        return wordsGroupedByInitial.keySet().stream().filter(l -> !initials.contains(l))
-                .skip(random.nextInt(maxWord - initials.size())).findAny().get();
+    private List<Character> getRandomInitials(final int nWords) {
+        final List<Character> initials = new LinkedList<>();
+        for (int i = 0; i < nWords; i++) {
+            initials.add(wordsGroupedByInitial.keySet().stream().filter(l -> !initials.contains(l))
+                    .skip(random.nextInt(maxWord - initials.size())).findAny().get());
+        }
+        return initials;
     }
 
-    private String getWord(final char letter) {
-        List<String> temp = wordsGroupedByInitial.get(letter);
-        return temp.get(random.nextInt(temp.size()));
+    private String getWord(final char letter, final boolean shortTurn) {
+        List<String> words = wordsGroupedByInitial.get(letter);
+        words = shortTurn ? words.stream().filter(s -> isShort(s)).collect(Collectors.toList())
+                : words.stream().filter(s -> !isShort(s)).collect(Collectors.toList());
+        return words.stream().skip(random.nextInt(words.size())).findFirst().get();
+    }
 
+    private boolean isShort(final String word) {
+        return word.length() <= maxLettersShort;
     }
 
     private List<String> takeWordsFromFile(final String fileName) {
@@ -106,7 +106,4 @@ public class StringManagerImpl implements StringManager {
         return temp;
     }
 
-    private Exception illegalArgument(final String s) {
-        throw new IllegalArgumentException(s);
-    }
 }
