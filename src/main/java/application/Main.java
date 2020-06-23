@@ -10,8 +10,6 @@ import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
 import view.SceneManager.Scenes;
-import view.SceneManager2;
-import view.SceneManager2.Scenes2;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -63,6 +61,7 @@ public final class Main extends Application {
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
         SceneManager.showScene(Scenes.MENU.getNewScene());
         stage.show();
+        backgroundMusic.loop();
 
 //        gm = new TimerProva();
 //        p1 = new PlayerImpl("p1", gm, 10);
