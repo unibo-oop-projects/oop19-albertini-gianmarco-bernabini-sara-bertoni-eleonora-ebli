@@ -42,7 +42,6 @@ public final class GUIMenuController implements Initializable {
     @FXML
     private Button exitBtn;
 
-    private GUIGameController controller;
 //    private boolean firstTry = true;
 //    private boolean music = true;
 //    private double screenSize;
@@ -64,7 +63,7 @@ public final class GUIMenuController implements Initializable {
 //            controller.newTry();
 //        }
         GUISettingsController controller = Scenes.SETTINGS.getController();
-        this.controller.getEngine().getWorld().setSettings(controller.isSoundSettings());
+        gcontroller.getEngine().getWorld().setSettings(controller.isSoundSettings());
     }
 
     /**
@@ -93,7 +92,6 @@ public final class GUIMenuController implements Initializable {
     @FXML
     public void settingsBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.SETTINGS.getNewScene());
-//        this.screenSize = controller.getScreenSizeDimensions();
     }
 
     /**
@@ -110,7 +108,5 @@ public final class GUIMenuController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
-        this.controller = Scenes.GAME.getController();
-        controller.getEngine().getWorld().getBackgroundMusic().loop();
     }
 }
