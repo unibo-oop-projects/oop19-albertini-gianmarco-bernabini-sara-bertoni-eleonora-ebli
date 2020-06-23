@@ -4,10 +4,12 @@ import java.io.IOException;
 import java.util.Objects;
 
 import application.Main;
+import controllers.gui.GUISettingsController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 
 public final class SceneManager {
 
@@ -16,42 +18,52 @@ public final class SceneManager {
         /**
          * 
          */
-        EXIT(getLoader("exit1"), null),
+        EXIT("exit1", getLoader("exit1"), null),
         /**
          * 
          */
-        GAME(getLoader("game"), null),
+        GAME("game", getLoader("game"), null),
         /**
          * 
          */
-        GAMEOVER(getLoader("gameOver2"), null),
+        GAMEOVER("gameOver2", getLoader("gameOver2"), null),
         /**
          * 
          */
-        LEADERBOARD(getLoader("leaderboard2"), null),
+        LEADERBOARD("leaderboard2", getLoader("leaderboard2"), null),
         /**
          * 
          */
-        MENU(getLoader("menu"), null),
+        MENU("menu", getLoader("menu"), null),
         /**
          * 
          */
-        PAUSE(getLoader("pause2"), null),
+        PAUSE("pause2", getLoader("pause2"), null),
         /**
          * 
          */
-        SETTINGS(getLoader("settings"), null);
+        SETTINGS("settings", getLoader("settings"), null);
 
+        private final String fileName;
         private FXMLLoader loader;
         private Scene scene;
 
-        Scenes(final FXMLLoader loader, final Scene scene) {
+        Scenes(final String fileName, final FXMLLoader loader, final Scene scene) {
+            this.fileName = fileName;
             this.loader = loader;
             this.scene = loadScene(loader);
         }
 
-        public Scene getScene() {
+        public Scene getOldScene() {
             return this.scene;
+        }
+
+        public Scene getNewScene() {
+            FXMLLoader loader = getLoader(this.fileName);
+            this.loader = loader;
+            Scene s = loadScene(loader);
+            this.scene = s;
+            return s;
         }
 
         /**
@@ -71,7 +83,7 @@ public final class SceneManager {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            return new Scene(root, Main.getPrimaryStage().getMinWidth(), Main.getPrimaryStage().getMinHeight());
+            return new Scene(root, Main.getPrimaryStage().getMaxWidth(), Main.getPrimaryStage().getMaxHeight());
         }
 
         private static FXMLLoader getLoader(final String s) {
@@ -80,14 +92,16 @@ public final class SceneManager {
         }
     }
 
+//    private static int pippo;
     private SceneManager() { }
 
     /**
      * 
      * @param scene
      */
-    public static void showScene(final Scenes scene) {
-        Main.getPrimaryStage().setScene(scene.getScene());
+    public static void showScene(final Scene scene) {
+        Main.getPrimaryStage().sizeToScene();
+        Main.getPrimaryStage().setScene(scene);
     }
 
     /**

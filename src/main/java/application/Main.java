@@ -8,6 +8,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import view.SceneManager;
 import view.SceneManager.Scenes;
+import view.SceneManager2;
+import view.SceneManager2.Scenes2;
 
 /**
  * This class represent the Main class of the JavaFX-based application.
@@ -15,8 +17,8 @@ import view.SceneManager.Scenes;
 public final class Main extends Application {
 
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final double MIN_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
-    private static final double MIN_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
+    private static final double MAX_HEIGHT = SCREEN_SIZE.getHeight() * 0.9;
+    private static final double MAX_WIDTH = SCREEN_SIZE.getWidth() * 0.9;
     private static Stage primaryStage;
 //    private static Leaderboard lb = LeaderboardImpl.getLeaderboard();
 //    private static TimerProva gm;
@@ -46,12 +48,13 @@ public final class Main extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         setPrimaryStage(stage);
-        stage.setMinWidth(MIN_WIDTH);
-        stage.setMinHeight(MIN_HEIGHT);
+//        stage.setFullScreen(false);
+        stage.setMaxWidth(MAX_WIDTH);
+        stage.setMaxHeight(MAX_HEIGHT);
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
-        SceneManager.showScene(Scenes.MENU);
+        SceneManager.showScene(Scenes.MENU.getNewScene());
         stage.show();
 
 //        gm = new TimerProva();

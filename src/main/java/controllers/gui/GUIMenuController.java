@@ -43,7 +43,7 @@ public final class GUIMenuController implements Initializable {
     private Button exitBtn;
 
     private GUIGameController controller;
-    private boolean firstTry = true;
+//    private boolean firstTry = true;
 //    private boolean music = true;
 //    private double screenSize;
 
@@ -55,13 +55,14 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void startBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.GAME);
-        if (this.firstTry) {
-            this.controller.firstTry();
-            this.firstTry = false;
-        } else {
-            controller.newTry();
-        }
+        SceneManager.showScene(Scenes.GAME.getNewScene());
+//        if (this.firstTry) {
+        GUIGameController gcontroller = Scenes.GAME.getController();
+        gcontroller.firstTry();
+//            this.firstTry = false;
+//        } else {
+//            controller.newTry();
+//        }
         GUISettingsController controller = Scenes.SETTINGS.getController();
         this.controller.getEngine().getWorld().setSettings(controller.isSoundSettings());
     }
@@ -74,7 +75,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void leaderboardBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.LEADERBOARD);
+        SceneManager.showScene(Scenes.LEADERBOARD.getNewScene());
     }
 
     /**
@@ -91,7 +92,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void settingsBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.SETTINGS);
+        SceneManager.showScene(Scenes.SETTINGS.getNewScene());
 //        this.screenSize = controller.getScreenSizeDimensions();
     }
 
@@ -103,7 +104,7 @@ public final class GUIMenuController implements Initializable {
      */
     @FXML
     public void exitBtnOnClickHandler() throws IOException {
-        SceneManager.showScene(Scenes.EXIT);
+        SceneManager.showScene(Scenes.EXIT.getNewScene());
     }
 
     @Override
