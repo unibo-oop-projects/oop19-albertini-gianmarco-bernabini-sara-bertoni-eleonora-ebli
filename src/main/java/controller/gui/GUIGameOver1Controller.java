@@ -84,7 +84,7 @@ public class GUIGameOver1Controller implements Initializable {
     public void reStartBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
         final GUIGameController controller = Scenes.GAME.getController();
-        controller.getEngine().reTry();
+        controller.firstTry();
         saveBtn.setDisable(false);
         textText.clear();
         textText.setEditable(true);

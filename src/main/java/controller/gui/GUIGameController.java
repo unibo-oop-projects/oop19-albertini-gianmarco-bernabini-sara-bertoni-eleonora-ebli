@@ -13,6 +13,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import model.components.GameTimerImpl;
+import model.components.Score;
+import model.components.ScoreImpl;
 import view.GameBoard;
 import view.SceneManager;
 
@@ -57,7 +60,7 @@ public final class GUIGameController implements Initializable {
 
     public void newTry() {
         this.gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
-        this.engine.reTry();
+        //this.engine.reTry();
     }
 
     /**

@@ -145,19 +145,4 @@ import view.SceneManager.Scenes;
          scoreThread.start();
      }
 
-     /**
-      * load  a new game.
-      */
-     public void reTry() {
-         world.getGameState().setPause(false);
-         world.getDiff().reset();
-         world.getGameState().gameOverState();
-         world.getUnicorn().setLocation(UNI_DEFAULT);
-         animTimerRender.start();
-         timerThread = new Thread(world.getTimer());
-         timerThread.start();
-         scoreThread = new Thread(world.getScore());
-         scoreThread.start();
-     }
-
  }
