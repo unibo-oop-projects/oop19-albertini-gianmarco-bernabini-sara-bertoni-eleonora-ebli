@@ -56,11 +56,8 @@ public final class GUIGameController implements Initializable {
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
         this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
-    }
-
-    public void newTry() {
-        this.gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
-        //this.engine.reTry();
+        ScoreImpl.getScore().reset();
+        GameTimerImpl.getGameTimer().reset();
     }
 
     /**
@@ -76,6 +73,5 @@ public final class GUIGameController implements Initializable {
         SceneManager.setSceneBackground(img);
         this.engine = new GameEngine();
         this.keyList = new KeyListenerControllerImpl();
-
     }
 }
