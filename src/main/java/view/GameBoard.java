@@ -69,7 +69,7 @@ public class GameBoard extends Pane {
             final double worldX, final double worldY) {
 
         final double yScale = (this.getHeight() - this.playerSize) / worldY;
-        final double xScale = (this.getWidth() * 0.9) / worldX;
+        final double xScale = (this.getWidth() * 0.8) / worldX;
 
         this.getChildren().clear();
         //I need to sort the set in order to solve graphical bug
