@@ -8,7 +8,7 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.gui.GUIPause1Controller">
+<AnchorPane prefHeight="600.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.GUIPause1Controller">
    <children>
       <Label fx:id="pauseLbl" layoutX="298.0" layoutY="71.0" prefHeight="85.0" prefWidth="231.0" text="Pause" textFill="#c724a8">
          <font>

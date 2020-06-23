@@ -11,7 +11,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.gui.GUIGameOver1Controller">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.GUIGameOver1Controller">
    <children>
       <Label fx:id="gameOverLbl" layoutX="353.0" layoutY="14.0" text="GAME OVER" textFill="#c724a8">
          <font>
