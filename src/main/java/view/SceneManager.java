@@ -54,7 +54,7 @@ public final class SceneManager {
             this.scene = loadScene(loader);
         }
 
-        public Scene getScene() {
+        public Scene getOldScene() {
             return this.scene;
         }
 
