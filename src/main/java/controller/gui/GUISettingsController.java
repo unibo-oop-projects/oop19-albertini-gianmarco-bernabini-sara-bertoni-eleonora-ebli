@@ -15,7 +15,6 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-import model.SoundManager;
 import view.SceneManager;
 import view.SceneManager.Scenes;
 
@@ -112,9 +111,9 @@ public class GUISettingsController implements Initializable {
     @FXML
     public final void setMusicSettings() {
         if (this.musicBox.isSelected()) {
-            this.getSoundManager().loop();
+            Main.getBackgroundMusic().loop();
         } else {
-            this.getSoundManager().stop();
+            Main.getBackgroundMusic().stop();
         }
     }
 
@@ -156,12 +155,6 @@ public class GUISettingsController implements Initializable {
     @FXML
     public final void exitBtnOnClickHandler() throws IOException {
         this.soundSettings = this.soundBox.isSelected();
-        SceneManager.showScene(Scenes.MENU);
-    }
-
-    private SoundManager getSoundManager() {
-        final GUIGameController gameController = Scenes.GAME.getController();
-
-        return gameController.getEngine().getWorld().getBackgroundMusic();
+        SceneManager.showScene(Scenes.MENU.getNewScene());
     }
 }
