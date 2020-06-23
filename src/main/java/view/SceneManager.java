@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 import application.Main;
-import controller.gui.GUISettingsControllerImpl;
+import controller.gui.GUISettingsController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -59,13 +59,8 @@ public final class SceneManager {
         }
 
         public Scene getNewScene() {
-            FXMLLoader loader;
-            if (this.equals(SETTINGS) && this.loader != null) {
-                loader = this.loader;
-            } else {
-                loader = getLoader(this.fileName);
-                this.loader = loader;
-            }
+            FXMLLoader loader = getLoader(this.fileName);
+            this.loader = loader;
             Scene s = loadScene(loader);
             this.scene = s;
             return s;

@@ -56,6 +56,8 @@ public final class GUIGameController implements Initializable {
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
         this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
+        ScoreImpl.getScore().reset();
+        GameTimerImpl.getGameTimer().reset();
     }
 
     /**

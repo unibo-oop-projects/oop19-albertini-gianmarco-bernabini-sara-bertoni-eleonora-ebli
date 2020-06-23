@@ -55,13 +55,8 @@ public final class GUIMenuController implements Initializable {
     @FXML
     public void startBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
-//        if (this.firstTry) {
         GUIGameController gcontroller = Scenes.GAME.getController();
         gcontroller.firstTry();
-//            this.firstTry = false;
-//        } else {
-//            controller.newTry();
-//        }
         GUISettingsController controller = Scenes.SETTINGS.getController();
         if (controller != null) {
             gcontroller.getEngine().getWorld().setSettings(controller.isSoundSettings());
@@ -98,7 +93,7 @@ public final class GUIMenuController implements Initializable {
         if (oldC != null) {
             System.out.println("controllo");
             GUISettingsController newC = Scenes.SETTINGS.getController();
-//            newC.configure(oldC.isMusicSettings(), oldC.isSoundSettings(), oldC.getSizeSettings());
+            newC.initializeSettings(oldC.isMusicSettings(), oldC.isSoundSettings(), oldC.getScreenSize());
         }
     }
 
