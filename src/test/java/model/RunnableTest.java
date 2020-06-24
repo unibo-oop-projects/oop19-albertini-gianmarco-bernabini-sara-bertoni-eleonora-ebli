@@ -21,7 +21,7 @@ public class RunnableTest {
                 e.printStackTrace();
             }
             scoreTh.interrupt();
-            System.out.println("Expected: 190, Result: " + score.getGlobalScore());
+            System.out.println("SCORE: Expected: 190, Result: " + score.getGlobalScore());
         });
         th.start();
     }
@@ -37,7 +37,8 @@ public class RunnableTest {
                 e.printStackTrace();
             }
             timerTh.interrupt();
-            System.out.println("Expected: 00 : 00 : 09 : 00, Result: " + timer.toString());
+            System.out.println("TIMER: Expected: 00 : 00 : 09 : 00, Result: " + timer.toString());
+            System.out.println("(It's impossible to predict the perfect timing so this is a valuation)");
         });
         th.start();
     }
