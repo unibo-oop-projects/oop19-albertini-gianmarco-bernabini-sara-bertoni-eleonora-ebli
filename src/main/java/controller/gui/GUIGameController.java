@@ -55,8 +55,8 @@ public final class GUIGameController implements Initializable {
         this.gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
-//        Stage stage = (Stage) vrtBox.getScene().getWindow();
-        this.keyList.initialize(this.engine.getWorld(), vrtBox.getScene());
+        Stage stage = (Stage) this.scoreLbl.getScene().getWindow();
+        this.keyList.initialize(this.engine.getWorld(), stage.getScene());
     }
 
     /**
