@@ -60,6 +60,7 @@ public final class GUIMenuControllerImpl implements GUIMenuController, Initializ
     @FXML
     @Override
     public void settingsBtnOnClickHandler() throws IOException {
+        //HINT FOR THE FUTURE: provare a vedere se loader.setController potrebbe funzionare
         final GUISettingsController oldController = Scenes.SETTINGS.getController();
         SceneManager.showScene(Scenes.SETTINGS.getNewScene());
         if (oldController != null) {
