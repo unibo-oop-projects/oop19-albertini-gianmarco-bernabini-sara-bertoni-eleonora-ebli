@@ -5,7 +5,7 @@ import java.util.ResourceBundle;
 import application.Main;
 import controller.Input.KeyListenerController;
 import controller.Input.KeyListenerControllerImpl;
-import controller.core.GameEngine;
+import controller.core.GameEngineImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -44,10 +44,10 @@ public final class GUIGameController implements Initializable {
     private BorderPane borderPane;
 
     private KeyListenerController keyList;
-    private GameEngine engine;
+    private GameEngineImpl engine;
     private GameBoard gameboard;
 
-    public GameEngine getEngine() {
+    public GameEngineImpl getEngine() {
         return engine;
     }
 
@@ -70,7 +70,7 @@ public final class GUIGameController implements Initializable {
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         SceneManager.setSceneBackground(img);
-        this.engine = new GameEngine();
+        this.engine = new GameEngineImpl();
         this.keyList = new KeyListenerControllerImpl();
     }
 }

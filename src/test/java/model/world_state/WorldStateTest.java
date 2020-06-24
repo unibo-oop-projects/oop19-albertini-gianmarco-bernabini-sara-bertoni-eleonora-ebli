@@ -48,7 +48,7 @@ public class WorldStateTest {
      *
      */
     @Test
-    public void testActiveWord() throws IllegalArgumentException {
+    public void testActiveWord() {
 
         final World world = new WorldImpl();
         world.currentActiveWord();
