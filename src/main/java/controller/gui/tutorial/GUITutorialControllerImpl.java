@@ -1,4 +1,4 @@
-package controller.gui;
+package controller.gui.tutorial;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

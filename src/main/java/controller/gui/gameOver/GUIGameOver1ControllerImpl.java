@@ -1,9 +1,11 @@
-package controller.gui;
+package controller.gui.gameOver;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import controller.gui.game.GUIGameControllerImpl;
+import controller.gui.settings.GUISettingsController;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -82,7 +84,7 @@ public class GUIGameOver1ControllerImpl implements Initializable, GUIGameOver1Co
     @Override
     public void reStartBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
-        final GUIGameController controller = Scenes.GAME.getController();
+        final GUIGameControllerImpl controller = Scenes.GAME.getController();
         final GUISettingsController controllerSettings = Scenes.SETTINGS.getController();
         if (controllerSettings != null) {
             controller.getEngine().getWorld().setSettings(controllerSettings.isSoundSettings());
@@ -117,7 +119,7 @@ public class GUIGameOver1ControllerImpl implements Initializable, GUIGameOver1Co
     @Override
     public void initialize(final URL location, final ResourceBundle resources) {
         textText.setPromptText("Default name : player#");
-        final GUIGameController controller = Scenes.GAME.getController();
+        final GUIGameControllerImpl controller = Scenes.GAME.getController();
         this.score = controller.getEngine().getWorld().getScore();
         this.timer = controller.getEngine().getWorld().getTimer();
         scoreLbl.setText(this.score.toString());

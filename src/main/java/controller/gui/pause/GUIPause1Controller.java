@@ -1,4 +1,4 @@
-package controller.gui;
+package controller.gui.pause;
 
 import java.io.IOException;
 import java.net.URL;

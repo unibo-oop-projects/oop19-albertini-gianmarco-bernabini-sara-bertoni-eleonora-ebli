@@ -1,4 +1,4 @@
-package controller.gui;
+package controller.gui.settings;
 
 import java.awt.Dimension;
 import java.awt.Toolkit;

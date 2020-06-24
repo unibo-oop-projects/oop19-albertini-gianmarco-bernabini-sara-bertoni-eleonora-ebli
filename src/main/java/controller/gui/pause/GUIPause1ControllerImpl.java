@@ -1,9 +1,11 @@
-package controller.gui;
+package controller.gui.pause;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import controller.gui.game.GUIGameControllerImpl;
+import controller.gui.settings.GUISettingsController;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -69,7 +71,7 @@ public class GUIPause1ControllerImpl implements Initializable, GUIPause1Controll
     @Override
     public void continueBtnOnClickHandler() throws IOException {
          SceneManager.showScene(Scenes.GAME.getOldScene());
-         final GUIGameController controller = Scenes.GAME.getController();
+         final GUIGameControllerImpl controller = Scenes.GAME.getController();
          System.out.println(controller.toString());
          controller.getEngine().restart();
          System.out.println("dopo");
@@ -129,7 +131,7 @@ public class GUIPause1ControllerImpl implements Initializable, GUIPause1Controll
     @Override
     public void yesBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.GAME.getNewScene());
-        final GUIGameController controller = Scenes.GAME.getController();
+        final GUIGameControllerImpl controller = Scenes.GAME.getController();
         final GUISettingsController controllerSettings = Scenes.SETTINGS.getController();
         if (controllerSettings != null) {
             controller.getEngine().getWorld().setSettings(controllerSettings.isSoundSettings());

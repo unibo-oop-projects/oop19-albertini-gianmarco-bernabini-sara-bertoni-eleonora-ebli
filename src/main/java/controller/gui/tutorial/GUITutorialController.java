@@ -1,4 +1,4 @@
-package controller.gui;
+package controller.gui.tutorial;
 
 public interface GUITutorialController {
 

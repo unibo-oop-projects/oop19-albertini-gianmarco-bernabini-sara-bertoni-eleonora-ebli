@@ -1,4 +1,4 @@
-package controller.gui;
+package controller.gui.gameOver;
 
 import java.io.IOException;
 import java.net.URL;
