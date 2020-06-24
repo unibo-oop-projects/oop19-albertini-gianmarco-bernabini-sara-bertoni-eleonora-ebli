@@ -16,19 +16,17 @@ public final class Main extends Application {
 
     private static SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
 
+    /**
+     * Returns the background music.
+     * 
+     * @return the background music
+     */
     public static SoundManager getBackgroundMusic() {
         return backgroundMusic;
     }
 
     @Override
     public void start(final Stage stage) throws Exception {
-//        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
-//            @Override
-//            public void handle(final WindowEvent t) {
-//                Platform.exit();
-//                System.exit(0);
-//            }
-//        });
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
@@ -40,6 +38,7 @@ public final class Main extends Application {
     }
 
     /**
+     * Starts the application.
      * 
      * @param args unused
      */
