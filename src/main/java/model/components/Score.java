@@ -2,7 +2,7 @@ package model.components;
 
 /**
  * 
- *
+ * Useful functionalities to build a score with a combo value.
  *
  */
 public interface Score extends WordSetPause, Runnable {
@@ -15,15 +15,15 @@ public interface Score extends WordSetPause, Runnable {
     int getGlobalScore();
 
     /**
-     * Adds points to the global score.
+     * Computes and adds points to the global score based on the number of typed letters.
      * 
-     * @param letters
-     *          the points to add to the score
+     * @param typedLetters
+     *          the number of typed letters
      */
-    void setPoints(int letters);
+    void setPoints(int typedLetters);
 
     /**
-     * Increments the combo.
+     * Increments the combo by one.
      */
     void incCombo();
 

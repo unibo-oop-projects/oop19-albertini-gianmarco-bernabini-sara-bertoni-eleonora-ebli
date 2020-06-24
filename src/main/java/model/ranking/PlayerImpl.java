@@ -1,9 +1,7 @@
 package model.ranking;
 
 import java.util.Objects;
-
 import com.google.gson.annotations.Expose;
-
 import model.components.GameTimerImpl;
 
 /**
@@ -40,23 +38,6 @@ public class PlayerImpl implements Player {
         this.finalScore = score;
     }
 
-//    /**
-//     * Builds a new player.
-//     * 
-//     * @param nickname
-//     *      nickname of the player
-//     * @param gameTimer
-//     *      time of the game
-//     * @param finalScore
-//     *      the final score
-//     * @return p
-//     *      the new player
-//     */
-//    public static Player createPlayer(final String nickname, final String gameTimer, final int finalScore) {
-//        final Player p = new Player(nickname, gameTimer, finalScore);
-//        return p;
-//    }
-
     /**
      * {@inheritDoc}
      */
@@ -86,13 +67,15 @@ public class PlayerImpl implements Player {
      */
     @Override
     public int getPosition() {
-        Leaderboard leaderboard = new LeaderboardImpl();
+        final Leaderboard leaderboard = new LeaderboardImpl();
         return leaderboard.getSortedPlayersList().indexOf(this) + 1;
     }
 
     @Override
-    public final int compareTo(final Player p) {
-        return (p.getFinalScore() != this.finalScore) ? p.getFinalScore() - this.finalScore : this.gameTimer.compareTo(p.getGameTimer());
+    public final int compareTo(final Player player) {
+        return (player.getFinalScore() != this.finalScore)
+                    ? player.getFinalScore() - this.finalScore
+                        : this.gameTimer.compareTo(player.getGameTimer());
     }
 
     @Override

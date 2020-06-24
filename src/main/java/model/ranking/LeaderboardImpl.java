@@ -1,13 +1,12 @@
 package model.ranking;
+
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -33,13 +32,13 @@ public class LeaderboardImpl implements Leaderboard {
      * {@inheritDoc}
      */
     @Override
-    public void addPlayer(final Player p) {
-        final Player player = Objects.requireNonNull(p, "I can't add the invisible man to the leaderboard");
+    public void addPlayer(final Player player) {
+        final Player p = Objects.requireNonNull(player, "I can't add the invisible man to the leaderboard");
         final Gson gson = new GsonBuilder()
                             .excludeFieldsWithoutExposeAnnotation()
                             .create();
         final List<Player> playersList = this.getPlayersList();
-        playersList.add(player);
+        playersList.add(p);
         final String json = gson.toJson(playersList);
         this.checkFile();
         try (FileWriter writer = new FileWriter(file)) {

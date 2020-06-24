@@ -4,8 +4,10 @@ import com.google.gson.annotations.Expose;
 
 /**
  * 
- * Models the specific timer for this game,
- * which decreases the score of one point every second.
+ * Models the timer for this game, which increases every tenth of second,
+ * and pauses for a two second every time a set of words is finished.
+ * The format is 24 hours and it stops at 23 : 59 : 59 :09.
+ * 
  *
  */
 public final class GameTimerImpl implements GameTimer {
@@ -26,25 +28,34 @@ public final class GameTimerImpl implements GameTimer {
     @Expose
     private int tenths;
 
-    public GameTimerImpl() {
-        this.hours = 0;
-        this.minutes = 0;
-        this.seconds = 0;
-        this.tenths = 0;
-    }
-
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int getHours() {
         return this.hours;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int getMinutes() {
         return this.minutes;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int getSeconds() {
         return this.seconds;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int getTenths() {
         return this.tenths;
     }
@@ -69,13 +80,16 @@ public final class GameTimerImpl implements GameTimer {
     }
 
     /**
-     * Sleeps for a second, then decreases the score and updates the timer.
-     * If the current set of words has ended, it pauses for a few seconds.
+     * Sleeps for a tenth of second and then updates the timer.
+     * If the current set of words has ended, it pauses for a two seconds.
      */
     @Override
     public void run() {
         while (!Thread.currentThread().isInterrupted()) {
-            this.update();
+            this.sleepForX(ONE_TENTH_PAUSE);
+            this.checkTenths();
+            this.checkWordSetPause(this.isPaused);
+            this.setWordSetPause(false); //bisogna notificare il timer che la pausa è finita
         }
     }
 
@@ -110,9 +124,6 @@ public final class GameTimerImpl implements GameTimer {
         return hours == other.hours && minutes == other.minutes && seconds == other.seconds && tenths == other.tenths;
     }
 
-    /**
-     * Converts the timer to a string.
-     */
     @Override
     public String toString() {
         return String.format(STANDARD_FORMAT, this.hours) + " : " + String.format(STANDARD_FORMAT, this.minutes)
@@ -176,13 +187,5 @@ public final class GameTimerImpl implements GameTimer {
 
     private int compareMin(final GameTimer t) {
         return (this.minutes != t.getMinutes()) ? this.minutes - t.getMinutes() : this.compareSec(t);
-    }
-
-    private synchronized void update() {
-        this.sleepForX(ONE_TENTH_PAUSE);
-        this.checkTenths();
-        this.checkWordSetPause(this.isPaused);
-        this.setWordSetPause(false);
-//        System.out.println("prima sleep timer");
     }
 }
