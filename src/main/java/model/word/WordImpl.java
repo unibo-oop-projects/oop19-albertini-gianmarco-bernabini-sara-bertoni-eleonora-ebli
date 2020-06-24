@@ -23,7 +23,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return the first letter: word's char at index 0.
+     * {@inheritDoc}
      */
     @Override
     public char getFirstLetter() {
@@ -31,7 +31,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param firstLetter
+     * {@inheritDoc}
      */
     @Override
     public void setFirstLetter(final char firstLetter) {
@@ -39,7 +39,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return a string with the word.
+     * {@inheritDoc}
      */
     @Override
     public String getWord() {
@@ -47,7 +47,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param word
+     * {@inheritDoc}
      */
     @Override
     public void setWord(final String word) {
@@ -55,7 +55,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return true if the word is active (selected).
+     * {@inheritDoc}
      */
     @Override
     public boolean isActive() {
@@ -63,7 +63,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param isActive
+     * {@inheritDoc}
      */
     @Override
     public void setActive(final boolean isActive) {
@@ -71,7 +71,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return the word's length.
+     * {@inheritDoc}
      */
     @Override
     public int getLength() {
@@ -79,7 +79,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param length
+     * {@inheritDoc}
      */
     @Override
     public void setLength(final int length) {
@@ -87,7 +87,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return how many word's letters were typed.
+     * {@inheritDoc}
      */
     @Override
     public int getTyped() {
@@ -95,7 +95,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param typed
+     * {@inheritDoc}
      */
     @Override
     public void setTyped(final int typed) {
@@ -103,7 +103,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return word's speed
+     * {@inheritDoc}
      */
     @Override
     public double getSpeed() {
@@ -111,7 +111,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param speed
+     * {@inheritDoc}
      */
     @Override
     public void setSpeed(final double speed) {
@@ -119,7 +119,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return word's position.
+     * {@inheritDoc}
      */
     @Override
     public Pair<Double, Double> getPosition() {
@@ -127,7 +127,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @param position
+     * {@inheritDoc}
      */
     @Override
     public void setPosition(final Pair<Double, Double> position) {
@@ -135,7 +135,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * @return the second word's coordinate
+     * {@inheritDoc}
      */
     @Override
     public double wordGetY() {
@@ -143,8 +143,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * 
-     * @return the first word's coordinate
+     * {@inheritDoc}
      */
     @Override
     public double wordGetX() {
@@ -152,10 +151,7 @@ public class WordImpl implements Word {
     }
 
     /**
-     * 
-     * @param index
-     * @return the char at the index given by param
-     *
+     * {@inheritDoc}
      */
     @Override
     public char getCharAt(final int index) {

@@ -82,6 +82,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
      * @return secreenSizeBox.value
      *      Screen size set at the moment in double
      */
+    @Override
     public final Double getScreenSizeDimensions() {
         switch (screenSizeBox.getValue()) {
         case FULL_SCREEN: 
@@ -103,6 +104,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
      * @return musicSettings
      *      Current settings for music
      */
+    @Override
     public final boolean isMusicSettings() {
         return this.musicBox.isSelected();
     }
@@ -112,6 +114,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
      * @return soundSettings
      *      Current settings for sounds
      */
+    @Override
     public final boolean isSoundSettings() {
         return this.soundBox.isSelected();
     }
@@ -121,6 +124,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
      * @return screenSize
      *      Current settings for screen
      */
+    @Override
     public final String getScreenSize() {
         return this.screenSizeBox.getValue();
     }
@@ -134,6 +138,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
      * @param screenSize
      *      Sets the starting screen size setting
      */
+    @Override
     public final void initializeSettings(final boolean music, final boolean sound, final String screenSize) {
         this.musicBox.setSelected(music);
         this.soundBox.setSelected(sound);
@@ -141,6 +146,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
     }
 
     @FXML
+    @Override
     public final void setMusicSettings() {
         if (this.musicBox.isSelected()) {
             Main.getBackgroundMusic().loop();
@@ -150,26 +156,27 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
     }
 
     @FXML
+    @Override
     public final void screenSizeSelection() {
         String screenSizeChoice;
         final Stage stage = (Stage) exitBtn.getScene().getWindow();
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
             case FULL_SCREEN: 
-                stage.setFullScreen(true);
+                stage.setWidth(SCREEN_SIZE.getWidth());
+                stage.setHeight(SCREEN_SIZE.getHeight());
+                stage.setX(0);
+                stage.setY(0);
                 break;
             case BIG:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.BIG.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.BIG.getValue());
                 break;
             case MEDIUM:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.MEDIUM.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.MEDIUM.getValue());
                 break;
             case SMALL:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.SMALL.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.SMALL.getValue());
                 break;
@@ -180,6 +187,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
     }
 
     @FXML
+    @Override
     public final void exitBtnOnClickHandler() throws IOException {
         SceneManager.showScene(Scenes.MENU.getNewScene());
     }

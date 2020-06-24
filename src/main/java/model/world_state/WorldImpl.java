@@ -44,18 +44,17 @@ public class WorldImpl implements World, WordSetPause {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", LETTERS_GAP);
+        final StringManager stringManager = new StringManagerImpl("file/parole.txt", LETTERS_GAP);
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = new ScoreImpl();
         timer = new GameTimerImpl();
-        wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
-        correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
+        wrongHitSound = new SoundManagerImpl("music/Button-sound-wrong.wav");
+        correctWordHitSound = new SoundManagerImpl("music/Collect-chimes-sound-effect.wav");
     }
 
     /**
-     * 
-     * @return wordSet: a set containing all the words of this play set
+     * {@inheritDoc}
      */
     @Override
     public Set<Word> getWordSet() {
@@ -63,8 +62,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return unicorn
+     * {@inheritDoc}
      */
     @Override
     public Character getUnicorn() {
@@ -72,8 +70,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return the current game's state
+     * {@inheritDoc}
      */
     @Override
     public GameState getGameState() {
@@ -81,9 +78,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @param gameState
-     *
+     * {@inheritDoc}
      */
     @Override
     public void setGameState(final GameState gameState) {
@@ -91,8 +86,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return the current score
+     * {@inheritDoc}
      */
     @Override
     public Score getScore() {
@@ -100,8 +94,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return the current time
+     * {@inheritDoc}
      */
     @Override
     public GameTimerImpl getTimer() {
@@ -109,8 +102,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return sound when you hit a wrong letter.
+     * {@inheritDoc}
      */
     @Override
     public SoundManager getWrongHitSound() {
@@ -118,8 +110,7 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * 
-     * @return sound when you finish to write a full word
+     * {@inheritDoc}
      */
     @Override
     public SoundManager getCorrectHitSound() {
@@ -127,42 +118,41 @@ public class WorldImpl implements World, WordSetPause {
     }
 
     /**
-     * @return settings
+     * {@inheritDoc}
      */
+    @Override
     public boolean isSettings() {
         return settings;
     }
 
     /**
-     * @param settings
+     * {@inheritDoc}
      */
+    @Override
     public void setSettings(final boolean settings) {
         this.settings = settings;
     }
 
     /**
-     * with the spawnWords method, add all the words generated for this set in the
-     * words set.
+     * {@inheritDoc}
      */
-    @Override
+     @Override
     public void addWords() {
         wordGenerator.spawnWords(0, RANGE, 0);
     }
 
-    /**
-     * 
-     * @return true :if the wordSet is empty.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public boolean isOver() {
         return wordSet.isEmpty();
     }
 
-    /**
-     *
-     * @return activeWord (optional) the unique active word (if present) in the set.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public Optional<Word> currentActiveWord() {
         for (var i : this.wordSet) {
             if (i.isActive()) {
@@ -172,12 +162,10 @@ public class WorldImpl implements World, WordSetPause {
         return Optional.empty();
     }
 
-    /**
-     * When you choose to change the word to type, this method set all the param to
-     * save the state of the word. Then, it change the state of the character, that
-     * doesn't have a word's position reference anymore
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public void changeActive() {
         final Optional<Word> activeWordTemp = currentActiveWord();
         if (activeWordTemp.isPresent()) {
@@ -194,13 +182,10 @@ public class WorldImpl implements World, WordSetPause {
         unicorn.changeAiming(false);
     }
 
-    /**
-     * 
-     * If you're typing the right letter of the active word this method set which is
-     * the next letter to control. If you complete a full word, you increase your
-     * combo and score. Else, it throw an IllegalArgumentException.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public void damageActiveWord() {
         final Word activeWord = currentActiveWord().get();
         if (activeWord.isActive()) {
@@ -223,19 +208,18 @@ public class WorldImpl implements World, WordSetPause {
         }
     }
 
-    /**
-     * It clear this set.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public void resetSet() {
         wordSet.clear();
     }
 
-    /**
-     * this method make and update over: unicorn's position set score and timer in a
-     * break pause increase the difficulty spawn a new set of words.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public void update() {
         if (isOver()) {
             unicorn.changeAiming(false);
@@ -251,19 +235,18 @@ public class WorldImpl implements World, WordSetPause {
         }
     }
 
-    /**
-     * Return true if you finish a set, so at the next render there must be the
-     * break.
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public boolean isWordSetPause() {
         return wordSetPause;
     }
 
-    /**
-     * 
-     */
-    @Override
+     /**
+      * {@inheritDoc}
+      */
+     @Override
     public void setWordSetPause(final boolean wordSetPause) {
         this.wordSetPause = wordSetPause;
     }

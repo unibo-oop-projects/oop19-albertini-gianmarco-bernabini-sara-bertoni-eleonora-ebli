@@ -14,7 +14,7 @@ import view.Scenes;
  */
 public final class Main extends Application {
 
-    private static SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
+    private static SoundManager backgroundMusic = new SoundManagerImpl("music/Funny-background-music-for-games.wav");
 
     /**
      * Returns the background music.
