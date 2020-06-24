@@ -1,5 +1,6 @@
 package model.world_state;
 
+import java.io.File;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -44,13 +45,13 @@ public class WorldImpl implements World, WordSetPause {
         final Pair<Double, Double> pos = new Pair<>(POS, 100.0);
         this.unicorn = new CharacterImpl(pos);
         this.gameState = new GameStateImpl(this.wordSet, this.unicorn);
-        final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", LETTERS_GAP);
+        final StringManager stringManager = new StringManagerImpl("file/parole.txt", LETTERS_GAP);
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
         score = new ScoreImpl();
         timer = new GameTimerImpl();
-        wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
-        correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
+        wrongHitSound = new SoundManagerImpl("music/Button-sound-wrong.wav");
+        correctWordHitSound = new SoundManagerImpl("music/Collect-chimes-sound-effect.wav");
     }
 
     /**

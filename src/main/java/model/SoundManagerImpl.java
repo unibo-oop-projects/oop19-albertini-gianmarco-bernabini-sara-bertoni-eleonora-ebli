@@ -1,8 +1,9 @@
 package model;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.net.URL;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -13,15 +14,13 @@ public class SoundManagerImpl implements SoundManager {
     private Clip clip;
 
     public SoundManagerImpl(final String fileName) {
-        try {
-            final File file = new File(fileName);
-            if (file.exists()) {
-                final AudioInputStream sound = AudioSystem.getAudioInputStream(file);
-                clip = AudioSystem.getClip();
-                clip.open(sound);
-            } else {
-                throw new IllegalArgumentException("Sound: file not found: " + fileName);
-            }
+       try {
+
+            final URL soundUrl = ClassLoader.getSystemResource(fileName);
+            final AudioInputStream sound = AudioSystem.getAudioInputStream(soundUrl);
+            clip = AudioSystem.getClip();
+            clip.open(sound);
+
         } catch (MalformedURLException e) {
             e.printStackTrace();
             System.out.println("Sound: Malformed URL: " + e);
