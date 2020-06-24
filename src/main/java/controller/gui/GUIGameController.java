@@ -14,7 +14,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import model.components.GameTimerImpl;
-import model.components.Score;
 import model.components.ScoreImpl;
 import view.GameBoard;
 import view.SceneManager;
@@ -56,8 +55,6 @@ public final class GUIGameController implements Initializable {
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
         this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
-        ScoreImpl.getScore().reset();
-        GameTimerImpl.getGameTimer().reset();
     }
 
     /**

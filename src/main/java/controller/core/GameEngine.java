@@ -88,8 +88,6 @@ import view.Scenes;
 
                  if (world.getGameState().isGameOver()) {
                    SceneManager.showScene(Scenes.GAMEOVER.getNewScene());
-                   GUIGameOver1Controller controller = Scenes.GAMEOVER.getController();
-                   controller.setLabel();
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();

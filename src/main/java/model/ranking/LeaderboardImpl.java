@@ -29,14 +29,14 @@ public class LeaderboardImpl implements Leaderboard {
     private final File file = new File(directory, FILE_NAME);
     private static final String FILE_NAME = "unitype.json";
 
-    /**
-     * Returns the instance of this class.
-     * 
-     * @return the instance of this class
-     */
-    public static LeaderboardImpl getLeaderboard() {
-        return LazyHolderLeaderboard.SINGLETON;
-    }
+//    /**
+//     * Returns the instance of this class.
+//     * 
+//     * @return the instance of this class
+//     */
+//    public static LeaderboardImpl getLeaderboard() {
+//        return LazyHolderLeaderboard.SINGLETON;
+//    }
 
     /**
      * {@inheritDoc}
@@ -135,9 +135,9 @@ public class LeaderboardImpl implements Leaderboard {
         return this.file.delete();
     }
 
-    private static class LazyHolderLeaderboard {
-        private static final LeaderboardImpl SINGLETON = new LeaderboardImpl();
-    }
+//    private static class LazyHolderLeaderboard {
+//        private static final LeaderboardImpl SINGLETON = new LeaderboardImpl();
+//    }
 
     private void createFile() {
         if (directory.mkdir() || !file.exists()) {

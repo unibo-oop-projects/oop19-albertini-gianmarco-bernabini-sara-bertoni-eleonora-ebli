@@ -47,8 +47,8 @@ public class WorldImpl implements World, WordSetPause {
         final StringManager stringManager = new StringManagerImpl("src/main/resources/file/parole.txt", LETTERS_GAP);
         this.diff = new SimpleIncreasingDifficulty(stringManager.getMaxNWord(), new DiffValSpeedOffsetIncrement());
         this.wordGenerator = new WordGeneratorImpl(wordSet, diff, stringManager);
-        score = ScoreImpl.getScore();
-        timer = GameTimerImpl.getGameTimer();
+        score = new ScoreImpl();
+        timer = new GameTimerImpl();
         wrongHitSound = new SoundManagerImpl("src/main/resources/music/Button-sound-wrong.wav");
         correctWordHitSound = new SoundManagerImpl("src/main/resources/music/Collect-chimes-sound-effect.wav");
     }
@@ -179,17 +179,16 @@ public class WorldImpl implements World, WordSetPause {
      */
     @Override
     public void changeActive() {
-        final ScoreImpl globalScore = ScoreImpl.getScore();
         final Optional<Word> activeWordTemp = currentActiveWord();
         if (activeWordTemp.isPresent()) {
             final Word activeWord = activeWordTemp.get();
             if (activeWord.getLength() > activeWord.getTyped()) {
-                globalScore.resetCombo();
+                this.score.resetCombo();
                 activeWord.setLength(activeWord.getLength() - activeWord.getTyped());
                 activeWord.setWord(activeWord.getWord().substring(activeWord.getTyped()));
                 activeWord.setTyped(0);
                 activeWord.setActive(false);
-                globalScore.setPoints(activeWord.getTyped());
+                this.score.setPoints(activeWord.getTyped());
             }
         }
         unicorn.changeAiming(false);
@@ -203,7 +202,6 @@ public class WorldImpl implements World, WordSetPause {
      */
     @Override
     public void damageActiveWord() {
-        final ScoreImpl globalScore = ScoreImpl.getScore();
         final Word activeWord = currentActiveWord().get();
         if (activeWord.isActive()) {
             activeWord.setTyped(activeWord.getTyped() + 1);
@@ -212,8 +210,8 @@ public class WorldImpl implements World, WordSetPause {
                 if (settings) {
                     correctWordHitSound.play();
                 }
-                globalScore.incCombo();
-                globalScore.setPoints(activeWord.getTyped());
+                this.score.incCombo();
+                this.score.setPoints(activeWord.getTyped());
                 wordSet.remove(activeWord);
                 unicorn.changeAiming(false);
             } else {

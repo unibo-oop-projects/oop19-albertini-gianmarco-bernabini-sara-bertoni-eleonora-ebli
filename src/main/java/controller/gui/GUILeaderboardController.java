@@ -15,6 +15,7 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import model.ranking.Leaderboard;
 import model.ranking.LeaderboardImpl;
 import model.ranking.Player;
 import view.SceneManager;
@@ -103,7 +104,8 @@ public final class GUILeaderboardController implements Initializable {
 
     private ObservableList<Player> getPlayers() {
         final ObservableList<Player> players = FXCollections.observableArrayList();
-        players.addAll(LeaderboardImpl.getLeaderboard().getSortedPlayersList());
+        Leaderboard leaderboard = new LeaderboardImpl();
+        players.addAll(leaderboard.getSortedPlayersList());
         return players;
     }
 }
