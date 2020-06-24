@@ -40,9 +40,5 @@ public interface Difficulty {
      */
     int getNLong();
 
-    /**
-     * Method to bring the parameters to their initial conditions.
-     */
-    void reset();
 
 }
