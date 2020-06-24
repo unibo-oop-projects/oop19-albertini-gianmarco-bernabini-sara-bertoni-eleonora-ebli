@@ -8,6 +8,7 @@ import application.Main;
 import controller.gui.GUISettingsController;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 
 public final class SceneManager {
 
@@ -17,19 +18,24 @@ public final class SceneManager {
     private static final double FULLSCREEN = 1.0;
     private static final double DEFAULT = 0.9;
     private static double dim = DEFAULT;
+    private static Stage primaryStage;
 
     private SceneManager() { }
+
+    public static void setPrimaryStage(final Stage stage) {
+        primaryStage = stage;
+    }
 
     /**
      * 
      * @param scene
      */
     public static void showScene(final Scene scene) {
-        Main.getPrimaryStage().sizeToScene();
-        Main.getPrimaryStage().setScene(scene);
+        primaryStage.sizeToScene();
+        primaryStage.setScene(scene);
         if (getActualScreenDim() == FULLSCREEN) {
-            Main.getPrimaryStage().setX(0);
-            Main.getPrimaryStage().setY(0);
+            primaryStage.setX(0);
+            primaryStage.setY(0);
         } 
 //          Main.getPrimaryStage().setX((MAX_WIDTH - (MAX_WIDTH * getActualScreenDim())) / 2);
 //          Main.getPrimaryStage().setY((MAX_HEIGHT - (MAX_HEIGHT * getActualScreenDim())) / 6);
@@ -50,8 +56,8 @@ public final class SceneManager {
      */
     public static void setSceneBackground(final ImageView background) {
         final ImageView bg = Objects.requireNonNull(background, "You didn't give me any background image");
-        bg.fitHeightProperty().bind(Main.getPrimaryStage().heightProperty());
-        bg.fitWidthProperty().bind(Main.getPrimaryStage().widthProperty());
+        bg.fitHeightProperty().bind(primaryStage.heightProperty());
+        bg.fitWidthProperty().bind(primaryStage.widthProperty());
     }
 
     public static double getSceneHeight() {

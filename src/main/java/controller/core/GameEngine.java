@@ -97,13 +97,7 @@ import view.Scenes;
          };
          animTimerRender.start();
 
-         Main.getPrimaryStage().setOnCloseRequest(new EventHandler<WindowEvent>() {
-             @Override
-             public void handle(final WindowEvent t) {
-                 Platform.exit();
-                 System.exit(0);
-             }
-         });
+
 
      }
  
