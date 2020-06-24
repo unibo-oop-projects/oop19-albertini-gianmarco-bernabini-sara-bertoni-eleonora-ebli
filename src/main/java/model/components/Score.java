@@ -22,11 +22,6 @@ public interface Score extends WordSetPause, Runnable {
      */
     void setPoints(int letters);
 
-//    /**
-//     * Decreases the score of a specified value.
-//     */
-//    void decreaseScore();
-
     /**
      * Increments the combo.
      */

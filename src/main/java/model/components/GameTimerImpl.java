@@ -33,15 +33,6 @@ public final class GameTimerImpl implements GameTimer {
         this.tenths = 0;
     }
 
-//    /**
-//     * Returns the instance of this class.
-//     * 
-//     * @return the instance of this class
-//     */
-//    public static GameTimerImpl getGameTimer() {
-//        return LazyHolderGameTimer.SINGLETON;
-//    }
-
     public int getHours() {
         return this.hours;
     }
@@ -127,10 +118,6 @@ public final class GameTimerImpl implements GameTimer {
         return String.format(STANDARD_FORMAT, this.hours) + " : " + String.format(STANDARD_FORMAT, this.minutes)
                 + " : " + String.format(STANDARD_FORMAT, this.seconds) + " : " + String.format(STANDARD_FORMAT, this.tenths);
     }
-
-//    private static class LazyHolderGameTimer {
-//        private static final GameTimerImpl SINGLETON = new GameTimerImpl();
-//    }
 
     private void resetHours() {
         this.hours = 0;
