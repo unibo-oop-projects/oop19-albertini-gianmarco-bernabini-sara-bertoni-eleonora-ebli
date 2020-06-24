@@ -156,20 +156,20 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
             case FULL_SCREEN: 
-                stage.setFullScreen(true);
+                stage.setWidth(SCREEN_SIZE.getWidth());
+                stage.setHeight(SCREEN_SIZE.getHeight());
+                stage.setX(0);
+                stage.setY(0);
                 break;
             case BIG:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.BIG.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.BIG.getValue());
                 break;
             case MEDIUM:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.MEDIUM.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.MEDIUM.getValue());
                 break;
             case SMALL:
-                stage.setFullScreen(false);
                 stage.setWidth(SCREEN_SIZE.getWidth() * ScreenSizes.SMALL.getValue());
                 stage.setHeight(SCREEN_SIZE.getHeight() * ScreenSizes.SMALL.getValue());
                 break;
