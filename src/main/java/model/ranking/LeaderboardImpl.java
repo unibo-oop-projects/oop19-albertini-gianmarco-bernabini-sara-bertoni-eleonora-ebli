@@ -29,15 +29,6 @@ public class LeaderboardImpl implements Leaderboard {
     private final File file = new File(directory, FILE_NAME);
     private static final String FILE_NAME = "unitype.json";
 
-//    /**
-//     * Returns the instance of this class.
-//     * 
-//     * @return the instance of this class
-//     */
-//    public static LeaderboardImpl getLeaderboard() {
-//        return LazyHolderLeaderboard.SINGLETON;
-//    }
-
     /**
      * {@inheritDoc}
      */
@@ -46,7 +37,6 @@ public class LeaderboardImpl implements Leaderboard {
         final Player player = Objects.requireNonNull(p, "I can't add the invisible man to the leaderboard");
         final Gson gson = new GsonBuilder()
                             .excludeFieldsWithoutExposeAnnotation()
-//                            .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
                             .create();
         final List<Player> playersList = this.getPlayersList();
         playersList.add(player);
@@ -64,68 +54,12 @@ public class LeaderboardImpl implements Leaderboard {
      * {@inheritDoc}
      */
     @Override
-    public List<Player> getPlayersList() {
-        final Gson gson = new Gson();
-//        final Gson gson = new GsonBuilder()
-//                .excludeFieldsWithoutExposeAnnotation()
-//                .registerTypeHierarchyAdapter(TimerP.class, new InterfaceAdapter<TimerP>())
-//                .create();
-        List<Player> playersList = new ArrayList<>();
-        this.checkFile();
-        try (JsonReader jsonReader = new JsonReader(new FileReader(file))) {
-            final JsonElement js = JsonParser.parseReader(jsonReader);
-            if (js.isJsonObject()) {
-                final JsonObject jsonObject = js.getAsJsonObject();
-                playersList.add(gson.fromJson(jsonObject, PlayerImpl.class));
-            } else if (js.isJsonArray()) {
-                playersList = gson.fromJson(js,
-                        new TypeToken<List<PlayerImpl>>() { }.getType());
-            }
-        } catch (JsonSyntaxException | JsonIOException | IOException e) {
-            e.printStackTrace();
-        }
-        return playersList;
-    }
-
-//    /**
-//     * {@inheritDoc}
-//     */
-//    @Override
-//    public void sortPlayersList(final List<Player> playersList) {
-//        playersList.sort(new Comparator<Player>() {
-//            @Override
-//            public int compare(final Player p1, final Player p2) {
-//                return p1.compareTo(p2);
-//            }
-//        });
-//        playersList.toString();
-//    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public List<Player> getSortedPlayersList() {
         final List<Player> sortedPlayersList = this.getPlayersList();
-        sortedPlayersList.sort(new Comparator<Player>() {
-            @Override
-            public int compare(final Player p1, final Player p2) {
-                return p1.compareTo(p2);
-            }
-        });
-//        (p1,p2) -> p1.compareTo(p2)
+        sortedPlayersList.sort((p1, p2) -> p1.compareTo(p2));
         return sortedPlayersList;
     }
 
-//    /**
-//     * Returns the number of players in the leaderboard.
-//     * 
-//     * @return the sorted list of players
-//     */
-//    public long countPlayers() {
-//        final List<Player> playersList = this.getPlayersList();
-//        return playersList.stream().count();
-//    }
 
     /**
      * {@inheritDoc}
@@ -134,10 +68,6 @@ public class LeaderboardImpl implements Leaderboard {
     public boolean deleteLeaderboard() {
         return this.file.delete();
     }
-
-//    private static class LazyHolderLeaderboard {
-//        private static final LeaderboardImpl SINGLETON = new LeaderboardImpl();
-//    }
 
     private void createFile() {
         if (directory.mkdir() || !file.exists()) {
@@ -153,5 +83,24 @@ public class LeaderboardImpl implements Leaderboard {
         if (!file.exists()) {
             this.createFile();
         }
+    }
+
+    private List<Player> getPlayersList() {
+        final Gson gson = new Gson();
+        List<Player> playersList = new ArrayList<>();
+        this.checkFile();
+        try (JsonReader jsonReader = new JsonReader(new FileReader(file))) {
+            final JsonElement js = JsonParser.parseReader(jsonReader);
+            if (js.isJsonObject()) {
+                final JsonObject jsonObject = js.getAsJsonObject();
+                playersList.add(gson.fromJson(jsonObject, PlayerImpl.class));
+            } else if (js.isJsonArray()) {
+                playersList = gson.fromJson(js,
+                        new TypeToken<List<PlayerImpl>>() { }.getType());
+            }
+        } catch (JsonSyntaxException | JsonIOException | IOException e) {
+            e.printStackTrace();
+        }
+        return playersList;
     }
 }

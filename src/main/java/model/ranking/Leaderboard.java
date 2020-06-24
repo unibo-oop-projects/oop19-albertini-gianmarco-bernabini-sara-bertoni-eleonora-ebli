@@ -13,13 +13,6 @@ public interface Leaderboard {
     void addPlayer(Player p);
 
     /**
-     * Returns the list of the players in the leaderboard.
-     * 
-     * @return the list of the players
-     */
-    List<Player> getPlayersList();
-
-    /**
      * Returns a sorted list of the players.
      * 
      * @return the sorted list of players
