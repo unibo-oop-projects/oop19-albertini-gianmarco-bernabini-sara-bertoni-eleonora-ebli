@@ -11,6 +11,12 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import model.components.GameTimerImpl;
+import model.ranking.Leaderboard;
+import model.ranking.LeaderboardImpl;
+import model.ranking.Player;
+import model.ranking.PlayerImpl;
+
 /**
  * 
  * Tests the Leaderboard's methods.

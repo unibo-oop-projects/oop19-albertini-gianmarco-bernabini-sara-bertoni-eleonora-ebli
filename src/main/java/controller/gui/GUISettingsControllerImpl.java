@@ -152,7 +152,7 @@ public class GUISettingsControllerImpl implements Initializable, GUISettingsCont
     @FXML
     public final void screenSizeSelection() {
         String screenSizeChoice;
-        final Stage stage = Main.getPrimaryStage();
+        final Stage stage = (Stage) exitBtn.getScene().getWindow();
         screenSizeChoice = screenSizeBox.getSelectionModel().getSelectedItem();
         switch (screenSizeChoice) {
             case FULL_SCREEN: 

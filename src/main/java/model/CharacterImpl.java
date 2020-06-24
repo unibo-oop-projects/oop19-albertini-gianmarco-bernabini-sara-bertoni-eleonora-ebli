@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.Optional;
 import java.util.Set;
 import javafx.util.Pair;
+import model.components.Score;
 import model.components.ScoreImpl;
 import model.word.Word;
 import model.world_state.World;
@@ -82,7 +83,7 @@ public class CharacterImpl implements Character {
                 if (world.isSettings()) {
                     world.getWrongHitSound().play();
                 }
-                this.wrongInput();
+                this.wrongInput(world.getScore());
             }
         } else {
             if (this.checkPresence(letter, world.getWordSet())) {
@@ -95,7 +96,7 @@ public class CharacterImpl implements Character {
                 if (world.isSettings()) {
                     world.getWrongHitSound().play();
                 }
-                this.wrongInput();
+                this.wrongInput(world.getScore());
             }
         }
     }
@@ -121,7 +122,7 @@ public class CharacterImpl implements Character {
                 .findFirst();
     }
 
-    private void wrongInput() {
-        ScoreImpl.getScore().resetCombo();
+    private void wrongInput(final Score score) {
+        score.resetCombo();
     }
 }

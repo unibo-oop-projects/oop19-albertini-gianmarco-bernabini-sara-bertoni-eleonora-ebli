@@ -13,8 +13,8 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.components.GameTimerImpl;
-import model.components.Score;
 import model.components.ScoreImpl;
 import view.GameBoard;
 import view.SceneManager;
@@ -55,9 +55,8 @@ public final class GUIGameController implements Initializable {
         this.gameboard = new GameBoard(vrtBox.getWidth(), vrtBox.getHeight());
         borderPane.setCenter(gameboard);
         this.engine.mainLoop(scoreLbl, timerLbl, gameboard);
-        this.keyList.initialize(this.engine.getWorld(), Main.getPrimaryStage().getScene());
-        ScoreImpl.getScore().reset();
-        GameTimerImpl.getGameTimer().reset();
+        Stage stage = (Stage) this.scoreLbl.getScene().getWindow();
+        this.keyList.initialize(this.engine.getWorld(), stage.getScene());
     }
 
     /**

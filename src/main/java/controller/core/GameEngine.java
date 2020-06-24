@@ -88,8 +88,6 @@ import view.Scenes;
 
                  if (world.getGameState().isGameOver()) {
                    SceneManager.showScene(Scenes.GAMEOVER.getNewScene());
-                   GUIGameOver1Controller controller = Scenes.GAMEOVER.getController();
-                   controller.setLabel();
                     animTimerRender.stop();
                     timerThread.interrupt();
                     scoreThread.interrupt();
@@ -99,13 +97,7 @@ import view.Scenes;
          };
          animTimerRender.start();
 
-         Main.getPrimaryStage().setOnCloseRequest(new EventHandler<WindowEvent>() {
-             @Override
-             public void handle(final WindowEvent t) {
-                 Platform.exit();
-                 System.exit(0);
-             }
-         });
+
 
      }
  

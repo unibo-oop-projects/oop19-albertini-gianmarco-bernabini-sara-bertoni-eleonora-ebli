@@ -1,9 +1,12 @@
 package application;
 
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import javafx.stage.WindowEvent;
 import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
@@ -14,25 +17,7 @@ import view.Scenes;
  */
 public final class Main extends Application {
 
-    private static Stage primaryStage;
     private static SoundManager backgroundMusic = new SoundManagerImpl("src/main/resources/music/Funny-background-music-for-games.wav");
-
-    /**
-     * 
-     * @return the primary stage
-     */
-    public static Stage getPrimaryStage() {
-        return primaryStage;
-    }
-
-    /**
-     * Sets the primary stage.
-     * 
-     * @param stage to set
-     */
-    public static void setPrimaryStage(final Stage stage) {
-        primaryStage = stage;
-    }
 
     public static SoundManager getBackgroundMusic() {
         return backgroundMusic;
@@ -40,11 +25,18 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        setPrimaryStage(stage);
         stage.initStyle(StageStyle.UTILITY);
+        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+            @Override
+            public void handle(final WindowEvent t) {
+                Platform.exit();
+                System.exit(0);
+            }
+        });
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
+        SceneManager.setPrimaryStage(stage);
         SceneManager.showScene(Scenes.MENU.getNewScene());
         stage.show();
         backgroundMusic.loop();

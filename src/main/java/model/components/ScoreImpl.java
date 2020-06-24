@@ -16,19 +16,19 @@ public final class ScoreImpl implements Score {
     private int combo;
     private boolean isPaused;
 
-    private ScoreImpl() {
+    public ScoreImpl() {
         this.combo = 1;
         this.globalScore = 0;
     }
 
-    /**
-     * Returns the instance of this class.
-     * 
-     * @return the instance of this class
-     */
-    public static ScoreImpl getScore() {
-        return LazyHolderScore.SINGLETON;
-    }
+//    /**
+//     * Returns the instance of this class.
+//     * 
+//     * @return the instance of this class
+//     */
+//    public static ScoreImpl getScore() {
+//        return LazyHolderScore.SINGLETON;
+//    }
 
     /**
      * {@inheritDoc}
@@ -106,9 +106,9 @@ public final class ScoreImpl implements Score {
         return Integer.toString(this.globalScore);
     }
 
-    private static class LazyHolderScore {
-        private static final ScoreImpl SINGLETON = new ScoreImpl();
-    }
+//    private static class LazyHolderScore {
+//        private static final ScoreImpl SINGLETON = new ScoreImpl();
+//    }
 
     private int computePoints(final int letters) {
         return letters * LETTER_VALUE * this.combo;

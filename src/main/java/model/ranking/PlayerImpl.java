@@ -86,7 +86,8 @@ public class PlayerImpl implements Player {
      */
     @Override
     public int getPosition() {
-        return LeaderboardImpl.getLeaderboard().getSortedPlayersList().indexOf(this) + 1;
+        Leaderboard leaderboard = new LeaderboardImpl();
+        return leaderboard.getSortedPlayersList().indexOf(this) + 1;
     }
 
     @Override

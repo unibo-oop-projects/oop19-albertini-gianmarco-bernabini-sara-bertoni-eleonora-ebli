@@ -12,16 +12,12 @@ import model.word.Word;
 public class GameStateImpl implements GameState {
 
     private final Set<Word> wordSet;
-    private final Score score;
-    private final GameTimer timer;
     private final Character unicorn;
     private boolean pause = false;
 
     public GameStateImpl(final Set<Word> wordSet, final Character unicorn) {
 
         this.wordSet = wordSet;
-        this.score = ScoreImpl.getScore();
-        this.timer = GameTimerImpl.getGameTimer();
         this.unicorn = unicorn;
     }
 
@@ -38,16 +34,6 @@ public class GameStateImpl implements GameState {
             }
         }
         return false;
-    }
-
-    /**
-     * This method reset everything: timer, score, set.
-     */
-    @Override
-    public void gameOverState() {
-        score.reset();
-        timer.reset();
-        wordSet.clear();
     }
 
     /**
