@@ -1,16 +1,11 @@
-package model;
+package model.ranking;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
 import model.components.GameTimerImpl;
 import model.ranking.Leaderboard;
 import model.ranking.LeaderboardImpl;
@@ -19,55 +14,55 @@ import model.ranking.PlayerImpl;
 
 /**
  * 
- * Tests the Leaderboard's methods.
+ * Tests the functionality of classes LeaderboardImpl and PlayerImpl.
  *
  */
 public class RankingTest {
 
-    private static Leaderboard lb = new LeaderboardImpl();
-    private static GameTimerImpl gm = new GameTimerImpl();
-    private static Player p1;
-    private static Player p2;
-    private static Player p3;
-    private static Player p4;
-    private static Player p5;
+    private static Leaderboard leaderboard = new LeaderboardImpl();
+    private static GameTimerImpl timer = new GameTimerImpl();
+    private static Player player1;
+    private static Player player2;
+    private static Player player3;
+    private static Player player4;
+    private static Player player5;
 
     /**
-     * Prepares the tests by creating and adding 5 players to the leaderboard.
+     * Prepares the tests by deleting the existing leaderboard's file (if it's present)
+     * and by creating and adding 5 players to the leaderboard's json file.
      */
     @BeforeAll
     public static void before() {
-        lb.deleteLeaderboard();
-        p1 = new PlayerImpl("p1", gm, 10);
-        p2 = new PlayerImpl("p2", gm, 2);
-        p3 = new PlayerImpl("p3", gm, 5);
-        p4 = new PlayerImpl("p4", gm, 20);
-        p5 = new PlayerImpl("p5", gm, 100);
-        lb.addPlayer(p1);
-        lb.addPlayer(p2);
-        lb.addPlayer(p3);
-        lb.addPlayer(p4);
-        lb.addPlayer(p5);
+        leaderboard.deleteLeaderboard();
+        player1 = new PlayerImpl("p1", timer, 10);
+        player2 = new PlayerImpl("p2", timer, 2);
+        player3 = new PlayerImpl("p3", timer, 5);
+        player4 = new PlayerImpl("p4", timer, 20);
+        player5 = new PlayerImpl("p5", timer, 100);
+        leaderboard.addPlayer(player1);
+        leaderboard.addPlayer(player2);
+        leaderboard.addPlayer(player3);
+        leaderboard.addPlayer(player4);
+        leaderboard.addPlayer(player5);
     }
 
     /**
-     * Creates 5 players and adds them to the leaderboard by writing them on a file,
-     * then checks whether they're all correctly in the list.
+     * Tests if the players are all written on json file.
      */
     @Test
     public void testAddPlayer() {
-        List<Player> playersList = new ArrayList<>();
-        playersList.addAll(List.of(p1, p2, p3, p4, p5));
-        assertEquals(playersList.size(), lb.getSortedPlayersList().size());
+        final List<Player> playersList = new ArrayList<>();
+        playersList.addAll(List.of(player1, player2, player3, player4, player5));
+        assertEquals(playersList.size(), leaderboard.getSortedPlayersList().size());
     }
 
     /**
-     * Tests the function by comparing a sorted copy of the list with that same list.
+     * Tests if the players list is sorted in the correct order.
      */
     @Test
     public void testGetSortedPlayersList() {
-        final List<Player> original = lb.getSortedPlayersList();
-        final List<Player> sorted = List.of(p5, p4, p1, p3, p2);
+        final List<Player> original = leaderboard.getSortedPlayersList();
+        final List<Player> sorted = List.of(player5, player4, player1, player3, player2);
         assertEquals(original.get(0), sorted.get(0));
         assertEquals(original.get(1), sorted.get(1));
         assertEquals(original.get(2), sorted.get(2));
@@ -76,15 +71,15 @@ public class RankingTest {
     }
 
     /**
-     * Tests the function by comparing a sorted copy of the list with that same list.
+     * Tests that if two players are compared in the right way;.
      */
     @Test
     public void testComparePlayers() {
-        assertEquals(-5, p1.compareTo(p3));
-        assertEquals(18, p2.compareTo(p4));
-        assertEquals(95, p3.compareTo(p5));
-        assertEquals(-10, p4.compareTo(p1));
-        assertEquals(-98, p5.compareTo(p2));
+        assertEquals(-5, player1.compareTo(player3));
+        assertEquals(18, player2.compareTo(player4));
+        assertEquals(95, player3.compareTo(player5));
+        assertEquals(-10, player4.compareTo(player1));
+        assertEquals(-98, player5.compareTo(player2));
     }
 
     /**
@@ -92,6 +87,6 @@ public class RankingTest {
      */
     @AfterAll
     public static void after() {
-        lb.deleteLeaderboard();
+        leaderboard.deleteLeaderboard();
     }
 }
