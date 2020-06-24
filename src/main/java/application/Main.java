@@ -1,12 +1,9 @@
 package application;
 
 import javafx.application.Application;
-import javafx.application.Platform;
-import javafx.event.EventHandler;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import javafx.stage.WindowEvent;
 import model.SoundManager;
 import model.SoundManagerImpl;
 import view.SceneManager;
@@ -24,17 +21,17 @@ public final class Main extends Application {
 
     @Override
     public void start(final Stage stage) throws Exception {
-        stage.initStyle(StageStyle.UTILITY);
-        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
-            @Override
-            public void handle(final WindowEvent t) {
-                Platform.exit();
-                System.exit(0);
-            }
-        });
+//        stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+//            @Override
+//            public void handle(final WindowEvent t) {
+//                Platform.exit();
+//                System.exit(0);
+//            }
+//        });
         stage.setResizable(false);
         stage.setTitle("UNItype - Typing and Spelling");
         stage.getIcons().add(new Image(Main.class.getResourceAsStream("/images/unicornIcon.png")));
+        stage.initStyle(StageStyle.UNDECORATED);
         SceneManager.setPrimaryStage(stage);
         SceneManager.showScene(Scenes.MENU.getNewScene());
         stage.show();
