@@ -36,7 +36,11 @@ public enum Scenes {
     /**
      * 
      */
-    SETTINGS("settings");
+    SETTINGS("settings"),
+    /**
+     * 
+     */
+    TUTORIAL("tutorial");
 
     private final String fileName;
     private FXMLLoader loader;
