@@ -69,7 +69,7 @@ public class StringManagerImpl implements StringManager {
         final Set<String> wordsToSpawn = new HashSet<>();
         int i = 0;
         for (final Character c : this.getRandomInitials(nShortWord + nLongWord)) {
-            //short words first
+            // short words first
             wordsToSpawn.add(this.getWord(c, i < nShortWord));
             i++;
         }
@@ -107,7 +107,8 @@ public class StringManagerImpl implements StringManager {
     private List<String> takeWordsFromFile(final String fileName) {
         List<String> temp = null;
 
-        try (var contents = new BufferedReader(new InputStreamReader(ClassLoader.getSystemResourceAsStream(fileName)))){
+        try (BufferedReader contents = new BufferedReader(
+                new InputStreamReader(ClassLoader.getSystemResourceAsStream(fileName)))) {
             temp = new ArrayList<>(contents.lines().collect(Collectors.toList()));
         } catch (IOException e) {
             e.printStackTrace();
