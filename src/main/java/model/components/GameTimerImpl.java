@@ -65,10 +65,10 @@ public final class GameTimerImpl implements GameTimer {
      */
     @Override
     public void reset() {
-        this.resetHours();
-        this.resetMinutes();
-        this.resetSeconds();
-        this.resetTenths();
+        this.hours = 0;
+        this.minutes = 0;
+        this.seconds = 0;
+        this.tenths = 0;
     }
 
     /**
@@ -130,22 +130,6 @@ public final class GameTimerImpl implements GameTimer {
                 + " : " + String.format(STANDARD_FORMAT, this.seconds) + " : " + String.format(STANDARD_FORMAT, this.tenths);
     }
 
-    private void resetHours() {
-        this.hours = 0;
-    }
-
-    private void resetMinutes() {
-        this.minutes = 0;
-    }
-
-    private void resetSeconds() {
-        this.seconds = 0;
-    }
-
-    private void resetTenths() {
-        this.tenths = 0;
-    }
-
     private void checkHours() {
         if (this.hours == MAX_HOURS) {
             this.reset();
@@ -156,7 +140,7 @@ public final class GameTimerImpl implements GameTimer {
 
     private void checkMinutes() {
         if (this.minutes == MAX_MINUTES) {
-            this.resetMinutes();
+            this.minutes = 0;
             this.checkHours();
         } else {
             this.minutes++;
@@ -165,7 +149,7 @@ public final class GameTimerImpl implements GameTimer {
 
     private void checkSeconds() {
         if (this.seconds == MAX_SECONDS) {
-            this.resetSeconds();
+            this.seconds = 0;
             this.checkMinutes();
         } else {
             this.seconds++;
@@ -174,7 +158,7 @@ public final class GameTimerImpl implements GameTimer {
 
     private void checkTenths() {
         if (this.tenths == MAX_TENTHS) {
-            this.resetTenths();
+            this.tenths = 0;
             this.checkSeconds();
         } else {
             this.tenths++;
