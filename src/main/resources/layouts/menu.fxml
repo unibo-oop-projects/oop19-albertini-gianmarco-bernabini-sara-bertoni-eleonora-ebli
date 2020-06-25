@@ -13,7 +13,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.GUIMenuController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.menu.GUIMenuControllerImpl">
    <children>
       <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
          <image>
@@ -24,7 +24,7 @@
                <children>
             <VBox alignment="CENTER">
                <children>
-                  <Label fx:id="titleLbl" focusTraversable="false" text="UNICORN Type" textAlignment="CENTER" textFill="#da1e92" wrapText="true">
+                  <Label focusTraversable="false" text="UNICORN Type" textAlignment="CENTER" textFill="#da1e92" wrapText="true">
                      <font>
                         <Font size="74.0" />
                      </font>
@@ -44,27 +44,27 @@
             </VBox>
             <VBox alignment="CENTER" spacing="20.0">
                <children>
-                  <Button fx:id="startBtn" focusTraversable="false" onMouseClicked="#startBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Start">
+                  <Button focusTraversable="false" onMouseClicked="#startBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Start">
                      <effect>
                         <DropShadow color="#da1e92" />
                      </effect>
                   </Button>
-                  <Button fx:id="leaderboardBtn" focusTraversable="false" onMouseClicked="#leaderboardBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Leaderboard">
+                  <Button focusTraversable="false" onMouseClicked="#leaderboardBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Leaderboard">
                      <effect>
                         <DropShadow color="#da1e92" />
                      </effect>
                   </Button>
-                  <Button fx:id="tutorialBtn" focusTraversable="false" onMouseClicked="#tutorialBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Tutorial">
+                  <Button focusTraversable="false" onMouseClicked="#tutorialBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Tutorial">
                      <effect>
                         <DropShadow color="#da1e92" />
                      </effect>
                   </Button>
-                  <Button fx:id="settingsBtn" focusTraversable="false" onMouseClicked="#settingsBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Settings">
+                  <Button focusTraversable="false" onMouseClicked="#settingsBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Settings">
                      <effect>
                         <DropShadow color="#da1e92" />
                      </effect>
                   </Button>
-                  <Button fx:id="exitBtn" focusTraversable="false" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Exit">
+                  <Button focusTraversable="false" mnemonicParsing="false" onMouseClicked="#exitBtnOnClickHandler" prefHeight="51.0" prefWidth="154.0" text="Exit">
                      <effect>
                         <DropShadow color="#da1e92" />
                      </effect>

@@ -10,7 +10,7 @@
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.GUIGameController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.game.GUIGameControllerImpl">
    <children>
       <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true">
          <image>
@@ -29,7 +29,7 @@
                 <RowConstraints maxHeight="80.0" minHeight="10.0" prefHeight="80.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                  <Button focusTraversable="false" onMouseClicked="#pauseBtnOnClickHandler" text="Pause" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="50.0" />
                      </GridPane.margin>

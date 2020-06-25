@@ -3,10 +3,6 @@ package model.world_state;
 import java.util.Set;
 
 import model.Character;
-import model.components.GameTimer;
-import model.components.GameTimerImpl;
-import model.components.Score;
-import model.components.ScoreImpl;
 import model.word.Word;
 
 public class GameStateImpl implements GameState {
@@ -22,9 +18,7 @@ public class GameStateImpl implements GameState {
     }
 
     /**
-     * 
-     * @return true if the value of the word position is equal to the unicorn one
-     * 
+     * {@inheritDoc}
      */
     @Override
     public boolean isGameOver() {
@@ -37,8 +31,7 @@ public class GameStateImpl implements GameState {
     }
 
     /**
-     * 
-     * @return true if the game is actually in a state of pause.
+     * {@inheritDoc}
      */
     @Override
     public boolean isPauseState() {
@@ -46,9 +39,7 @@ public class GameStateImpl implements GameState {
     }
 
     /**
-     * 
-     * @param pause
-     * 
+     * {@inheritDoc}
      */
     @Override
     public void setPause(final boolean pause) {

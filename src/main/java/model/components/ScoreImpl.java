@@ -4,7 +4,9 @@ import java.util.Objects;
 
 /**
  * 
- * Models the score that can change through the game.
+ * Models a score that decreases by one every second and
+ * that computes the point based on the typed letters.
+ * It stops decreasing for two seconds during the pause between two words' sets.
  *
  */
 public final class ScoreImpl implements Score {
@@ -13,13 +15,8 @@ public final class ScoreImpl implements Score {
     private static final int DECREASING_VALUE = 1;
     private static final int ONE_SECOND_PAUSE = 1000;
     private int globalScore;
-    private int combo;
+    private int combo = 1;
     private boolean isPaused;
-
-    public ScoreImpl() {
-        this.combo = 1;
-        this.globalScore = 0;
-    }
 
     /**
      * {@inheritDoc}
@@ -33,28 +30,9 @@ public final class ScoreImpl implements Score {
      * {@inheritDoc}
      */
     @Override
-    public void setPoints(final int letters) {
-        final int totLetters = Objects.requireNonNull(letters, "You need to give at least one point, null means nothing to me");
+    public void setPoints(final int typedLetters) {
+        final int totLetters = Objects.requireNonNull(typedLetters, "You need to give at least one point, null means nothing to me");
         this.globalScore += this.computePoints(totLetters);
-    }
-
-    @Override
-    public void run() {
-        while (!Thread.currentThread().isInterrupted()) {
-            this.decreaseScore();
-            this.checkWordSetPause(this.isPaused);
-            this.setWordSetPause(false);
-//            System.out.println("prima della sleep");
-            this.sleepForX(ONE_SECOND_PAUSE);
-        }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void setWordSetPause(final boolean pauseStatus) {
-        this.isPaused = pauseStatus;
     }
 
     /**
@@ -80,6 +58,28 @@ public final class ScoreImpl implements Score {
     public void reset() {
         this.resetGlobalScore();
         this.resetCombo();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setWordSetPause(final boolean pauseStatus) {
+        this.isPaused = pauseStatus;
+    }
+
+    /**
+     * Decreases the global score by one every second.
+     * If the current set of words has ended, it pauses for a two seconds.
+     */
+    @Override
+    public void run() {
+        while (!Thread.currentThread().isInterrupted()) {
+            this.decreaseScore();
+            this.checkWordSetPause(this.isPaused);
+            this.setWordSetPause(false);
+            this.sleepForX(ONE_SECOND_PAUSE);
+        }
     }
 
     @Override

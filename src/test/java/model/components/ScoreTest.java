@@ -1,15 +1,17 @@
-package model;
+package model.components;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import model.components.Score;
 import model.components.ScoreImpl;
 
+/**
+ * 
+ * Tests the functionality of class ScoreImpl.
+ *
+ */
 public class ScoreTest {
 
     private static final int DEFAULT_POINTS = 100;
@@ -18,17 +20,26 @@ public class ScoreTest {
     private static final int DEFAULT_COMBO = 5;
     private Score score;
 
+    /**
+     * Creates a new object and sets some default points(100).
+     */
     @BeforeEach
     public void before() {
         this.score = new ScoreImpl();
         score.setPoints(DEFAULT_POINTS);
     }
 
+    /**
+     * Tests the algorithm which computes the points to add to the general score.
+     */
     @Test
     public void testSetPoints() {
         assertEquals(WITHOUT_COMBO, score.getGlobalScore());
     }
 
+    /**
+     * Tests the increment of the combo value.
+     */
     @Test
     public void testCombo() {
         for (int i = 0; i < DEFAULT_COMBO; i++) {
@@ -43,6 +54,9 @@ public class ScoreTest {
         assertNotEquals(WITHOUT_COMBO + WITH_COMBO + WITH_COMBO, score.getGlobalScore());
     }
 
+    /**
+     * Tests the reset function of the combo and of the score.
+     */
     @Test
     public void testReset() {
         assertEquals(WITHOUT_COMBO, score.getGlobalScore());

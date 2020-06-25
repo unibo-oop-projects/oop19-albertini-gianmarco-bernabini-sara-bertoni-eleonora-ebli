@@ -9,7 +9,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.GUILeaderboardController">
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gui.leaderboard.GUILeaderboardControllerImpl">
    <children>
       <ImageView fx:id="img" fitHeight="720.0" fitWidth="1280.0" pickOnBounds="true" preserveRatio="false">
          <image>
@@ -36,7 +36,7 @@
                         <Glow />
                      </effect>
                   </Label>
-                  <Button fx:id="backBtn" focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back to menu" BorderPane.alignment="CENTER_LEFT">
+                  <Button focusTraversable="false" onMouseClicked="#backBtnOnClickHandler" text="Back to menu" BorderPane.alignment="CENTER_LEFT">
                      <GridPane.margin>
                         <Insets left="30.0" />
                      </GridPane.margin>

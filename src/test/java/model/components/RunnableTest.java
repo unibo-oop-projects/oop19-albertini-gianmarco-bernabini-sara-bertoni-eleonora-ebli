@@ -1,50 +1,67 @@
-package model;
+package model.components;
 
 import model.components.GameTimer;
 import model.components.GameTimerImpl;
 import model.components.Score;
 import model.components.ScoreImpl;
 
+/**
+ * 
+ * Tests the functionality of the the threads associated to the two Runnable objects ScoreImpl and GameTimerImpl.
+ *
+ */
 public class RunnableTest {
 
-    private static final int SLEEP = 10000;
+    private static final int SLEEP = 10_000;
 
+    /**
+     * Tests whether the score decreases every second.
+     */
     public void testScore() {
         final Score score = new ScoreImpl();
         score.setPoints(100);
-        Thread scoreTh = new Thread(score);
-        scoreTh.start();
-        Thread th = new Thread(() -> {
+        final Thread scoreThread = new Thread(score);
+        scoreThread.start();
+        final Thread thread = new Thread(() -> {
             try {
                 Thread.sleep(SLEEP);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            scoreTh.interrupt();
+            scoreThread.interrupt();
             System.out.println("SCORE: Expected: 190, Result: " + score.getGlobalScore());
         });
-        th.start();
+        thread.start();
     }
 
+    /**
+     * Tests whether the timer increases every tenth of second.
+     */
     public void testGameTimer() {
         final GameTimer timer = new GameTimerImpl();
-        Thread timerTh = new Thread(timer);
-        timerTh.start();
-        Thread th = new Thread(() -> {
+        final Thread timerThread = new Thread(timer);
+        timerThread.start();
+        final Thread thread = new Thread(() -> {
             try {
                 Thread.sleep(SLEEP);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            timerTh.interrupt();
+            timerThread.interrupt();
             System.out.println("TIMER: Expected: 00 : 00 : 09 : 00, Result: " + timer.toString());
             System.out.println("(It's impossible to predict the perfect timing so this is a valuation)");
         });
-        th.start();
+        thread.start();
     }
 
-    public static void main(String[] args) {
-        RunnableTest test = new RunnableTest();
+    /**
+     * Tests "testScore" and "testGameTimer".
+
+     * @param args
+     *      unused
+     */
+    public static void main(final String[] args) {
+        final RunnableTest test = new RunnableTest();
         test.testScore();
         test.testGameTimer();
     }

@@ -2,11 +2,15 @@ package view;
 
 import java.io.IOException;
 import java.util.Objects;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 
+/**
+ * 
+ * For each gui it saves the file's name, the associated loader and the corresponding last displayed scene.
+ *
+ */
 public enum Scenes {
 
     /**
@@ -50,20 +54,31 @@ public enum Scenes {
         this.fileName = fileName;
     }
 
+    /**
+     * Returns the last dislayed scene of the specified type.
+     * 
+     * @return the old scene
+     */
     public Scene getOldScene() {
         return this.scene;
     }
 
+    /**
+     * Returns a new scene, created by a new loader.
+     * 
+     * @return a new scene
+     */
     public Scene getNewScene() {
-        FXMLLoader loader = getLoader(this.fileName);
+        final FXMLLoader loader = getLoader(this.fileName);
         this.loader = loader;
-        Scene s = loadScene(loader);
-        this.scene = s;
-        return s;
+        final Scene scene = loadScene(loader);
+        this.scene = scene;
+        return scene;
     }
 
     /**
-     * 
+     * Returns the controller associated with a scene.
+     *
      * @param <T>
      *      the type of the controller
      * @return the controller associated with the root object
@@ -87,8 +102,8 @@ public enum Scenes {
         return new Scene(root, SceneManager.getSceneWidth(), SceneManager.getSceneHeight());
     }
 
-    private FXMLLoader getLoader(final String s) {
-        final String name = Objects.requireNonNull(s, "I can't load any scene if you don't give me the right name");
+    private FXMLLoader getLoader(final String fileName) {
+        final String name = Objects.requireNonNull(fileName, "I can't load any scene if you don't give me the right name");
         return new FXMLLoader(ClassLoader.getSystemResource("layouts/" + name + ".fxml"));
     }
 }
