@@ -11,7 +11,7 @@ import javafx.scene.Scene;
  * For each gui it saves the file's name, the associated loader and the corresponding last displayed scene.
  *
  */
-public enum Scenes {
+public enum Scenes { //se resta del tempo valuta la scelta di usare il pattern Observer
 
     /**
      * 

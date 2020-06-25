@@ -14,6 +14,7 @@ public class PlayerImpl implements Player {
 
     @Expose
     private final String nickname;
+    //HINT FOR THE FUTURE: trovare il modo corretto per deserializzare un'interfaccia tramite un interface adapter
     @Expose
     private final GameTimerImpl gameTimer;
     @Expose
